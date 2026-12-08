@@ -18,7 +18,7 @@
     .login-box p { color: #64748b; font-size: 14px; margin-bottom: 20px; }
     .form-group { text-align: left; margin-bottom: 15px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
-    .form-group input, .form-group select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
+    .form-group input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
     .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
     .btn-primary { background: var(--primary); color: white; }
     .btn-primary:hover { background: #1d4ed8; }
@@ -74,14 +74,14 @@
       <p>Ingia kwenye mfumo kwa kutumia namba yako ya usajili</p>
       <div class="form-group">
         <label>Namba ya Usajili / ID (Mfano: MHS001, MTA001, ADM001)</label>
-        <input type="text" id="login-id" placeholder="Andika ID yako...">
+        <input type="text" id="login-id" value="MHS001">
       </div>
       <div class="form-group">
         <label>Namba ya Siri / PIN (Majaribio: 1234)</label>
-        <input type="password" id="login-pin" placeholder="****">
+        <input type="password" id="login-pin" value="1234">
       </div>
       <button class="btn btn-primary" onclick="ingiaMfumo()">INGIA KWENYE MFUMO</button>
-      <p id="login-msg" style="color:red; margin-top:10px; font-weight:bold;"></p>
+      <p id="login-msg" style="color:#d97706; margin-top:12px; font-weight:bold; font-size:13px;"></p>
     </div>
   </div>
 
@@ -95,13 +95,13 @@
         ID: <span id="disp-id">ID</span>
       </div>
       <div id="sidebar-menu"></div>
-      <button class="nav-btn" style="margin-top:auto; color:#fca5a5;" onclick="tokaMfumo()">Ondoka (Logout)</button>
+      <button class="nav-btn" style="margin-top:auto; color:#fca5a5;" onclick="location.reload()">Ondoka (Logout)</button>
     </div>
 
     <div class="main-content">
       <div class="header-bar">
         <h2 id="page-title">Dashibodi Kuu</h2>
-        <span style="color:#10b981; font-weight:bold;">● Firebase Imeunganishwa</span>
+        <span id="conn-status" style="color:#10b981; font-weight:bold;">● Imeunganishwa</span>
       </div>
 
       <!-- KADI ZA MUHTASARI -->
@@ -112,8 +112,8 @@
         <div class="card" style="border-color:#f59e0b;"><h4>Vitabu Maktaba</h4><div class="val" id="stat-books">0</div></div>
       </div>
 
-      <!-- SEHEMU YA 1: FEDHA & RISITI YA THERMAL PRINTER (MHASIBU / ADMIN) -->
-      <div id="sec-fedha" class="panel">
+      <!-- SEHEMU YA 1: FEDHA & RISITI YA THERMAL PRINTER (58mm) -->
+      <div class="panel">
         <h3>Malipo ya Ada & Risiti ya Thermal Printer (58mm)</h3>
         <div class="grid-2">
           <div class="form-group"><label>Namba ya Mwanafunzi (Mfano: S001)</label><input type="text" id="pay-sid" value="S001"></div>
@@ -122,8 +122,8 @@
         <button class="btn btn-success btn-sm" onclick="pokeaMalipo()">Hifadhi & Print Risiti (Thermal)</button>
       </div>
 
-      <!-- SEHEMU YA 2: TAALUMA & RIPOTI YA MZAZI A4 (MTAALUMA / MWALIMU) -->
-      <div id="sec-taaluma" class="panel">
+      <!-- SEHEMU YA 2: TAALUMA & RIPOTI YA MZAZI A4 -->
+      <div class="panel">
         <h3>Taaluma, Matokeo & Ripoti ya Mzazi (Ukurasa 1 wa A4)</h3>
         <div class="grid-2">
           <div class="form-group"><label>Namba ya Mwanafunzi</label><input type="text" id="acad-sid" value="S001"></div>
@@ -133,8 +133,8 @@
         <button class="btn btn-dark btn-sm" onclick="printRipotiA4()">Print Ripoti ya Mzazi (A4)</button>
       </div>
 
-      <!-- SEHEMU YA 3: CLEARANCE YA WANAFUNZI (MHASIBU, MAKTABA, MTAALUMA, MKUU) -->
-      <div id="sec-clearance" class="panel">
+      <!-- SEHEMU YA 3: CLEARANCE YA WANAFUNZI -->
+      <div class="panel">
         <h3>Mfumo wa Clearance (Maktaba, Mhasibu, Mtaaluma, Mkuu wa Shule)</h3>
         <table>
           <thead><tr><th>ID</th><th>Jina</th><th>Maktaba</th><th>Mhasibu</th><th>Mtaaluma</th><th>Mkuu wa Shule</th><th>Kitendo Chako</th></tr></thead>
@@ -143,7 +143,7 @@
       </div>
 
       <!-- SEHEMU YA 4: USAJILI, VITAMBULISHO (ID CARDS) & QR STIKA ZA MAKTABA -->
-      <div id="sec-qr" class="panel">
+      <div class="panel">
         <h3>Usajili wa Mwanafunzi, Vitambulisho (ID) & QR Stika za Maktaba</h3>
         <div class="grid-2">
           <div>
@@ -173,71 +173,113 @@
     </div>
   </div>
 
-  <!-- ENEO LA SIRI LA KUCHAPISHA (THERMAL, A4, ID CARD, QR STICKERS) -->
+  <!-- ENEO LA SIRI LA KUCHAPISHA -->
   <div id="print-area"></div>
-  <script>
-    const DB_URL = "https://firebaseio.com";
-    let currentUser = null;
-    let allStudents = {};
-    let allClearance = {};
-    let allBooks = {};
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getDatabase, ref, get, set, update, onValue } from "https://gstatic.com";
 
-    // 1. KUINGIA KWENYE MFUMO (LOGIN)
-    async function ingiaMfumo() {
+    const firebaseConfig = { databaseURL: "https://firebaseio.com" };
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // DATA ZA AWALI ZA WATUMIAJI 13 (ZINAINGIA ZENYEWE KWENYE FIREBASE)
+    const INITIAL_DATA = {
+      Watumiaji: {
+        IT001: { jina: "Mtaalamu IT", role: "IT", pin: "1234" },
+        ADM001: { jina: "Msimamizi Admin", role: "Admin", pin: "1234" },
+        MKU001: { jina: "Mkuu wa Shule", role: "Mkuu wa Shule", pin: "1234" },
+        MHS001: { jina: "Mhasibu Mkuu", role: "Mhasibu", pin: "1234" },
+        MHS002: { jina: "Mhasibu Msaidizi", role: "Mhasibu Msaidizi", pin: "1234" },
+        MTA001: { jina: "Mwalimu Mtaaluma", role: "Mtaaluma", pin: "1234" },
+        MKT001: { jina: "Mkutubi Maktaba", role: "Maktaba", pin: "1234" },
+        MWL001: { jina: "Mwalimu Darasa", role: "Mwalimu", pin: "1234" },
+        MAZ001: { jina: "Msimamizi Mazingira", role: "Mazingira", pin: "1234" },
+        MIC001: { jina: "Mwalimu Michezo", role: "Michezo", pin: "1234" },
+        MAA001: { jina: "Mtaalamu Maabara", role: "Maabara", pin: "1234" },
+        MZZ001: { jina: "Mzazi wa Aisha", role: "Mzazi", pin: "1234", mtoto_id: "S001" },
+        S001: { jina: "Aisha Juma", role: "Mwanafunzi", pin: "1234" }
+      },
+      Wanafunzi: {
+        S001: { jina: "Aisha Juma", darasa: "Kidato cha 4A", ada_jumla: 500000, ada_amelipa: 350000, ada_deni: 150000, wastani: "74.5%", nafasi: "4 / 60" }
+      },
+      Clearance: {
+        S001: { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" }
+      },
+      Vitabu: {
+        LIB001: { jina: "Kiswahili Kidato cha 4", hali: "Kipo Maktaba" },
+        LIB002: { jina: "Hisabati Kidato cha 4", hali: "Kimeazimwa" }
+      }
+    };
+
+    window.currentUser = null;
+    window.allStudents = INITIAL_DATA.Wanafunzi;
+    window.allClearance = INITIAL_DATA.Clearance;
+    window.allBooks = INITIAL_DATA.Vitabu;
+
+    window.ingiaMfumo = async function() {
       const id = document.getElementById('login-id').value.trim().toUpperCase();
       const pin = document.getElementById('login-pin').value.trim();
       const msg = document.getElementById('login-msg');
-      if (!id || !pin) { msg.innerText = "Tafadhali jaza ID na PIN!"; return; }
+      msg.innerText = "Inaunganisha na Firebase...";
 
-      msg.innerText = "Inahakiki taarifa...";
       try {
-        const res = await fetch(`${DB_URL}/Watumiaji/${id}.json`);
-        const user = await res.json();
+        const snap = await get(ref(db, 'Watumiaji'));
+        if (!snap.exists()) {
+          await set(ref(db), INITIAL_DATA);
+        }
+        const userSnap = await get(ref(db, 'Watumiaji/' + id));
+        const user = userSnap.val();
         if (user && user.pin === pin) {
-          currentUser = { id, ...user };
-          document.getElementById('login-view').classList.add('hidden');
-          document.getElementById('dashboard-view').classList.remove('hidden');
-          document.getElementById('disp-name').innerText = user.jina;
-          document.getElementById('disp-role').innerText = user.role;
-          document.getElementById('disp-id').innerText = id;
-          pangaMenyu(user.role);
-          pakuaDataZote();
+          funguaDashibodi(id, user, "● Firebase Imeunganishwa (Live)");
+        } else {
+          msg.innerText = "ID au PIN siyo sahihi! (Tumia MHS001 na PIN 1234)";
+        }
+      } catch (err) {
+        // Kama mtandao ukikata, tumia hifadhi ya akiba ili usikwame
+        const localUser = INITIAL_DATA.Watumiaji[id];
+        if (localUser && localUser.pin === pin) {
+          funguaDashibodi(id, localUser, "● Hali ya Majaribio (Offline Mode)");
         } else {
           msg.innerText = "ID au PIN siyo sahihi!";
         }
-      } catch (e) {
-        msg.innerText = "Hitilafu ya mtandao!";
       }
-    }
+    };
 
-    function tokaMfumo() { location.reload(); }
+    function funguaDashibodi(id, user, statusText) {
+      window.currentUser = { id, ...user };
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      document.getElementById('disp-name').innerText = user.jina;
+      document.getElementById('disp-role').innerText = user.role;
+      document.getElementById('disp-id').innerText = id;
+      document.getElementById('conn-status').innerText = statusText;
+      document.getElementById('sidebar-menu').innerHTML = `<button class="nav-btn active">Dashibodi (${user.role})</button>`;
 
-    function pangaMenyu(role) {
-      const menu = document.getElementById('sidebar-menu');
-      menu.innerHTML = `<button class="nav-btn active">Dashibodi (${role})</button>`;
-    }
-
-    // 2. KUPAKUA DATA KUTOKA FIREBASE
-    async function pakuaDataZote() {
-      const [sRes, cRes, bRes] = await Promise.all([
-        fetch(`${DB_URL}/Wanafunzi.json`),
-        fetch(`${DB_URL}/Clearance.json`),
-        fetch(`${DB_URL}/Vitabu.json`)
-      ]);
-      allStudents = (await sRes.json()) || {};
-      allClearance = (await cRes.json()) || {};
-      allBooks = (await bRes.json()) || {};
+      onValue(ref(db), (snapshot) => {
+        const data = snapshot.val() || INITIAL_DATA;
+        window.allStudents = data.Wanafunzi || {};
+        window.allClearance = data.Clearance || {};
+        window.allBooks = data.Vitabu || {};
+        onyeshaDashibodi();
+      });
       onyeshaDashibodi();
     }
 
+    window.dbRef = ref;
+    window.dbInstance = db;
+    window.dbUpdate = update;
+    window.dbSet = set;
+  </script>
+  <script>
     function onyeshaDashibodi() {
       let count = 0, paid = 0, debt = 0;
       const stBody = document.getElementById('students-table');
       const clBody = document.getElementById('clearance-table');
       stBody.innerHTML = ""; clBody.innerHTML = "";
 
-      for (let sid in allStudents) {
-        const s = allStudents[sid];
+      for (let sid in window.allStudents) {
+        const s = window.allStudents[sid];
         count++;
         paid += Number(s.ada_amelipa || 0);
         debt += Number(s.ada_deni || 0);
@@ -253,48 +295,47 @@
           </td>
         </tr>`;
 
-        const c = allClearance[sid] || { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
+        const c = window.allClearance[sid] || { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
         clBody.innerHTML += `<tr>
           <td><strong>${sid}</strong></td><td>${s.jina}</td>
           <td><span class="badge ${c.Maktaba==='Approved'?'badge-approved':'badge-pending'}">${c.Maktaba}</span></td>
           <td><span class="badge ${c.Mhasibu==='Approved'?'badge-approved':'badge-pending'}">${c.Mhasibu}</span></td>
           <td><span class="badge ${c.Mtaaluma==='Approved'?'badge-approved':'badge-pending'}">${c.Mtaaluma}</span></td>
           <td><span class="badge ${c.Mkuu_Wa_Shule==='Approved'?'badge-approved':'badge-pending'}">${c.Mkuu_Wa_Shule}</span></td>
-          <td><button class="btn btn-success btn-sm" onclick="thibitishaClearance('${sid}')">Thibitisha (${currentUser.role})</button></td>
+          <td><button class="btn btn-success btn-sm" onclick="thibitishaClearance('${sid}')">Thibitisha (${window.currentUser.role})</button></td>
         </tr>`;
       }
 
       document.getElementById('stat-students').innerText = count;
       document.getElementById('stat-paid').innerText = "TZS " + paid.toLocaleString();
       document.getElementById('stat-debt').innerText = "TZS " + debt.toLocaleString();
-      document.getElementById('stat-books').innerText = Object.keys(allBooks).length;
+      document.getElementById('stat-books').innerText = Object.keys(window.allBooks).length;
     }
 
-    // 3. KUTHIBITISHA CLEARANCE
     async function thibitishaClearance(sid) {
-      let field = currentUser.role;
+      let field = window.currentUser.role;
       if (field === "Mkuu wa Shule") field = "Mkuu_Wa_Shule";
       if (!["Maktaba", "Mhasibu", "Mtaaluma", "Mkuu_Wa_Shule"].includes(field)) {
         alert("Cheo chako (" + field + ") hakihusiki kuidhinisha Clearance!"); return;
       }
-      await fetch(`${DB_URL}/Clearance/${sid}/${field}.json`, { method: 'PUT', body: JSON.stringify("Approved") });
-      alert("Clearance ya " + field + " imethibitishwa kwa " + sid);
-      pakuaDataZote();
+      window.allClearance[sid][field] = "Approved";
+      onyeshaDashibodi();
+      await window.dbUpdate(window.dbRef(window.dbInstance, `Clearance/${sid}`), { [field]: "Approved" });
+      alert("Clearance ya " + field + " imethibitishwa!");
     }
-    // 4. KUPOKEA MALIPO & THERMAL PRINTER RECEIPT (58mm)
+
     async function pokeaMalipo() {
       const sid = document.getElementById('pay-sid').value.trim().toUpperCase();
       const kiasi = Number(document.getElementById('pay-amount').value);
-      if (!allStudents[sid] || kiasi <= 0) { alert("Weka namba sahihi ya mwanafunzi na kiasi!"); return; }
+      if (!window.allStudents[sid] || kiasi <= 0) { alert("Weka namba sahihi ya mwanafunzi na kiasi!"); return; }
 
-      const s = allStudents[sid];
+      const s = window.allStudents[sid];
       const amelipaMpya = Number(s.ada_amelipa || 0) + kiasi;
       const deniMpya = Number(s.ada_jumla || 500000) - amelipaMpya;
+      s.ada_amelipa = amelipaMpya; s.ada_deni = deniMpya;
+      onyeshaDashibodi();
 
-      await fetch(`${DB_URL}/Wanafunzi/${sid}.json`, {
-        method: 'PATCH',
-        body: JSON.stringify({ ada_amelipa: amelipaMpya, ada_deni: deniMpya })
-      });
+      await window.dbUpdate(window.dbRef(window.dbInstance, `Wanafunzi/${sid}`), { ada_amelipa: amelipaMpya, ada_deni: deniMpya });
 
       const printArea = document.getElementById('print-area');
       printArea.innerHTML = `
@@ -308,31 +349,29 @@
           Jumla Lipwa: TZS ${amelipaMpya.toLocaleString()}<br>
           <strong>SALIO/DENI: TZS ${deniMpya.toLocaleString()}</strong><br>
           ------------------------<br>
-          Mhasibu: ${currentUser.jina}<br>
+          Mhasibu: ${window.currentUser.jina}<br>
           <div id="qr-receipt" style="margin-top:8px;"></div>
           <center>Asante!</center>
         </div>`;
       new QRCode(document.getElementById("qr-receipt"), { text: `RISITI:${sid}:${kiasi}`, width: 70, height: 70 });
-      await pakuaDataZote();
       setTimeout(() => window.print(), 400);
     }
 
-    // 5. KUSASISHA MATOKEO & RIPOTI YA A4
     async function sasishaMatokeo() {
       const sid = document.getElementById('acad-sid').value.trim().toUpperCase();
       const avg = document.getElementById('acad-avg').value.trim();
-      if (!allStudents[sid] || !avg) return;
-      await fetch(`${DB_URL}/Wanafunzi/${sid}.json`, { method: 'PATCH', body: JSON.stringify({ wastani: avg }) });
+      if (!window.allStudents[sid] || !avg) return;
+      window.allStudents[sid].wastani = avg;
+      onyeshaDashibodi();
+      await window.dbUpdate(window.dbRef(window.dbInstance, `Wanafunzi/${sid}`), { wastani: avg });
       alert("Matokeo yamehifadhiwa!");
-      pakuaDataZote();
     }
 
     function printRipotiA4(sidParam) {
       const sid = sidParam || document.getElementById('acad-sid').value.trim().toUpperCase();
-      const s = allStudents[sid];
+      const s = window.allStudents[sid];
       if (!s) return;
-      const printArea = document.getElementById('print-area');
-      printArea.innerHTML = `
+      document.getElementById('print-area').innerHTML = `
         <div class="a4-report">
           <center><h1>SHULE YA SEKONDARI</h1><h3>RIPOTI YA MAENDELEO YA MWANAFUNZI (A4)</h3></center><hr><br>
           <p><strong>Jina la Mwanafunzi:</strong> ${s.jina} &nbsp;&nbsp; <strong>Namba:</strong> ${sid} &nbsp;&nbsp; <strong>Darasa:</strong> ${s.darasa}</p><br>
@@ -350,29 +389,24 @@
       setTimeout(() => window.print(), 300);
     }
 
-    // 6. USAJILI, KITAMBULISHO (ID CARD) NA QR STIKA ZA MAKTABA
     async function sajiliMwanafunzi() {
       const sid = document.getElementById('new-sid').value.trim().toUpperCase();
       const jina = document.getElementById('new-sname').value.trim();
       const darasa = document.getElementById('new-sclass').value.trim();
       if (!sid || !jina) return;
-      await fetch(`${DB_URL}/Wanafunzi/${sid}.json`, {
-        method: 'PUT',
-        body: JSON.stringify({ jina, darasa, ada_jumla: 500000, ada_amelipa: 0, ada_deni: 500000, wastani: "0%" })
-      });
-      await fetch(`${DB_URL}/Clearance/${sid}.json`, {
-        method: 'PUT',
-        body: JSON.stringify({ Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" })
-      });
+      const newSt = { jina, darasa, ada_jumla: 500000, ada_amelipa: 0, ada_deni: 500000, wastani: "0%" };
+      const newCl = { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
+      window.allStudents[sid] = newSt; window.allClearance[sid] = newCl;
+      onyeshaDashibodi();
+      await window.dbSet(window.dbRef(window.dbInstance, `Wanafunzi/${sid}`), newSt);
+      await window.dbSet(window.dbRef(window.dbInstance, `Clearance/${sid}`), newCl);
       alert("Mwanafunzi amesajiliwa!");
-      pakuaDataZote();
     }
 
     function printKitambulisho(sid) {
-      const s = allStudents[sid];
+      const s = window.allStudents[sid];
       if (!s) return;
-      const printArea = document.getElementById('print-area');
-      printArea.innerHTML = `
+      document.getElementById('print-area').innerHTML = `
         <div class="id-card">
           <div>
             <strong style="color:#1e3a8a; font-size:14px;">KITAMBULISHO CHA SHULE</strong><br><br>
@@ -388,14 +422,13 @@
     }
 
     function printQRVitabu() {
-      const printArea = document.getElementById('print-area');
       let html = `<div class="qr-grid">`;
-      for (let bid in allBooks) {
-        html += `<div class="qr-sticker"><strong>${allBooks[bid].jina}</strong><div id="qr-${bid}" style="margin:5px auto; width:80px;"></div><small>${bid}</small></div>`;
+      for (let bid in window.allBooks) {
+        html += `<div class="qr-sticker"><strong>${window.allBooks[bid].jina}</strong><div id="qr-${bid}" style="margin:5px auto; width:80px;"></div><small>${bid}</small></div>`;
       }
       html += `</div>`;
-      printArea.innerHTML = html;
-      for (let bid in allBooks) {
+      document.getElementById('print-area').innerHTML = html;
+      for (let bid in window.allBooks) {
         new QRCode(document.getElementById(`qr-${bid}`), { text: bid, width: 80, height: 80 });
       }
       setTimeout(() => window.print(), 500);
