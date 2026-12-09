@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FEDHA & STOO - Dashibodi ya Mhasibu</title>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --dark: #0f172a;
+      --sidebar-bg: #111827;
+      --green: #10b981;
+      --red: #ef4444;
+      --warn: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: #1e293b; overflow-x: hidden; }
+    .hidden { display: none !important; }
+    .login-bg { background: linear-gradient(135deg, #0f172a, #1e3a8a); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { background: var(--card); padding: 35px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); text-align: center; }
+    .fg { text-align: left; margin-bottom: 14px; }
+    .fg label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #334155; }
+    .fg input, .fg select { width: 100%; padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .fg input:focus, .fg select:focus { border-color: var(--secondary); outline: none; }
+    .btn { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; color: white; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-full { width: 100%; padding: 13px; font-size: 15px; }
+    .btn-blue { background: var(--primary); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-dark { background: var(--dark); }
+    .badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; display: inline-block; }
+    .pending { background: #fef3c7; color: #d97706; }
+    .approved { background: #d1fae5; color: #059669; }
+    .cat-tag { background: #e0e7ff; color: #1e3a8a; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 275px; background: var(--sidebar-bg); color: white; padding: 20px; position: fixed; top: 0; bottom: 0; left: 0; z-index: 1000; overflow-y: auto; transition: 0.3s ease; }
+    .sidebar.closed { left: -275px; }
+    .profile-box { background: #1e293b; padding: 14px; border-radius: 10px; margin: 15px 0; font-size: 13px; border-left: 4px solid var(--green); line-height: 1.5; }
+    .nav-btn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: none; color: #cbd5e1; padding: 11px 12px; border-radius: 8px; margin-bottom: 5px; font-size: 13.5px; cursor: pointer; transition: 0.2s; }
+    .nav-btn:hover, .nav-btn.active { background: var(--primary); color: white; font-weight: bold; }
+    .main { flex: 1; margin-left: 275px; padding: 20px; transition: 0.3s ease; width: 100%; }
+    .main.expanded { margin-left: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 14px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .menu-toggle { background: var(--primary); color: white; border: none; padding: 8px 13px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .kpi { background: var(--card); padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--primary); }
+    .kpi .icon { font-size: 26px; background: #eff6ff; padding: 11px; border-radius: 10px; }
+    .kpi .val { font-size: 18px; font-weight: bold; margin-top: 4px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .panel { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; overflow-x: auto; }
+    .panel h3 { color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 600px; }
+    th, td { padding: 11px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+    th { background: #f8fafc; color: #475569; font-weight: bold; }
+    @media (max-width: 768px) { .sidebar { left: -275px; } .sidebar.open { left: 0; } .main { margin-left: 0; padding: 12px; } }
+    #print-area { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { display: block !important; position: absolute; left: 0; top: 0; }
+      .thermal { width: 58mm; font-family: 'Courier New', monospace; font-size: 12px; padding: 4px; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-bg">
+    <div class="login-card">
+      <div style="font-size:44px; margin-bottom:10px;">🏦</div>
+      <h2 style="color:#1e3a8a; margin-bottom:5px;">PORTAL YA MHASIBU</h2>
+      <p style="color:#64748b; font-size:13px; margin-bottom:20px;">Mfumo wa Fedha, Stoo, Vyakula & Uchambuzi</p>
+      <div class="fg"><label>Namba ya Usajili (ID)</label><input type="text" id="uid" value="MHS001" placeholder="Mfano: MHS001"></div>
+      <div class="fg"><label>Namba ya Siri (PIN)</label><input type="password" id="upin" value="1234" placeholder="****"></div>
+      <button class="btn btn-blue btn-full" onclick="ingiaMhasibu()">INGIA KWENYE DASHIBODI</button>
+      <button class="btn btn-dark btn-full" style="margin-top:10px;" onclick="rudiLangoKuu()">⬅️ Rudi Lango Kuu (index.html)</button>
+      <p id="lmsg" style="color:red; margin-top:10px; font-size:13px; font-weight:bold;"></p>
+    </div>
+  </div>
+  <div id="app-view" class="layout hidden">
+    <div id="sidebar" class="sidebar">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:#38bdf8;">💰 FEDHA & STOO</h3>
+        <button class="menu-toggle" style="background:#ef4444; padding:4px 9px; font-size:14px;" onclick="toggleMenu()">✕</button>
+      </div>
+      <div class="profile-box">
+        <strong id="u-name">Mhasibu Mkuu</strong><br>
+        Cheo: <span style="color:#34d399;">Mhasibu (PC & App)</span><br>
+        ID: <span id="u-id">MHS001</span>
+      </div>
+      <button class="nav-btn active" onclick="onyeshaTab('tab-uchambuzi', '📊 Uchambuzi & Chati za Fedha', this)">📊 Uchambuzi & Chati</button>
+      <button class="nav-btn" onclick="onyeshaTab('tab-mapato', '💵 Kusanya Pesa, Vyakula & Vifaa', this)">💵 Kusanya Pesa, Vyakula & Vifaa</button>
+      <button class="nav-btn" onclick="onyeshaTab('tab-stoo', '🌾 Daftari la Vyakula & Vifaa', this)">🌾 Daftari la Vyakula & Vifaa</button>
+      <button class="nav-btn" onclick="onyeshaTab('tab-wanafunzi', '🎓 Usajili & Wadaiwa (Kategori)', this)">🎓 Usajili & Wadaiwa</button>
+      <button class="nav-btn" onclick="onyeshaTab('tab-matumizi', '🧾 Matumizi & Bajeti', this)">🧾 Matumizi & Bajeti</button>
+      <button class="nav-btn" onclick="onyeshaTab('tab-clearance', '✅ Clearance ya Fedha', this)">✅ Clearance ya Fedha</button>
+      <button class="nav-btn" style="color:#93c5fd; margin-top:15px;" onclick="rudiLangoKuu()">🏠 Lango Kuu (index.html)</button>
+      <button class="nav-btn" style="color:#fca5a5;" onclick="ondokaMfumo()">🚪 Ondoka (Logout)</button>
+    </div>
+    <div id="main-area" class="main">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+          <h3 id="page-title">📊 Uchambuzi & Chati za Fedha</h3>
+        </div>
+        <span id="sync-status" style="color:#10b981; font-weight:bold; font-size:13px;">● Firebase Live</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" style="border-color:#10b981;"><div><small>Makusanyo ya Pesa</small><div class="val" id="kpi-paid">TZS 0</div></div><div class="icon">💰</div></div>
+        <div class="kpi" style="border-color:#ef4444;"><div><small>Madeni ya Ada</small><div class="val" id="kpi-debt">TZS 0</div></div><div class="icon">⚠️</div></div>
+        <div class="kpi" style="border-color:#f59e0b;"><div><small>Vyakula & Vifaa (Michango)</small><div class="val" id="kpi-inkind">0 Rekodi</div></div><div class="icon">🌾</div></div>
+        <div class="kpi" style="border-color:#1e3a8a;"><div><small>Salio Halisi (Pesa)</small><div class="val" id="kpi-net">TZS 0</div></div><div class="icon">🏦</div></div>
+      </div>
+      <div id="tab-uchambuzi" class="tab-sec">
+        <div class="charts-grid">
+          <div class="panel"><h3>📈 Mapato ya Pesa dhidi ya Matumizi</h3><canvas id="barChart"></canvas></div>
+          <div class="panel"><h3>🍩 Wanafunzi kwa Kategori (Hostel / Kutwa / Kambi)</h3><canvas id="pieChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3>📋 Miamala ya Karibuni ya Makusanyo & Michango</h3>
+          <table><thead><tr><th>Tarehe</th><th>Chanzo</th><th>Mhusika</th><th>Aina</th><th>Maelezo / Njia</th><th>Kiasi / Thamani</th></tr></thead><tbody id="recent-tx-table"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-mapato" class="tab-sec hidden">
+        <div class="panel">
+          <h3>💵 Pokea Mchango / Malipo (Pesa, Vyakula au Vifaa)</h3>
+          <div class="grid-3">
+            <div class="fg">
+              <label>Chanzo cha Mchango / Malipo</label>
+              <select id="pay-source" onchange="badiliChanzo()">
+                <option value="Mwanafunzi">Mwanafunzi</option>
+                <option value="Mzazi">Mzazi</option>
+                <option value="Mwalimu">Mwalimu</option>
+                <option value="Mzabuni">Mzabuni</option>
+                <option value="Miradi ya Shule">Miradi ya Shule</option>
+                <option value="Wadau wa Maendeleo">Wadau wa Maendeleo</option>
+              </select>
+            </div>
+            <div class="fg" id="box-sid"><label>ID ya Mwanafunzi (Mfano: S001)</label><input type="text" id="pay-sid" value="S001"></div>
+            <div class="fg hidden" id="box-payer"><label>Jina la Mchangiaji / Taasisi</label><input type="text" id="pay-payer-name" placeholder="Mfano: Mzabuni Ally / Mradi wa Shamba"></div>
+            <div class="fg">
+              <label>Aina ya Mchango / Malipo</label>
+              <select id="pay-category" onchange="badiliAinaMalipo()">
+                <option value="Pesa">Pesa (Ada / Mchango)</option>
+                <option value="Chakula">Chakula (Mahindi, Maharage, Mchele, n.k.)</option>
+                <option value="Vifaa">Vifaa (Simenti, Mabati, Karatasi, Madawati, n.k.)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3" id="sec-pesa">
+            <div class="fg"><label>Kiasi cha Pesa (TZS)</label><input type="number" id="pay-amt" placeholder="50000"></div>
+            <div class="fg">
+              <label>Njia ya Malipo (Taslimu, Benki Zote & Mitandao Yote TZ)</label>
+              <select id="pay-method">
+                <optgroup label="Taslimu">
+                  <option>Taslimu (Cash)</option>
+                </optgroup>
+                <optgroup label="Mitandao ya Simu Tanzania">
+                  <option>M-Pesa (Vodacom)</option>
+                  <option>Mixx by Yas / Tigo Pesa</option>
+                  <option>Airtel Money</option>
+                  <option>HaloPesa (Halotel)</option>
+                  <option>T-Pesa (TTCL)</option>
+                </optgroup>
+                <optgroup label="Benki Zote Tanzania">
+                  <option>CRDB Bank</option>
+                  <option>NMB Bank</option>
+                  <option>NBC Bank</option>
+                  <option>PBZ (People's Bank of Zanzibar)</option>
+                  <option>Stanbic Bank</option>
+                  <option>Absa Bank Tanzania</option>
+                  <option>Equity Bank</option>
+                  <option>Azania Bank</option>
+                  <option>KCB Bank</option>
+                  <option>Exim Bank</option>
+                  <option>TCB (Tanzania Commercial Bank)</option>
+                  <option>DTB (Diamond Trust Bank)</option>
+                  <option>Akiba Commercial Bank</option>
+                  <option>Benki Nyingine TZ</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="fg"><label>Namba ya Muamala / Risiti ya Benki (Hiari)</label><input type="text" id="pay-ref" placeholder="Mfano: 8HG72KL9"></div>
+          </div>
+          <div class="grid-3 hidden" id="sec-bidhaa">
+            <div class="fg"><label>Jina la Chakula au Kifaa</label><input type="text" id="item-name" placeholder="Mfano: Mahindi / Mifuko ya Simenti"></div>
+            <div class="fg"><label>Idadi na Kipimo</label><input type="text" id="item-qty" placeholder="Mfano: Kilo 100 / Mifuko 20"></div>
+            <div class="fg"><label>Thamani Kadirio (TZS)</label><input type="number" id="item-val" placeholder="150000"></div>
+          </div>
+
+          <button class="btn btn-green" onclick="pokeaMalipo()">🖨️ Hifadhi & Print Risiti (Thermal 58mm)</button>
+        </div>
+      </div>
+      <div id="tab-stoo" class="tab-sec hidden">
+        <div class="panel">
+          <h3>🌾 Michango ya Vyakula & Vifaa Iliyopokelewa</h3>
+          <table><thead><tr><th>Tarehe</th><th>Chanzo</th><th>Mhusika</th><th>Aina</th><th>Maelezo & Idadi</th><th>Thamani (TZS)</th></tr></thead><tbody id="inkind-table"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-wanafunzi" class="tab-sec hidden">
+        <div class="panel">
+          <h3>➕ Sajili Mwanafunzi Mpya (Kategori ya Malazi, Darasa & Mkondo)</h3>
+          <div class="grid-3">
+            <div class="fg"><label>ID ya Mwanafunzi</label><input type="text" id="reg-sid" placeholder="Mfano: S003"></div>
+            <div class="fg"><label>Jina Kamili la Mwanafunzi</label><input type="text" id="reg-name" placeholder="Mfano: Juma Hamisi"></div>
+            <div class="fg"><label>Darasa</label><select id="reg-class"><option>Kidato cha 1</option><option>Kidato cha 2</option><option>Kidato cha 3</option><option>Kidato cha 4</option><option>Kidato cha 5</option><option>Kidato cha 6</option></select></div>
+            <div class="fg"><label>Mkondo (Stream)</label><select id="reg-stream"><option>A</option><option>B</option><option>C</option><option>D</option><option>PCM</option><option>PCB</option><option>EGM</option><option>HKL</option><option>HGL</option></select></div>
+            <div class="fg"><label>Kategori ya Malazi/Masomo</label><select id="reg-cat"><option value="Hostel">Hostel</option><option value="Kutwa">Kutwa</option><option value="Kambi ya Masomo">Kambi ya Masomo</option></select></div>
+            <div class="fg"><label>Ada Jumla (TZS)</label><input type="number" id="reg-fee" value="500000"></div>
+          </div>
+          <button class="btn btn-blue" onclick="sajiliMwanafunzi()">💾 Sajili Mwanafunzi Kwenye Mfumo</button>
+        </div>
+
+        <div class="panel">
+          <h3>📋 Orodha ya Wanafunzi, Kategori & Madeni</h3>
+          <table><thead><tr><th>ID</th><th>Jina</th><th>Darasa & Mkondo</th><th>Kategori</th><th>Ada Jumla</th><th>Amelipa</th><th>Deni</th></tr></thead><tbody id="debt-table"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-matumizi" class="tab-sec hidden">
+        <div class="panel">
+          <h3>🧾 Rekodi Matumizi Mapya ya Shule</h3>
+          <div class="grid-3">
+            <div class="fg"><label>Maelezo ya Matumizi</label><input type="text" id="exp-desc" placeholder="Mfano: Chakula cha Wanafunzi"></div>
+            <div class="fg"><label>Idara</label><select id="exp-dept"><option>Utawala</option><option>Taaluma</option><option>Maabara</option><option>Maktaba</option><option>Michezo</option><option>Bweni / Hostel</option></select></div>
+            <div class="fg"><label>Kiasi (TZS)</label><input type="number" id="exp-amt" placeholder="120000"></div>
+          </div>
+          <button class="btn btn-blue" onclick="rekodiMatumizi()">💾 Hifadhi Matumizi</button>
+        </div>
+        <div class="panel"><h3>Orodha ya Matumizi</h3><table><thead><tr><th>Tarehe</th><th>Idara</th><th>Maelezo</th><th>Kiasi</th></tr></thead><tbody id="exp-table"></tbody></table></div>
+      </div>
+
+      <div id="tab-clearance" class="tab-sec hidden">
+        <div class="panel">
+          <h3>✅ Uidhinishaji wa Clearance ya Fedha</h3>
+          <table><thead><tr><th>ID</th><th>Jina</th><th>Kategori</th><th>Maktaba</th><th>Mhasibu</th><th>Mtaaluma</th><th>Mkuu</th><th>Kitendo</th></tr></thead><tbody id="cl-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="print-area"></div>
+  <script>
+    const DB_URL = "https://firebaseio.com";
+    let barChartObj = null, pieChartObj = null;
+
+    let DB = {
+      Watumiaji: {
+        MHS001: { jina: "Mhasibu Mkuu", role: "Mhasibu", pin: "1234" },
+        MHS002: { jina: "Mhasibu Msaidizi", role: "Mhasibu Msaidizi", pin: "1234" }
+      },
+      Wanafunzi: {
+        S001: { jina: "Aisha Juma", darasa: "Kidato cha 4", mkondo: "A", kategori: "Hostel", ada_jumla: 700000, ada_amelipa: 500000, ada_deni: 200000 },
+        S002: { jina: "Baraka Mwita", darasa: "Kidato cha 4", mkondo: "B", kategori: "Kutwa", ada_jumla: 450000, ada_amelipa: 450000, ada_deni: 0 }
+      },
+      MichangoBidhaa: [
+        { tarehe: "09/12/2026", chanzo: "Mzazi", mhusika: "Mzazi wa Aisha (S001)", aina: "Chakula", maelezo: "Mahindi Kilo 50 & Maharage Kilo 20", thamani: 95000 }
+      ],
+      MiamalaPesa: [
+        { tarehe: "09/12/2026", chanzo: "Mwanafunzi", mhusika: "Aisha Juma (S001)", aina: "Pesa", maelezo: "CRDB Bank", thamani: 500000 }
+      ],
+      Matumizi: [
+        { tarehe: "09/12/2026", idara: "Taaluma", maelezo: "Karatasi za Mitihani", kiasi: 85000 }
+      ],
+      Clearance: {
+        S001: { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" },
+        S002: { Maktaba: "Approved", Mhasibu: "Approved", Mtaaluma: "Approved", Mkuu_Wa_Shule: "Pending" }
+      }
+    };
+    function tumaKwaAppInventor(ujumbe) {
+      if (window.AppInventor && window.AppInventor.setWebViewString) {
+        window.AppInventor.setWebViewString(ujumbe);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      let autoId = params.get("uid");
+      if (!autoId && window.AppInventor && window.AppInventor.getWebViewString) {
+        const appStr = window.AppInventor.getWebViewString();
+        if (appStr && appStr.startsWith("MHS")) autoId = appStr.trim();
+      }
+      if (autoId && DB.Watumiaji[autoId.toUpperCase()]) {
+        document.getElementById('uid').value = autoId.toUpperCase();
+        ingiaMhasibu(true);
+      }
+    });
+    function toggleMenu() {
+      const sb = document.getElementById('sidebar'), main = document.getElementById('main-area');
+      if (window.innerWidth <= 768) sb.classList.toggle('open');
+      else { sb.classList.toggle('closed'); main.classList.toggle('expanded'); }
+    }
+
+    function onyeshaTab(tabId, title, btn) {
+      document.querySelectorAll('.tab-sec').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.getElementById('page-title').innerText = title;
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function rudiLangoKuu() { window.location.href = "index.html"; }
+    function ondokaMfumo() { tumaKwaAppInventor("LOGOUT"); location.reload(); }
+    function badiliChanzo() {
+      const src = document.getElementById('pay-source').value;
+      const isStudent = (src === "Mwanafunzi" || src === "Mzazi");
+      document.getElementById('box-sid').classList.toggle('hidden', !isStudent);
+      document.getElementById('box-payer').classList.toggle('hidden', isStudent);
+    }
+
+    function badiliAinaMalipo() {
+      const cat = document.getElementById('pay-category').value;
+      document.getElementById('sec-pesa').classList.toggle('hidden', cat !== "Pesa");
+      document.getElementById('sec-bidhaa').classList.toggle('hidden', cat === "Pesa");
+    }
+    function ingiaMhasibu(skipPin = false) {
+      const id = document.getElementById('uid').value.trim().toUpperCase();
+      const pin = document.getElementById('upin').value.trim();
+      const u = DB.Watumiaji[id];
+      if (!u || (!skipPin && u.pin !== pin)) {
+        document.getElementById('lmsg').innerText = "ID au PIN siyo sahihi! (Tumia MHS001 / 1234)";
+        return;
+      }
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      document.getElementById('u-name').innerText = u.jina;
+      document.getElementById('u-id').innerText = id;
+      tumaKwaAppInventor("LOGIN_SUCCESS:" + id);
+      sasishaDashibodi();
+      vutaFirebase();
+    }
+
+    function vutaFirebase() {
+      fetch(DB_URL + "/.json").then(r => r.json()).then(d => {
+        if (d) {
+          if (d.Wanafunzi) DB.Wanafunzi = d.Wanafunzi;
+          if (d.MichangoBidhaa) DB.MichangoBidhaa = d.MichangoBidhaa;
+          if (d.MiamalaPesa) DB.MiamalaPesa = d.MiamalaPesa;
+          if (d.Matumizi) DB.Matumizi = d.Matumizi;
+          if (d.Clearance) DB.Clearance = d.Clearance;
+          sasishaDashibodi();
+        }
+      }).catch(() => { document.getElementById('sync-status').innerText = "● Offline Mode"; });
+    }
+    function sasishaDashibodi() {
+      let paid = 0, debt = 0, exp = 0, cHostel = 0, cKutwa = 0, cKambi = 0;
+      const dBody = document.getElementById('debt-table');
+      const cBody = document.getElementById('cl-table');
+      dBody.innerHTML = ""; cBody.innerHTML = "";
+
+      for (let sid in DB.Wanafunzi) {
+        let s = DB.Wanafunzi[sid];
+        paid += Number(s.ada_amelipa || 0);
+        debt += Number(s.ada_deni || 0);
+        if (s.kategori === "Hostel") cHostel++;
+        else if (s.kategori === "Kambi ya Masomo") cKambi++;
+        else cKutwa++;
+
+        dBody.innerHTML += `<tr><td><strong>${sid}</strong></td><td>${s.jina}</td><td>${s.darasa} (${s.mkondo || 'A'})</td><td><span class="badge cat-tag">${s.kategori || 'Kutwa'}</span></td><td>${Number(s.ada_jumla).toLocaleString()}</td><td>${Number(s.ada_amelipa).toLocaleString()}</td><td style="color:red;"><strong>${Number(s.ada_deni).toLocaleString()}</strong></td></tr>`;
+
+        let c = (DB.Clearance && DB.Clearance[sid]) || { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
+        cBody.innerHTML += `<tr><td><strong>${sid}</strong></td><td>${s.jina}</td><td><span class="badge cat-tag">${s.kategori || 'Kutwa'}</span></td><td><span class="badge ${c.Maktaba==='Approved'?'approved':'pending'}">${c.Maktaba}</span></td><td><span class="badge ${c.Mhasibu==='Approved'?'approved':'pending'}">${c.Mhasibu}</span></td><td><span class="badge ${c.Mtaaluma==='Approved'?'approved':'pending'}">${c.Mtaaluma}</span></td><td><span class="badge ${c.Mkuu_Wa_Shule==='Approved'?'approved':'pending'}">${c.Mkuu_Wa_Shule}</span></td><td><button class="btn btn-green" style="padding:5px 10px; font-size:12px;" onclick="thibitishaClearance('${sid}')">✔️ Thibitisha</button></td></tr>`;
+      }
+      sasishaStooNaMatumizi(paid, debt, cHostel, cKutwa, cKambi);
+    }
+    function sasishaStooNaMatumizi(paid, debt, cHostel, cKutwa, cKambi) {
+      let exp = 0, extraCash = 0;
+      const eBody = document.getElementById('exp-table');
+      const iBody = document.getElementById('inkind-table');
+      const rBody = document.getElementById('recent-tx-table');
+      eBody.innerHTML = ""; iBody.innerHTML = ""; rBody.innerHTML = "";
+
+      (DB.MichangoBidhaa || []).forEach(b => {
+        if (b.aina === "Mchango wa Pesa") extraCash += Number(b.thamani || 0);
+        else iBody.innerHTML += `<tr><td>${b.tarehe}</td><td>${b.chanzo}</td><td>${b.mhusika}</td><td><strong>${b.aina}</strong></td><td>${b.maelezo}</td><td>TZS ${Number(b.thamani || 0).toLocaleString()}</td></tr>`;
+        rBody.innerHTML += `<tr><td>${b.tarehe}</td><td>${b.chanzo}</td><td>${b.mhusika}</td><td><strong>${b.aina}</strong></td><td>${b.maelezo}</td><td>TZS ${Number(b.thamani || 0).toLocaleString()}</td></tr>`;
+      });
+
+      (DB.MiamalaPesa || []).slice(-5).reverse().forEach(m => {
+        rBody.innerHTML += `<tr><td>${m.tarehe}</td><td>${m.chanzo}</td><td>${m.mhusika}</td><td><strong>${m.aina}</strong></td><td>${m.maelezo}</td><td>TZS ${Number(m.thamani || 0).toLocaleString()}</td></tr>`;
+      });
+
+      (DB.Matumizi || []).forEach(m => {
+        exp += Number(m.kiasi || 0);
+        eBody.innerHTML += `<tr><td>${m.tarehe}</td><td>${m.idara || 'Utawala'}</td><td>${m.maelezo}</td><td>TZS ${Number(m.kiasi).toLocaleString()}</td></tr>`;
+      });
+
+      const totalCash = paid + extraCash;
+      document.getElementById('kpi-paid').innerText = "TZS " + totalCash.toLocaleString();
+      document.getElementById('kpi-debt').innerText = "TZS " + debt.toLocaleString();
+      document.getElementById('kpi-inkind').innerText = (DB.MichangoBidhaa || []).filter(x => x.aina !== "Mchango wa Pesa").length + " Rekodi";
+      document.getElementById('kpi-net').innerText = "TZS " + (totalCash - exp).toLocaleString();
+      choraChati(totalCash, exp, cHostel, cKutwa, cKambi);
+    }
+    function choraChati(totalCash, exp, cHostel, cKutwa, cKambi) {
+      if (barChartObj) barChartObj.destroy();
+      if (pieChartObj) pieChartObj.destroy();
+      barChartObj = new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Mapato ya Pesa', 'Matumizi'],
+          datasets: [{ label: 'Kiasi (TZS)', data: [totalCash, exp], backgroundColor: ['#10b981', '#ef4444'], borderRadius: 6 }]
+        }
+      });
+      pieChartObj = new Chart(document.getElementById('pieChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Hostel', 'Kutwa', 'Kambi ya Masomo'],
+          datasets: [{ data: [cHostel, cKutwa, cKambi], backgroundColor: ['#1e3a8a', '#10b981', '#f59e0b'] }]
+        }
+      });
+    }
+    function hifadhiFirebase() {
+      fetch(DB_URL + "/.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(DB)
+      }).then(() => {
+        document.getElementById('sync-status').innerText = "● Firebase Live";
+      }).catch(() => {
+        document.getElementById('sync-status').innerText = "● Imeshindwa Kusawazisha";
+      });
+    }
+    function sajiliMwanafunzi() {
+      const sid = document.getElementById('reg-sid').value.trim().toUpperCase();
+      const jina = document.getElementById('reg-name').value.trim();
+      const darasa = document.getElementById('reg-class').value;
+      const mkondo = document.getElementById('reg-stream').value;
+      const kategori = document.getElementById('reg-cat').value;
+      const ada = Number(document.getElementById('reg-fee').value);
+      if (!sid || !jina) { alert("Tafadhali jaza ID na Jina la mwanafunzi!"); return; }
+      DB.Wanafunzi[sid] = { jina, darasa, mkondo, kategori, ada_jumla: ada, ada_amelipa: 0, ada_deni: ada };
+      if (!DB.Clearance) DB.Clearance = {};
+      DB.Clearance[sid] = { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
+      sasishaDashibodi(); hifadhiFirebase();
+      tumaKwaAppInventor("NEW_STUDENT:" + sid + ":" + jina);
+      alert(`Mwanafunzi ${jina} (${darasa} ${mkondo} - ${kategori}) amesajiliwa!`);
+    }
+    function pokeaMalipo() {
+      const chanzo = document.getElementById('pay-source').value;
+      const aina = document.getElementById('pay-category').value;
+      const isStudent = (chanzo === "Mwanafunzi" || chanzo === "Mzazi");
+      const tarehe = new Date().toLocaleDateString();
+      let mhusika = "", maelezoRisiti = "";
+
+      if (isStudent) {
+        const sid = document.getElementById('pay-sid').value.trim().toUpperCase();
+        if (!DB.Wanafunzi[sid]) { alert("ID ya mwanafunzi haipo kwenye mfumo!"); return; }
+        const s = DB.Wanafunzi[sid];
+        mhusika = `${s.jina} (${sid} - ${s.darasa} ${s.mkondo}, ${s.kategori})`;
+
+        if (aina === "Pesa") {
+          const amt = Number(document.getElementById('pay-amt').value);
+          const njia = document.getElementById('pay-method').value;
+          const ref = document.getElementById('pay-ref').value.trim();
+          if (amt <= 0) { alert("Weka kiasi sahihi cha pesa!"); return; }
+          s.ada_amelipa = Number(s.ada_amelipa) + amt;
+          s.ada_deni = Math.max(0, Number(s.ada_jumla) - s.ada_amelipa);
+          if (!DB.MiamalaPesa) DB.MiamalaPesa = [];
+          DB.MiamalaPesa.push({ tarehe, chanzo, mhusika, aina: "Ada/Malipo", maelezo: `${njia} ${ref}`, thamani: amt });
+          maelezoRisiti = `Aina: PESA<br>Njia: ${njia}<br>${ref ? 'Ref: ' + ref + '<br>' : ''}Kiasi: TZS ${amt.toLocaleString()}<br><strong>DENI LILILOBAKI: TZS ${s.ada_deni.toLocaleString()}</strong>`;
+        } else {
+          const item = document.getElementById('item-name').value.trim();
+          const qty = document.getElementById('item-qty').value.trim();
+          const val = Number(document.getElementById('item-val').value || 0);
+          if (!item || !qty) { alert("Jaza jina la bidhaa na idadi!"); return; }
+          if (!DB.MichangoBidhaa) DB.MichangoBidhaa = [];
+          DB.MichangoBidhaa.push({ tarehe, chanzo, mhusika, aina, maelezo: `${item} (${qty})`, thamani: val });
+          maelezoRisiti = `Aina: ${aina.toUpperCase()}<br>Kipengele: ${item}<br>Idadi: ${qty}<br>Thamani: TZS ${val.toLocaleString()}`;
+        }
+      } else {
+        mhusika = document.getElementById('pay-payer-name').value.trim();
+        if (!mhusika) { alert("Jaza jina la mchangiaji au taasisi!"); return; }
+        if (aina === "Pesa") {
+          const amt = Number(document.getElementById('pay-amt').value);
+          const njia = document.getElementById('pay-method').value;
+          const ref = document.getElementById('pay-ref').value.trim();
+          if (amt <= 0) { alert("Weka kiasi sahihi!"); return; }
+          if (!DB.MichangoBidhaa) DB.MichangoBidhaa = [];
+          DB.MichangoBidhaa.push({ tarehe, chanzo, mhusika, aina: "Mchango wa Pesa", maelezo: `${njia} ${ref}`, thamani: amt });
+          maelezoRisiti = `Aina: MCHANGO WA PESA<br>Njia: ${njia}<br>${ref ? 'Ref: ' + ref + '<br>' : ''}Kiasi: TZS ${amt.toLocaleString()}`;
+        } else {
+          const item = document.getElementById('item-name').value.trim();
+          const qty = document.getElementById('item-qty').value.trim();
+          const val = Number(document.getElementById('item-val').value || 0);
+          if (!item || !qty) { alert("Jaza jina la bidhaa na idadi!"); return; }
+          if (!DB.MichangoBidhaa) DB.MichangoBidhaa = [];
+          DB.MichangoBidhaa.push({ tarehe, chanzo, mhusika, aina, maelezo: `${item} (${qty})`, thamani: val });
+          maelezoRisiti = `Aina: ${aina.toUpperCase()}<br>Kipengele: ${item}<br>Idadi: ${qty}<br>Thamani: TZS ${val.toLocaleString()}`;
+        }
+      }
+      kamilishaRisiti(tarehe, chanzo, mhusika, maelezoRisiti);
+    }
+    function kamilishaRisiti(tarehe, chanzo, mhusika, maelezoRisiti) {
+      sasishaDashibodi();
+      hifadhiFirebase();
+      tumaKwaAppInventor(`RECEIPT:${chanzo}:${mhusika}`);
+
+      document.getElementById('print-area').innerHTML = `
+        <div class="thermal">
+          <center><strong>SHULE YA SEKONDARI</strong><br>RISITI YA MAKUSANYO (58mm)<br>------------------------</center>
+          Tarehe: ${tarehe}<br>
+          Chanzo: ${chanzo}<br>
+          Mhusika: ${mhusika}<br>
+          ------------------------<br>
+          ${maelezoRisiti}<br>
+          ------------------------<br>
+          <div id="qr-rec" style="margin:6px 0;"></div>
+          <center>Asante Sana!</center>
+        </div>`;
+      new QRCode(document.getElementById("qr-rec"), { text: `RISITI|${tarehe}|${chanzo}|${mhusika}`, width: 65, height: 65 });
+      setTimeout(() => window.print(), 300);
+    }
+    function rekodiMatumizi() {
+      const maelezo = document.getElementById('exp-desc').value.trim();
+      const idara = document.getElementById('exp-dept').value;
+      const kiasi = Number(document.getElementById('exp-amt').value);
+      if (!maelezo || kiasi <= 0) { alert("Jaza maelezo na kiasi sahihi!"); return; }
+      if (!DB.Matumizi) DB.Matumizi = [];
+      DB.Matumizi.push({ tarehe: new Date().toLocaleDateString(), idara, maelezo, kiasi });
+      sasishaDashibodi(); hifadhiFirebase();
+      alert("Matumizi yamehifadhiwa kwenye mfumo!");
+    }
+
+    function thibitishaClearance(sid) {
+      if (!DB.Clearance[sid]) DB.Clearance[sid] = { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
+      DB.Clearance[sid].Mhasibu = "Approved";
+      sasishaDashibodi(); hifadhiFirebase();
+      tumaKwaAppInventor("CLEARANCE_APPROVED:" + sid);
+      alert("Clearance ya Mhasibu imethibitishwa kwa " + sid + "!");
+    }
+  </script>
+</body>
+</html>
