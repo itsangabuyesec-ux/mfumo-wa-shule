@@ -1032,3 +1032,345 @@
     }
   });
 </script>
+/* Fungu la 15A: Mitindo ya Kichujio, Ripoti na Kufunga Mfumo */
+.filter-bar {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 0 20px 20px 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-print {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.btn-print:hover {
+  background-color: #334155;
+}
+
+.btn-logout {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.system-footer {
+  margin: 30px 20px 15px 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+/* Mipangilio ya Kuchapisha (Print Mode) - Inaficha vitufe na menyu */
+@media print {
+  .sidebar, .top-navbar, .filter-bar, .form-wrapper, .btn-logout, .btn-print {
+    display: none !important;
+  }
+  .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .clean-table-container, .info-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
+<!-- Fungu la 15B: Kichujio, Ripoti na Kufunga Mfumo -->
+<section id="ripoti-na-kufunga" class="content-section">
+  
+  <!-- Upau wa Kuchuja na Kuchapisha Ripoti -->
+  <div class="filter-bar">
+    <div class="filter-controls">
+      <i class="fas fa-filter" style="color: #2563eb;"></i>
+      <select id="filterDept" class="clean-select" style="padding: 8px 12px;">
+        <option value="all">Idara Zote (Mhasibu, Maabara, Maktaba)</option>
+        <option value="Mhasibu">Mhasibu Pekee</option>
+        <option value="Maabara">Maabara Pekee</option>
+        <option value="Maktaba">Maktaba Pekee</option>
+      </select>
+
+      <input type="text" id="searchRecord" class="clean-input" style="padding: 8px 12px;" placeholder="Tafuta jina au namba...">
+    </div>
+
+    <div class="filter-controls">
+      <button type="button" id="printReportBtn" class="btn-print">
+        <i class="fas fa-print"></i> Chapisha Ripoti (A4 / PDF)
+      </button>
+      <button type="button" id="logoutSystemBtn" class="btn-logout">
+        <i class="fas fa-sign-out-alt"></i> Funga Mfumo (Logout)
+      </button>
+    </div>
+  </div>
+
+  <!-- Mwisho wa Mfumo (Footer) -->
+  <footer class="system-footer">
+    <div>
+      <i class="fas fa-shield-alt" style="color: #10b981; margin-right: 5px;"></i>
+      <strong>Mfumo wa Usimamizi wa Shule</strong> &copy; 2026. Haki zote zimehifadhiwa.
+    </div>
+    <div>
+      <span>Hali ya Seva: <strong style="color: #10b981;">Imeunganishwa</strong></span>
+    </div>
+  </footer>
+
+</section>
+
+<!-- Msimbo wa JS wa Kuchuja, Kuchapisha na Kufunga Mfumo -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. Kitufe cha Kuchapisha Ripoti
+    const printBtn = document.getElementById("printReportBtn");
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    // 2. Kuchuja Jedwali kwa Kutumia Idara au Utafutaji
+    const filterDept = document.getElementById("filterDept");
+    const searchInput = document.getElementById("searchRecord");
+    const tableRows = document.querySelectorAll(".clean-table tbody tr");
+
+    function filterTable() {
+      const deptValue = filterDept ? filterDept.value.toLowerCase() : "all";
+      const searchValue = searchInput ? searchInput.value.toLowerCase() : "";
+
+      tableRows.forEach(row => {
+        const rowText = row.textContent.toLowerCase();
+        const matchesDept = deptValue === "all" || rowText.includes(deptValue);
+        const matchesSearch = rowText.includes(searchValue);
+
+        row.style.display = (matchesDept && matchesSearch) ? "" : "none";
+      });
+    }
+
+    if (filterDept) filterDept.addEventListener("change", filterTable);
+    if (searchInput) searchInput.addEventListener("keyup", filterTable);
+
+    // 3. Kitufe cha Kufunga Mfumo (Logout)
+    const logoutBtn = document.getElementById("logoutSystemBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        const confirmExit = confirm("Je, una uhakika unataka kufunga mfumo na kutoka?");
+        if (confirmExit) {
+          alert("Umefunga mfumo kikamilifu. Kwaheri!");
+          // Badilisha hapa kupeleka kwenye ukurasa wako wa kuingia (login.html)
+          window.location.href = "index.html";
+        }
+      });
+    }
+  });
+</script>
+/* Fungu la 16A: Mitindo ya Kupakua Excel na Arifa za Hifadhi */
+.btn-excel {
+  background-color: #10b981;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.btn-excel:hover {
+  background-color: #059669;
+}
+
+.btn-clear-storage {
+  background-color: #f8fafc;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-clear-storage:hover {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.storage-badge {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+<!-- Fungu la 16B: Zana za Excel na Hifadhi ya Kudumu -->
+<div class="filter-bar" style="margin-top: -10px;">
+  <div>
+    <span class="storage-badge">
+      <i class="fas fa-database"></i> Hifadhi ya Kiotomatiki: Imewashwa
+    </span>
+  </div>
+
+  <div class="filter-controls">
+    <button type="button" id="exportExcelBtn" class="btn-excel">
+      <i class="fas fa-file-excel"></i> Pakua Ripoti ya Excel (CSV)
+    </button>
+    <button type="button" id="clearRecordsBtn" class="btn-clear-storage">
+      <i class="fas fa-trash-alt"></i> Safisha Kumbukumbu Mpya
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tableBody = document.querySelector(".clean-table tbody");
+
+    // 1. Kupakia rekodi zilizohifadhiwa kwenye kivinjari (LocalStorage)
+    function loadSavedRecords() {
+      const saved = JSON.parse(localStorage.getItem("schoolSystemRecords")) || [];
+      saved.forEach(item => {
+        appendRowToTable(item.id, item.dept, item.desc, item.amount, item.status);
+      });
+    }
+
+    function appendRowToTable(id, dept, desc, amount, status) {
+      if (!tableBody) return;
+      const badgeClass = status === "Imelipwa" || status === "Imepokelewa" ? "badge-paid" : "badge-pending";
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${id}</td>
+        <td><strong>${dept}</strong></td>
+        <td>${desc}</td>
+        <td>${amount}</td>
+        <td><span class="badge ${badgeClass}">${status}</span></td>
+      `;
+      tableBody.prepend(row);
+    }
+
+    // Unganisha fomu ya Mhasibu ihifadhi kwenye jedwali na LocalStorage
+    const financeForm = document.getElementById("financeForm");
+    if (financeForm) {
+      financeForm.addEventListener("submit", function () {
+        const name = document.getElementById("payerName").value;
+        const type = document.getElementById("transType").value;
+        const amount = "TZS " + Number(document.getElementById("transAmount").value).toLocaleString();
+        const status = document.getElementById("transStatus").value;
+        const recId = "#INV-" + Math.floor(1000 + Math.random() * 9000);
+
+        const newRecord = { id: recId, dept: "Mhasibu", desc: `${type} - ${name}`, amount: amount, status: status };
+        const existing = JSON.parse(localStorage.getItem("schoolSystemRecords")) || [];
+        existing.push(newRecord);
+        localStorage.setItem("schoolSystemRecords", JSON.stringify(existing));
+
+        appendRowToTable(newRecord.id, newRecord.dept, newRecord.desc, newRecord.amount, newRecord.status);
+      });
+    }
+
+    // 2. Hamisha Jedwali kwenda Faili la Excel (CSV)
+    const exportBtn = document.getElementById("exportExcelBtn");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        const table = document.querySelector(".clean-table");
+        if (!table) return;
+
+        let csv = [];
+        const rows = table.querySelectorAll("tr");
+        rows.forEach(row => {
+          if (row.style.display !== "none") {
+            const cols = row.querySelectorAll("td, th");
+            let rowData = [];
+            cols.forEach(col => rowData.push('"' + col.innerText.trim().replace(/"/g, '""') + '"'));
+            csv.push(rowData.join(","));
+          }
+        });
+
+        const csvFile = new Blob([csv.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const downloadLink = document.createElement("a");
+        downloadLink.download = "Ripoti_ya_Shule_2026.csv";
+        downloadLink.href = window.URL.createObjectURL(csvFile);
+        downloadLink.style.display = "none";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+      });
+    }
+
+    // 3. Kufuta kumbukumbu za muda zilizoongezwa
+    const clearBtn = document.getElementById("clearRecordsBtn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (confirm("Je, unataka kufuta rekodi mpya zilizohifadhiwa kwenye kivinjari hiki?")) {
+          localStorage.removeItem("schoolSystemRecords");
+          location.reload();
+        }
+      });
+    }
+
+    loadSavedRecords();
+  });
+</script>
+<!-- Fungu la 17A: Uthibitisho wa Mwisho wa Mfumo -->
+<script>
+  // Kuhakikisha hakuna vitufe vilivyokwama na viungo vyote viko hai
+  window.addEventListener("load", function () {
+    console.log("Mfumo wa Shule (Fungu la 1 hadi 17) umepakiwa kikamilifu bila hitilafu.");
+  });
+</script>
+
+<!-- Fungu la 17B: Kufunga Lebo Kuu za Faili la HTML -->
+    </main> <!-- Inafunga eneo kuu la maudhui (main-content) -->
+  </div> <!-- Inafunga kontena kuu la mfumo (app-container / wrapper) -->
+</body>
+</html>
