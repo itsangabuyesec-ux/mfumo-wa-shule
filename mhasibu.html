@@ -3,579 +3,777 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Idara ya Mhasibu - Mfumo wa Shule</title>
+  <title>Mhasibu - Mfumo wa Usimamizi wa Shule</title>
   <style>
     :root {
       --bg-body: #f1f5f9;
       --bg-card: #ffffff;
       --sidebar-bg: #0f172a;
       --sidebar-sub: #1e293b;
-      --accent: #10b981;
       --primary: #2563eb;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
       --text-dark: #1e293b;
       --text-muted: #64748b;
       --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg-body); color: var(--text-dark); display: flex; min-height: 100vh; }
+    /* SIDEBAR & PICHA YA MTUMIAJI */
+    .sidebar { width: 295px; background: var(--sidebar-bg); color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.25s; }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .hide-text { display: none; }
+
+    .profile-box { padding: 18px 14px; text-align: center; background: #131c31; border-bottom: 1px solid #1e293b; }
+    .avatar-wrap { position: relative; width: 74px; height: 74px; margin: 0 auto 8px; }
+    .avatar-img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: #334155; }
+    .sidebar.collapsed .avatar-wrap, .sidebar.collapsed .avatar-img { width: 42px; height: 42px; }
+    .btn-cam { position: absolute; bottom: 0; right: 0; background: var(--primary); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.72rem; cursor: pointer; }
+    .prof-name { font-weight: 700; font-size: 0.98rem; color: #fff; }
+    .prof-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; background: rgba(16,185,129,0.18); color: #34d399; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+
+    /* MENU PARTS & SUB-PARTS */
+    .menu-scroll { padding: 10px 8px; flex: 1; overflow-y: auto; max-height: calc(100vh - 150px); }
+    .main-part-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: transparent; border: none; color: #e2e8f0;
+      font-size: 0.88rem; font-weight: 600; border-radius: 8px; cursor: pointer;
+      text-align: left; margin-bottom: 3px; transition: background 0.2s;
     }
+    .main-part-btn:hover { background: #1e293b; }
+    .main-part-btn.active-part { background: var(--primary); color: #fff; }
+    .part-title-wrap { display: flex; align-items: center; gap: 8px; }
 
-    body {
-      background-color: var(--bg-body);
-      color: var(--text-dark);
-      display: flex;
-      min-height: 100vh;
+    .sub-part-list { list-style: none; background: var(--sidebar-sub); border-radius: 8px; margin: 2px 0 8px 10px; padding: 4px; display: none; }
+    .sub-part-list.open { display: block; }
+    .sub-part-btn {
+      width: 100%; text-align: left; background: transparent; border: none; color: #94a3b8;
+      padding: 7px 10px; font-size: 0.83rem; border-radius: 6px; cursor: pointer; display: block;
     }
+    .sub-part-btn:hover, .sub-part-btn.active-sub { color: #ffffff; background: rgba(37,99,235,0.35); font-weight: 600; }
+    /* MAIN CONTENT, CARDS & FORMS */
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .content-pad { padding: 22px; flex: 1; }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
 
-    /* =========================================
-       SIDEBAR YENYE PICHA YA MTUMIAJI & SUB-PARTS
-       ========================================= */
-    .sidebar {
-      width: 270px;
-      background-color: var(--sidebar-bg);
-      color: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      transition: width 0.25s ease;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 5px solid var(--primary); }
+    .kpi-card.green { border-left-color: var(--accent); }
+    .kpi-card.red { border-left-color: var(--danger); }
+    .kpi-card.amber { border-left-color: var(--warning); }
+    .kpi-card h4 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
+    .kpi-card .num { font-size: 1.45rem; font-weight: 700; }
 
-    .sidebar.collapsed {
-      width: 75px;
-    }
+    .panel { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .panel-head h3 { font-size: 1.05rem; color: var(--text-dark); }
 
-    .sidebar.collapsed .hide-text {
-      display: none;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 15px; }
+    .f-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .inp { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #f8fafc; outline: none; }
+    .inp:focus { background: #fff; border-color: var(--primary); }
 
-    /* Sehemu ya Picha ya Mtumiaji */
-    .user-profile-box {
-      padding: 22px 15px;
-      text-align: center;
-      border-bottom: 1px solid #1e293b;
-      background: #131c31;
-    }
-
-    .profile-img-wrap {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 10px;
-    }
-
-    .profile-img {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      background: #334155;
-    }
-
-    .sidebar.collapsed .profile-img-wrap,
-    .sidebar.collapsed .profile-img {
-      width: 44px;
-      height: 44px;
-    }
-
-    .upload-photo-btn {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .user-name {
-      font-weight: 700;
-      font-size: 1rem;
-      color: #ffffff;
-    }
-
-    .user-role-badge {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 3px 10px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    /* Parts na Sub-parts za Menyu */
-    .menu-container {
-      padding: 12px 10px;
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .part-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #64748b;
-      padding: 10px 12px 5px;
-      font-weight: 700;
-    }
-
-    .part-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      font-weight: 500;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: left;
-      margin-bottom: 4px;
-      transition: all 0.2s;
-    }
-
-    .part-btn:hover, .part-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .part-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sub-parts {
-      list-style: none;
-      background: var(--sidebar-sub);
-      border-radius: 8px;
-      margin: 2px 0 8px 14px;
-      padding: 4px;
-      display: none;
-    }
-
-    .sub-parts.open {
-      display: block;
-    }
-
-    .sub-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sub-btn:hover, .sub-btn.active-sub {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* =========================================
-       ENEO KUU LA MAUDHUI (MAIN CONTENT)
-       ========================================= */
-    .main-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .topbar {
-      background: #ffffff;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .content-body {
-      padding: 24px;
-      flex: 1;
-    }
-
-    .view-panel {
-      display: none;
-    }
-
-    .view-panel.active {
-      display: block;
-    }
-
-    /* Kadi za Takwimu */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .stat-box {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      border-left: 5px solid var(--accent);
-    }
-
-    .stat-box.expense { border-left-color: #ef4444; }
-    .stat-box.balance { border-left-color: var(--primary); }
-
-    .stat-box h4 {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .stat-box .amount {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-
-    /* Kadi za Fomu na Jedwali */
-    .box-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grid-form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-      margin-bottom: 16px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .ctrl-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      outline: none;
-    }
-
-    .ctrl-input:focus {
-      background: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .btn {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-green { background: var(--accent); color: #fff; }
-    .btn-blue { background: var(--primary); color: #fff; }
+    .btn-amber { background: var(--warning); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-dark { background: #1e293b; color: #fff; }
     .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: #f8fafc; color: var(--text-muted); padding: 11px 12px; font-size: 0.84rem; border-bottom: 2px solid var(--border); }
+    td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
 
-    th {
-      background: #f8fafc;
-      color: var(--text-muted);
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      border-bottom: 2px solid var(--border);
-    }
+    .badge { padding: 3px 9px; border-radius: 14px; font-size: 0.76rem; font-weight: 600; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-yellow { background: #fef9c3; color: #854d0e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
 
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.92rem;
-    }
+    .chart-bar-wrap { margin-bottom: 12px; }
+    .chart-label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+    .chart-track { background: #e2e8f0; height: 14px; border-radius: 8px; overflow: hidden; }
+    .chart-fill { height: 100%; border-radius: 8px; transition: width 0.4s; }
+
+    .thermal-box { max-width: 300px; margin: 0 auto; border: 1px dashed #64748b; padding: 15px; font-family: monospace; background: #fff; }
+    .a4-sheet { background: #fff; border: 1px solid #cbd5e1; padding: 28px; max-width: 800px; margin: 0 auto; }
 
     @media print {
       .sidebar, .topbar, .no-print { display: none !important; }
-      .box-card { box-shadow: none; border: 1px solid #ccc; }
+      body { background: #fff; display: block; }
+      .content-pad { padding: 0; }
+      .panel { box-shadow: none; border: none; padding: 0; }
     }
   </style>
 </head>
 <body>
-  <!-- =========================================================
-       SIDEBAR YENYE PICHA YA MTUMIAJI NA PARTS / SUB-PARTS
-       ========================================================= -->
+  <!-- SIDEBAR YENYE PICHA YA MTUMIAJI & MAIN PARTS 1-4 -->
   <aside class="sidebar" id="sidebar">
-    <!-- Picha ya Mtumiaji (Profile) -->
-    <div class="user-profile-box">
-      <div class="profile-img-wrap">
-        <img id="profilePicDisplay" class="profile-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23334155'/><circle cx='50' cy='38' r='18' fill='%23cbd5e1'/><path d='M20 85 C20 65, 80 65, 80 85' fill='%23cbd5e1'/></svg>" alt="Picha ya Mtumiaji">
-        <button type="button" class="upload-photo-btn no-print" title="Badili Picha" onclick="document.getElementById('photoInput').click()">&#128247;</button>
-        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+    <div class="profile-box">
+      <div class="avatar-wrap">
+        <img id="userAvatar" class="avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23334155'/><circle cx='50' cy='38' r='18' fill='%23cbd5e1'/><path d='M20 85 C20 65, 80 65, 80 85' fill='%23cbd5e1'/></svg>" alt="Profile">
+        <button type="button" class="btn-cam no-print" onclick="document.getElementById('avatarInput').click()" title="Badili Picha">&#128247;</button>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
       </div>
-      <div class="user-name hide-text" id="sidebarUserName">Mhasibu Mkuu</div>
-      <div class="user-role-badge hide-text">Idara ya Fedha</div>
+      <div class="prof-name hide-text" id="loggedUserName">Mhasibu Mkuu</div>
+      <div class="prof-badge hide-text">Idara ya Fedha</div>
     </div>
 
-    <!-- Parts na Sub-parts za Menyu -->
-    <div class="menu-container">
-      <div class="part-label hide-text">Part 1: Muhtasari</div>
-      <button type="button" class="part-btn active" onclick="openPanel('panel-dash', this)">
-        <span class="part-left"><span>&#128202;</span> <span class="hide-text">Dashibodi ya Fedha</span></span>
-      </button>
-
-      <div class="part-label hide-text">Part 2: Miamala</div>
-      <button type="button" class="part-btn" onclick="toggleSubMenu('sub-mapato')">
-        <span class="part-left"><span>&#128176;</span> <span class="hide-text">Mapato & Ada</span></span>
+    <div class="menu-scroll">
+      <!-- 1. UCHAMBUZI & RIPOTI -->
+      <button class="main-part-btn active-part" onclick="toggleGroup('grp-1', this)">
+        <span class="part-title-wrap"><span>&#128202;</span> <span class="hide-text">Uchambuzi & Ripoti</span></span>
         <span class="hide-text">&#9662;</span>
       </button>
-      <ul class="sub-parts open" id="sub-mapato">
-        <li><button type="button" class="sub-btn" onclick="openPanel('panel-ingiza-mapato', this)">&#10133; Pokea Ada / Mchango</button></li>
-        <li><button type="button" class="sub-btn" onclick="openPanel('panel-orodha-mapato', this)">&#128203; Orodha ya Mapato</button></li>
+      <ul class="sub-part-list open" id="grp-1">
+        <li><button class="sub-part-btn active-sub" onclick="showView('v-dash', this)">Dashibodi & Takwimu Kuu</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-mlinganisho', this)">Mlinganisho Mapato & Matumizi</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-kategori', this)">Uchambuzi Ada kwa Kategori</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-audit', this)">Ripoti ya Ukaguzi (Audit Trail)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-cashbook', this)">Muhtasari Kufunga Siku</button></li>
       </ul>
 
-      <button type="button" class="part-btn" onclick="toggleSubMenu('sub-matumizi')">
-        <span class="part-left"><span>&#128184;</span> <span class="hide-text">Matumizi ya Shule</span></span>
+      <!-- 2. MAPATO, ADA & RISITI -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-2', this)">
+        <span class="part-title-wrap"><span>&#128181;</span> <span class="hide-text">Mapato, Ada & Risiti</span></span>
         <span class="hide-text">&#9662;</span>
       </button>
-      <ul class="sub-parts" id="sub-matumizi">
-        <li><button type="button" class="sub-btn" onclick="openPanel('panel-ingiza-matumizi', this)">&#10134; Rekodi Matumizi</button></li>
-        <li><button type="button" class="sub-btn" onclick="openPanel('panel-orodha-matumizi', this)">&#128196; Orodha ya Matumizi</button></li>
+      <ul class="sub-part-list" id="grp-2">
+        <li><button class="sub-part-btn" onclick="showView('v-kusanya', this)">Kusanya Ada & Michango (SMS)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-daftari-risiti', this)">Daftari la Risiti & Re-print</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-taarifa-mzazi', this)">Taarifa ya Mzazi (A4 Print)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-miradi', this)">Mapato ya Miradi ya Shule</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-simu-benki', this)">Usuluhishi Simu & Benki</button></li>
       </ul>
 
-      <div class="part-label hide-text">Part 3: Taarifa</div>
-      <button type="button" class="part-btn" onclick="openPanel('panel-ripoti', this)">
-        <span class="part-left"><span>&#128424;</span> <span class="hide-text">Ripoti (A4 & Excel)</span></span>
+      <!-- 3. MADENI & MISAMAHA -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-3', this)">
+        <span class="part-title-wrap"><span>&#9888;&#65039;</span> <span class="hide-text">Madeni & Misamaha</span></span>
+        <span class="hide-text">&#9662;</span>
       </button>
+      <ul class="sub-part-list" id="grp-3">
+        <li><button class="sub-part-btn" onclick="showView('v-wadaiwa-ada', this)">Orodha ya Wadaiwa wa Ada</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-wadaiwa-michango', this)">Orodha ya Wadaiwa Michango</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-sms-wadaiwa', this)">Tuma Vikumbusho vya SMS</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-scholarship', this)">Punguzo & Ufadhili</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-misamaha', this)">Misamaha & Marejesho</button></li>
+      </ul>
+
+      <!-- 4. BAJETI & MAOMBI -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-4', this)">
+        <span class="part-title-wrap"><span>&#128221;</span> <span class="hide-text">Bajeti & Maombi</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-4">
+        <li><button class="sub-part-btn" onclick="showView('v-bajeti', this)">Bajeti ya Mwaka (Mkuu)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-omba-matumizi', this)">Omba Matumizi (Maazimio)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-hali-maombi', this)">Hali ya Maombi Yaliyotumwa</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-vocha', this)">Vocha za Malipo & Petty Cash</button></li>
+      </ul>
+      <!-- 5. STOO YA VYAKULA & VIFAA -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-5', this)">
+        <span class="part-title-wrap"><span>&#127806;</span> <span class="hide-text">Stoo ya Vyakula & Vifaa</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-5">
+        <li><button class="sub-part-btn" onclick="showView('v-stoo-chakula', this)">Stoo ya Vyakula (In & Out)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-stoo-vifaa', this)">Stoo Vifaa Ujenzi & Taaluma</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-toa-stoo', this)">Toa Bidhaa Stoo (Idhini)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-assets', this)">Tahadhari & Mali za Kudumu</button></li>
+      </ul>
+
+      <!-- 6. MISHAHARA & WAZABUNI -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-6', this)">
+        <span class="part-title-wrap"><span>&#128179;</span> <span class="hide-text">Mishahara & Wazabuni</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-6">
+        <li><button class="sub-part-btn" onclick="showView('v-payroll', this)">Mishahara & Posho (Payroll)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-makato', this)">Makato ya Kisheria (NSSF/PAYE)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-wazabuni', this)">Akaunti & Malipo Wazabuni</button></li>
+      </ul>
+
+      <!-- 7. BENKI & KUFUNGA HESABU -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-7', this)">
+        <span class="part-title-wrap"><span>&#127974;</span> <span class="hide-text">Benki & Kufunga Hesabu</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-7">
+        <li><button class="sub-part-btn" onclick="showView('v-benki', this)">Akaunti za Benki & Deposits</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-reconcile', this)">Usuluhishi & Kufunga Hesabu</button></li>
+      </ul>
+
+      <!-- 8. WANAFUNZI & CLEARANCE -->
+      <button class="main-part-btn" onclick="toggleGroup('grp-8', this)">
+        <span class="part-title-wrap"><span>&#127891;</span> <span class="hide-text">Wanafunzi & Clearance</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-8">
+        <li><button class="sub-part-btn" onclick="showView('v-sajili-stu', this)">Usajili wa Mwanafunzi Mpya</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-orodha-stu', this)">Orodha & Viwango vya Ada</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-clearance', this)">Fomu ya Clearance (Saini)</button></li>
+      </ul>
     </div>
   </aside>
 
-  <!-- =========================================================
-       ENEO KUU LA MAUDHUI (MAIN CONTENT)
-       ========================================================= -->
-  <div class="main-wrapper">
-    <header class="topbar">
-      <button type="button" class="btn" style="background: #f1f5f9; border: 1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
-        &#9776; Menyu
-      </button>
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;" id="topDate"></span>
-        <button type="button" class="btn btn-red btn-sm" onclick="logoutMhasibu()">&#128682; Toka (Logout)</button>
+  <!-- ENEO LA MAUDHUI YA KULIA -->
+  <div class="main-area">
+    <header class="topbar no-print">
+      <button class="btn" style="background:#f1f5f9; border:1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">&#9776; Menyu</button>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span id="currentDateTop" style="font-size:0.88rem; color:var(--text-muted); font-weight:600;"></span>
+        <button class="btn btn-red btn-sm" onclick="if(confirm('Funga mfumo na urudi Login?')) window.location.href='index.html'">&#128682; Toka</button>
       </div>
     </header>
 
-    <main class="content-body">
-
-      <!-- 1. PANEL YA DASHIBODI YA FEDHA -->
-      <section id="panel-dash" class="view-panel active">
-        <div class="stats-row">
-          <div class="stat-box">
-            <h4>Jumla ya Mapato (Ada & Michango)</h4>
-            <div class="amount" id="stat-income">TZS 0</div>
-          </div>
-          <div class="stat-box expense">
-            <h4>Jumla ya Matumizi</h4>
-            <div class="amount" id="stat-expense">TZS 0</div>
-          </div>
-          <div class="stat-box balance">
-            <h4>Salio Lililopo (Balance)</h4>
-            <div class="amount" id="stat-balance">TZS 0</div>
-          </div>
+    <main class="content-pad">
+      <!-- 1.1 Dashibodi & Takwimu Kuu -->
+      <section id="v-dash" class="sub-view active">
+        <div class="kpi-grid">
+          <div class="kpi-card green"><h4>Makusanyo Yote</h4><div class="num" id="kpi-makusanyo">TZS 0</div></div>
+          <div class="kpi-card red"><h4>Madeni ya Wanafunzi</h4><div class="num" id="kpi-madeni">TZS 0</div></div>
+          <div class="kpi-card amber"><h4>Salio la Bajeti</h4><div class="num" id="kpi-bajeti">TZS 0</div></div>
+          <div class="kpi-card"><h4>Salio Halisi (Cash + Bank)</h4><div class="num" id="kpi-salio">TZS 0</div></div>
         </div>
 
-        <div class="box-card">
-          <div class="box-header"><h3>&#9889; Njia za Mkato za Mhasibu</h3></div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <button type="button" class="btn btn-green" onclick="openPanel('panel-ingiza-mapato')">&#10133; Pokea Malipo Mapya</button>
-            <button type="button" class="btn btn-blue" onclick="openPanel('panel-ingiza-matumizi')">&#10134; Rekodi Matumizi</button>
-            <button type="button" class="btn btn-dark" onclick="openPanel('panel-ripoti')">&#128424; Chapisha Ripoti ya Fedha</button>
+        <div class="panel">
+          <div class="panel-head"><h3>&#128202; Chati ya Uchambuzi wa Makusanyo kwa Kategori (Bar Chart)</h3></div>
+          <div class="chart-bar-wrap">
+            <div class="chart-label"><span>Hostel (Bweni)</span><span id="lbl-hostel">0%</span></div>
+            <div class="chart-track"><div id="bar-hostel" class="chart-fill" style="width:0%; background:#2563eb;"></div></div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-label"><span>Kutwa (Day)</span><span id="lbl-kutwa">0%</span></div>
+            <div class="chart-track"><div id="bar-kutwa" class="chart-fill" style="width:0%; background:#10b981;"></div></div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-label"><span>Kambi ya Masomo</span><span id="lbl-kambi">0%</span></div>
+            <div class="chart-track"><div id="bar-kambi" class="chart-fill" style="width:0%; background:#f59e0b;"></div></div>
           </div>
         </div>
       </section>
 
-      <!-- 2. SUB-PART: POKEA ADA / MCHANGO -->
-      <section id="panel-ingiza-mapato" class="view-panel">
-        <div class="box-card">
-          <div class="box-header"><h3>&#128176; Sajili Malipo ya Mwanafunzi (Mapato)</h3></div>
-          <form id="incomeForm">
-            <div class="grid-form">
-              <div class="field-group">
-                <label>Jina la Mwanafunzi</label>
-                <input type="text" id="incStudent" class="ctrl-input" placeholder="Mfano: Asha Juma" required>
+      <!-- 1.2 Mlinganisho wa Mapato & Matumizi -->
+      <section id="v-mlinganisho" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128200; Mlinganisho wa Mapato & Matumizi</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kipengele</th><th>Kiasi (TZS)</th><th>Hali ya Mwenendo</th></tr></thead>
+              <tbody id="tb-mlinganisho"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.3 Uchambuzi wa Ada kwa Kategori -->
+      <section id="v-kategori" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#127979; Uchambuzi wa Ada: Hostel, Kutwa na Kambi</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kategori</th><th>Idadi Wanafunzi</th><th>Ada Tarajiwa (TZS)</th><th>Imelipwa (TZS)</th><th>Deni (TZS)</th></tr></thead>
+              <tbody id="tb-kategori"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 1.4 Ripoti ya Ukaguzi (Audit Trail) -->
+      <section id="v-audit" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128270; Ripoti ya Ukaguzi (Audit Trail)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Muda</th><th>Mtumiaji</th><th>Kitendo Kilichofanyika</th></tr></thead>
+              <tbody id="tb-audit"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.5 Muhtasari wa Kufunga Siku (Daily Cashbook) -->
+      <section id="v-cashbook" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#128214; Muhtasari wa Kufunga Siku (Daily Cashbook)</h3>
+            <button class="btn btn-dark no-print" onclick="window.print()">&#128424; Chapisha Cashbook</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kumbukumbu</th><th>Maelezo</th><th>Ingia (+)</th><th>Toka (-)</th></tr></thead>
+              <tbody id="tb-cashbook"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 2.1 Kusanya Ada & Michango (Auto-ID + SMS + Thermal Receipt) -->
+      <section id="v-kusanya" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128181; Kusanya Ada & Michango (Auto-ID + SMS)</h3></div>
+          <form id="formKusanya">
+            <div class="form-grid">
+              <div class="f-group">
+                <label>Chagua Mwanafunzi</label>
+                <select id="payStuSelect" class="inp" required></select>
               </div>
-              <div class="field-group">
-                <label>Kidato</label>
-                <select id="incClass" class="ctrl-input">
-                  <option>Kidato cha 1</option>
-                  <option>Kidato cha 2</option>
-                  <option>Kidato cha 3</option>
-                  <option>Kidato cha 4</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label>Aina ya Malipo</label>
-                <select id="incType" class="ctrl-input">
+              <div class="f-group">
+                <label>Chanzo / Aina ya Malipo</label>
+                <select id="payChannel" class="inp">
                   <option>Ada ya Shule</option>
-                  <option>Mchango wa Maabara</option>
-                  <option>Mchango wa Chakula</option>
-                  <option>Mtihani / Taaluma</option>
+                  <option>Mchango wa Chakula (Pesa/Gunia)</option>
+                  <option>Mchango wa Vifaa</option>
+                  <option>Kambi ya Masomo</option>
                 </select>
               </div>
-              <div class="field-group">
-                <label>Kiasi Kilicholipwa (TZS)</label>
-                <input type="number" id="incAmount" class="ctrl-input" placeholder="Mfano: 250000" required>
+              <div class="f-group">
+                <label>Njia ya Malipo</label>
+                <select id="payMethod" class="inp">
+                  <option>Fedha Taslimu (Cash)</option>
+                  <option>NMB Bank</option>
+                  <option>CRDB Bank</option>
+                  <option>M-Pesa / TigoPesa / AirtelMoney</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label>Kiasi / Thamani (TZS)</label>
+                <input type="number" id="payAmount" class="inp" placeholder="Mfano: 150000" required>
+              </div>
+              <div class="f-group">
+                <label>Namba ya Simu ya Mzazi (SMS)</label>
+                <input type="tel" id="payParentPhone" class="inp" placeholder="07XXXXXXXX" required>
               </div>
             </div>
-            <button type="submit" class="btn btn-green">&#128190; Hifadhi Risiti ya Malipo</button>
+            <button type="submit" class="btn btn-green">&#128190; Pokea, Tuma SMS & Toa Risiti</button>
+          </form>
+        </div>
+
+        <div class="panel" id="thermalArea" style="display:none;">
+          <div class="thermal-box" id="thermalContent"></div>
+          <div class="no-print" style="text-align:center; margin-top:12px;">
+            <button class="btn btn-dark" onclick="window.print()">&#128424; Print Thermal Risiti</button>
+          </div>
+        </div>
+      </section>
+      <!-- 2.2 Daftari la Risiti & Re-print Thermal -->
+      <section id="v-daftari-risiti" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#129534; Daftari la Risiti Zote</h3>
+            <input type="text" id="searchReceipt" class="inp no-print" style="max-width:250px;" placeholder="Live Search risiti/jina..." onkeyup="filterRows('tb-risiti','searchReceipt')">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Auto-ID</th><th>Mwanafunzi</th><th>Maelezo</th><th>Njia</th><th>Kiasi (TZS)</th><th class="no-print">Hatua</th></tr></thead>
+              <tbody id="tb-risiti"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.3 Taarifa ya Mzazi (A4 Page 1 Print/PDF) -->
+      <section id="v-taarifa-mzazi" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128196; Andaa Taarifa ya Mzazi (A4 Page 1)</h3></div>
+          <div class="form-grid">
+            <div class="f-group">
+              <label>Chagua Mwanafunzi</label>
+              <select id="parentStmtStu" class="inp" onchange="generateParentA4()"></select>
+            </div>
+            <div class="f-group">
+              <label>Maagizo / Maelekezo kwa Mzazi</label>
+              <input type="text" id="parentNotes" class="inp" placeholder="Mfano: Tafadhali kamilisha salio kabla ya mitihani..." onkeyup="generateParentA4()">
+            </div>
+          </div>
+          <button class="btn btn-dark" onclick="window.print()">&#128424; Print / Hifadhi PDF (A4 Page 1)</button>
+        </div>
+        <div class="a4-sheet" id="a4ParentSheet"></div>
+      </section>
+
+      <!-- 2.4 Mapato ya Miradi ya Shule -->
+      <section id="v-miradi" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#127805; Mapato ya Miradi ya Shule</h3></div>
+          <form id="formMiradi" class="form-grid">
+            <div class="f-group"><label>Mradi</label><select id="prjName" class="inp"><option>Shamba la Shule</option><option>Duka la Shule</option><option>Ukumbi</option><option>Mifugo</option></select></div>
+            <div class="f-group"><label>Maelezo</label><input type="text" id="prjDesc" class="inp" placeholder="Mauzo ya mazao/huduma" required></div>
+            <div class="f-group"><label>Kiasi (TZS)</label><input type="number" id="prjAmt" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">Hifadhi Mapato</button></div>
+          </form>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Mradi</th><th>Maelezo</th><th>Kiasi (TZS)</th></tr></thead><tbody id="tb-miradi"></tbody></table></div></div>
+      </section>
+
+      <!-- 2.5 Usuluhishi wa Malipo ya Simu & Benki -->
+      <section id="v-simu-benki" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128241; Uhakiki wa Miamala ya Simu & Benki TZ</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Risiti</th><th>Mtandao / Benki</th><th>Mwanafunzi</th><th>Kiasi (TZS)</th><th>Hali ya Uhakiki</th></tr></thead>
+              <tbody id="tb-simu-benki"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 3.1 Orodha ya Wadaiwa wa Ada -->
+      <section id="v-wadaiwa-ada" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#9888;&#65039; Wadaiwa wa Ada</h3>
+            <input type="text" id="searchDebtor" class="inp no-print" style="max-width:250px;" placeholder="Chuja darasa, mkondo, kategori..." onkeyup="filterRows('tb-wadaiwa-ada','searchDebtor')">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Jina</th><th>Darasa/Mkondo</th><th>Kategori</th><th>Ada (TZS)</th><th>Imelipwa</th><th>Deni</th></tr></thead>
+              <tbody id="tb-wadaiwa-ada"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.2 Orodha ya Wadaiwa wa Michango -->
+      <section id="v-wadaiwa-michango" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128230; Wadaiwa wa Michango (Chakula / Vifaa)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mwanafunzi</th><th>Darasa</th><th>Mchango Unaodaiwa</th><th>Hali</th></tr></thead>
+              <tbody id="tb-wadaiwa-michango"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.3 Tuma Vikumbusho vya SMS -->
+      <section id="v-sms-wadaiwa" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128242; Tuma Kikumbusho cha SMS (Kupitia Simu ya Mhasibu)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mwanafunzi</th><th>Simu ya Mzazi</th><th>Deni (TZS)</th><th>Hatua</th></tr></thead>
+              <tbody id="tb-sms-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 3.4 Punguzo & Ufadhili (Scholarship) -->
+      <section id="v-scholarship" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#127891; Sajili Punguzo / Ufadhili (Scholarship)</h3></div>
+          <form id="formScholar" class="form-grid">
+            <div class="f-group"><label>Mwanafunzi</label><select id="schStu" class="inp"></select></div>
+            <div class="f-group"><label>Mfadhili / Aina</label><input type="text" id="schSponsor" class="inp" placeholder="Mfano: TASAF / Bodi ya Shule" required></div>
+            <div class="f-group"><label>Kiasi cha Punguzo (TZS)</label><input type="number" id="schAmt" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">Hifadhi Ufadhili</button></div>
+          </form>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Mwanafunzi</th><th>Mfadhili</th><th>Kiasi (TZS)</th></tr></thead><tbody id="tb-scholar"></tbody></table></div></div>
+      </section>
+
+      <!-- 3.5 Misamaha ya Uongozi & Marejesho (Refunds) -->
+      <section id="v-misamaha" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128221; Misamaha ya Uongozi & Marejesho (Refunds)</h3></div>
+          <form id="formWaiver" class="form-grid">
+            <div class="f-group"><label>Aina</label><select id="wavType" class="inp"><option>Msamaha wa Bodi/Mkuu</option><option>Rejesho la Fedha (Refund)</option></select></div>
+            <div class="f-group"><label>Mwanafunzi</label><input type="text" id="wavStu" class="inp" required></div>
+            <div class="f-group"><label>Kiasi (TZS)</label><input type="number" id="wavAmt" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-amber">Rekodi</button></div>
+          </form>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Aina</th><th>Mwanafunzi</th><th>Kiasi (TZS)</th></tr></thead><tbody id="tb-waiver"></tbody></table></div></div>
+      </section>
+      <!-- 4.1 Bajeti ya Mwaka (Mkuu wa Shule) -->
+      <section id="v-bajeti" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128202; Bajeti ya Mwaka Iliyopangwa na Mkuu wa Shule</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nyanja / Idara</th><th>Bajeti Iliyopangwa (TZS)</th><th>Imetumika</th><th>Salio Lililobaki</th></tr></thead>
+              <tbody id="tb-bajeti"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.2 Omba Matumizi (Maazimio ya Kikao) -->
+      <section id="v-omba-matumizi" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128221; Tuma Ombi la Matumizi kwa Mkuu wa Shule</h3></div>
+          <form id="formOmbi">
+            <div class="form-grid">
+              <div class="f-group"><label>Nyanja ya Bajeti</label><select id="reqCat" class="inp"><option>Chakula & Jikoni</option><option>Taaluma & Mitihani</option><option>Maabara & Vifaa</option><option>Uendeshaji & Ujenzi</option></select></div>
+              <div class="f-group"><label>Mahitaji (Pesa/Vifaa/Chakula)</label><input type="text" id="reqItem" class="inp" placeholder="Mfano: Gunia 10 za Maharage" required></div>
+              <div class="f-group"><label>Kiasi Kinachoombwa (TZS)</label><input type="number" id="reqAmt" class="inp" required></div>
+              <div class="f-group"><label>Namba & Muhtasari wa Kikao</label><input type="text" id="reqMin" class="inp" placeholder="Kikao Na. 04/2026 - Manunuzi" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">&#128228; Tuma Ombi kwa Mkuu wa Shule</button>
           </form>
         </div>
       </section>
 
-      <!-- 3. SUB-PART: ORODHA YA MAPATO -->
-      <section id="panel-orodha-mapato" class="view-panel">
-        <div class="box-card">
-          <div class="box-header">
-            <h3>&#128203; Kumbukumbu za Mapato Yote</h3>
-            <input type="text" id="searchIncome" class="ctrl-input no-print" style="max-width: 250px;" placeholder="Tafuta jina au risiti..." onkeyup="filterTable('tb-income', 'searchIncome')">
+      <!-- 4.3 Hali ya Maombi Yaliyotumwa -->
+      <section id="v-hali-maombi" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#9203; Hali ya Maombi Yaliyotumwa</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nyanja</th><th>Mahitaji</th><th>Maazimio</th><th>Kiasi (TZS)</th><th>Hali</th><th class="no-print">Uthibitisho</th></tr></thead>
+              <tbody id="tb-maombi"></tbody>
+            </table>
           </div>
-          <div style="overflow-x: auto;">
+        </div>
+      </section>
+
+      <!-- 4.4 Utekelezaji & Vocha za Malipo (Vouchers) -->
+      <section id="v-vocha" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#129534; Vocha za Malipo & Petty Cash</h3>
+            <button class="btn btn-dark no-print" onclick="window.print()">&#128424; Chapisha Vocha</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vocha Na.</th><th>Maelezo (Idhini ya Mkuu)</th><th>Kiasi (TZS)</th><th>Hali</th></tr></thead>
+              <tbody id="tb-vocha"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 5.1 Stoo ya Vyakula (In & Out) -->
+      <section id="v-stoo-chakula" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#127806; Daftari la Stoo ya Vyakula (In & Out)</h3></div>
+          <form id="formFoodStore" class="form-grid">
+            <div class="f-group"><label>Aina ya Chakula</label><select id="foodItem" class="inp"><option>Mahindi (Kg)</option><option>Maharage (Kg)</option><option>Mchele (Kg)</option><option>Sukari (Kg)</option><option>Mafuta ya Kupikia (Lita)</option></select></div>
+            <div class="f-group"><label>Kitendo</label><select id="foodAction" class="inp"><option value="IN">Ingia Stoo (IN +)</option><option value="OUT">Toka Kwenda Jikoni (OUT -)</option></select></div>
+            <div class="f-group"><label>Kiasi (Kg / Lita)</label><input type="number" id="foodQty" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">Hifadhi Stoo Chakula</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Chakula</th><th>Kilichoingia (IN)</th><th>Kilichotoka (OUT)</th><th>Salio Stoo</th></tr></thead>
+              <tbody id="tb-food-store"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.2 Stoo ya Vifaa vya Ujenzi & Taaluma -->
+      <section id="v-stoo-vifaa" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128230; Daftari la Stoo ya Vifaa (Ujenzi, Taaluma & Maabara)</h3></div>
+          <form id="formMatStore" class="form-grid">
+            <div class="f-group"><label>Jina la Kifaa</label><input type="text" id="matName" class="inp" placeholder="Mfano: Simenti, Karatasi A4, Chaki" required></div>
+            <div class="f-group"><label>Idara</label><select id="matDept" class="inp"><option>Ujenzi</option><option>Taaluma</option><option>Maabara</option><option>Maktaba</option></select></div>
+            <div class="f-group"><label>Idadi Iliyoingia</label><input type="number" id="matQty" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">Ingiza Stoo Vifaa</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kifaa</th><th>Idara</th><th>Salio Lililopo</th></tr></thead>
+              <tbody id="tb-mat-store"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 5.3 Toa Bidhaa Stoo (Baada ya Idhini) -->
+      <section id="v-toa-stoo" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128228; Toa Bidhaa Stoo Kwenda Idara Husika</h3></div>
+          <form id="formIssueStore" class="form-grid">
+            <div class="f-group"><label>Chagua Kifaa Stoo</label><select id="issueMatSelect" class="inp"></select></div>
+            <div class="f-group"><label>Idara Mpokeaji</label><input type="text" id="issueReceiver" class="inp" placeholder="Mfano: Idara ya Mitihani" required></div>
+            <div class="f-group"><label>Idadi Inayotolewa</label><input type="number" id="issueQty" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-amber">Toa Bidhaa</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kifaa</th><th>Mpokeaji</th><th>Idadi</th><th>Tarehe</th></tr></thead>
+              <tbody id="tb-issued-log"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.4 Tahadhari ya Upungufu & Mali za Kudumu (Assets) -->
+      <section id="v-assets" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#127970; Sajili Mali ya Kudumu ya Shule (Fixed Assets)</h3></div>
+          <form id="formAsset" class="form-grid">
+            <div class="f-group"><label>Jina la Mali</label><input type="text" id="astName" class="inp" placeholder="Mfano: Kompyuta / Jenereta / Basi" required></div>
+            <div class="f-group"><label>Namba ya Utambulisho</label><input type="text" id="astCode" class="inp" placeholder="AST-001" required></div>
+            <div class="f-group"><label>Hali Yake</label><select id="astCond" class="inp"><option>Nzima (Inafanya Kazi)</option><option>Inahitaji Matengenezo</option></select></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-purple">Sajili Mali</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div id="lowStockAlerts" style="margin-bottom:15px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Namba</th><th>Mali ya Kudumu</th><th>Hali</th></tr></thead>
+              <tbody id="tb-assets"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- 6.1 Malipo ya Mishahara & Posho (Payroll) -->
+      <section id="v-payroll" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128179; Andaa Mshahara / Posho ya Mtumishi</h3></div>
+          <form id="formPayroll" class="form-grid">
+            <div class="f-group"><label>Jina la Mwalimu / Mtumishi</label><input type="text" id="payStaffName" class="inp" placeholder="Mfano: Mwl. Baraka" required></div>
+            <div class="f-group"><label>Aina ya Malipo</label><select id="payStaffType" class="inp"><option>Mshahara wa Mwezi</option><option>Posho ya Kambi</option><option>Posho ya Masahihisho</option><option>Usimamizi wa Mitihani</option></select></div>
+            <div class="f-group"><label>Kiasi Ghafi (Gross TZS)</label><input type="number" id="payStaffGross" class="inp" placeholder="Mfano: 850000" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">Kokotoa & Lipa</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mtumishi</th><th>Aina</th><th>Gross (TZS)</th><th>Makato (15%)</th><th>Net Pay (TZS)</th></tr></thead>
+              <tbody id="tb-payroll"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.2 Makato ya Kisheria (NSSF, PSSSF, PAYE, NHIF) -->
+      <section id="v-makato" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128203; Muhtasari wa Makato ya Kisheria (NSSF, PSSSF, PAYE, NHIF)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mtumishi</th><th>NSSF/PSSSF (5%)</th><th>PAYE (7%)</th><th>NHIF (3%)</th><th>Jumla Makato</th></tr></thead>
+              <tbody id="tb-makato"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.3 Akaunti & Malipo ya Wazabuni (Suppliers) -->
+      <section id="v-wazabuni" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128666; Sajili Mzabuni & Malipo (Suppliers)</h3></div>
+          <form id="formSupplier" class="form-grid">
+            <div class="f-group"><label>Jina la Mzabuni / Kampuni</label><input type="text" id="supName" class="inp" placeholder="Mfano: Mwanza Traders Ltd" required></div>
+            <div class="f-group"><label>Bidhaa / Huduma</label><input type="text" id="supGoods" class="inp" placeholder="Mfano: Nafaka & Vyakula" required></div>
+            <div class="f-group"><label>Deni / Mkataba (TZS)</label><input type="number" id="supTotal" class="inp" required></div>
+            <div class="f-group"><label>Kilicholipwa (TZS)</label><input type="number" id="supPaid" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">Hifadhi Mzabuni</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mzabuni</th><th>Bidhaa</th><th>Jumla (TZS)</th><th>Imelipwa</th><th>Salio la Deni</th></tr></thead>
+              <tbody id="tb-wazabuni"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- =========================================================
+           MAIN PART 7: BENKI, KASMA & KUFUNGA HESABU (SUB-PARTS 2)
+           ========================================================= -->
+      <section id="v-benki" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#127974; Rekodi Fedha Zilizopelekwa Benki (Bank Deposits)</h3></div>
+          <form id="formBank" class="form-grid">
+            <div class="f-group"><label>Akaunti ya Benki</label><select id="bnkName" class="inp"><option>NMB Bank - Akaunti Kuu</option><option>CRDB Bank - Akaunti ya Ada</option></select></div>
+            <div class="f-group"><label>Namba ya Pay-in Slip</label><input type="text" id="bnkSlip" class="inp" placeholder="SLP-8890" required></div>
+            <div class="f-group"><label>Kiasi (TZS)</label><input type="number" id="bnkAmt" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">Hifadhi Bank Deposit</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Benki</th><th>Pay-in Slip</th><th>Kiasi (TZS)</th><th>Tarehe</th></tr></thead>
+              <tbody id="tb-benki"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-reconcile" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#9989; Usuluhishi wa Benki & Kufunga Hesabu za Mwezi</h3>
+            <button class="btn btn-dark no-print" onclick="alert('Vitabu vya mwezi vimefungwa na kuhifadhiwa kikamilifu!')">&#128274; Funga Vitabu vya Mwezi</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Akaunti</th><th>Salio la Mfumo (TZS)</th><th>Hali ya Usuluhishi</th></tr></thead>
+              <tbody id="tb-reconcile"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MAIN PART 8: WANAFUNZI & FOMU YA CLEARANCE (SUB-PARTS 3)
+           ========================================================= -->
+      <section id="v-sajili-stu" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#127891; Usajili wa Mwanafunzi Mpya</h3></div>
+          <form id="formNewStu">
+            <div class="form-grid">
+              <div class="f-group"><label>Jina Kamili</label><input type="text" id="nStuName" class="inp" placeholder="Mfano: Neema Joseph" required></div>
+              <div class="f-group"><label>Darasa & Mkondo</label><input type="text" id="nStuClass" class="inp" placeholder="Mfano: Kidato cha 3 - A" required></div>
+              <div class="f-group"><label>Kategori (Kiwango cha Ada)</label><select id="nStuCat" class="inp"><option value="Hostel">Hostel (TZS 950,000)</option><option value="Kutwa">Kutwa (TZS 450,000)</option><option value="Kambi">Kambi ya Masomo (TZS 200,000)</option></select></div>
+              <div class="f-group"><label>Simu ya Mzazi</label><input type="tel" id="nStuPhone" class="inp" placeholder="07XXXXXXXX" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">&#128190; Sajili Mwanafunzi</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="v-orodha-stu" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#128203; Orodha ya Wanafunzi & Viwango vya Ada</h3>
+            <input type="text" id="searchStuAll" class="inp no-print" style="max-width:250px;" placeholder="Live Search mwanafunzi..." onkeyup="filterRows('tb-orodha-stu','searchStuAll')">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Jina</th><th>Darasa/Mkondo</th><th>Kategori</th><th>Ada (TZS)</th><th>Imelipwa</th><th>Salio</th></tr></thead>
+              <tbody id="tb-orodha-stu"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-clearance" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#9997;&#65039; Fomu ya Clearance (Saini Kidigitali ya Idara Zote)</h3></div>
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Namba ya Risiti</th>
                   <th>Mwanafunzi</th>
-                  <th>Kidato</th>
-                  <th>Maelezo</th>
-                  <th>Kiasi (TZS)</th>
-                  <th class="no-print">Hatua</th>
+                  <th>Mhasibu</th>
+                  <th>Maktaba</th>
+                  <th>Mtaaluma</th>
+                  <th>Maabara</th>
+                  <th>Michezo</th>
+                  <th>Mazingira</th>
+                  <th>Mkuu Shule</th>
                 </tr>
               </thead>
-              <tbody id="tb-income"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      <!-- 4. SUB-PART: REKODI MATUMIZI -->
-      <section id="panel-ingiza-matumizi" class="view-panel">
-        <div class="box-card">
-          <div class="box-header"><h3>&#128184; Sajili Matumizi ya Shule</h3></div>
-          <form id="expenseForm">
-            <div class="grid-form">
-              <div class="field-group">
-                <label>Maelezo ya Matumizi</label>
-                <input type="text" id="expDesc" class="ctrl-input" placeholder="Mfano: Ununuzi wa Karatasi za Mitihani" required>
-              </div>
-              <div class="field-group">
-                <label>Idara Husika</label>
-                <select id="expDept" class="ctrl-input">
-                  <option>Utawala</option>
-                  <option>Maabara</option>
-                  <option>Maktaba</option>
-                  <option>Jikoni / Chakula</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label>Kiasi Kilichotumika (TZS)</label>
-                <input type="number" id="expAmount" class="ctrl-input" placeholder="Mfano: 85000" required>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-blue">&#128190; Hifadhi Matumizi</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- 5. SUB-PART: ORODHA YA MATUMIZI -->
-      <section id="panel-orodha-matumizi" class="view-panel">
-        <div class="box-card">
-          <div class="box-header"><h3>&#128196; Orodha ya Matumizi Yaliyofanyika</h3></div>
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Kumbukumbu</th>
-                  <th>Maelezo</th>
-                  <th>Idara</th>
-                  <th>Kiasi (TZS)</th>
-                  <th class="no-print">Hatua</th>
-                </tr>
-              </thead>
-              <tbody id="tb-expense"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. PANEL YA RIPOTI (A4 & EXCEL) -->
-      <section id="panel-ripoti" class="view-panel">
-        <div class="box-card">
-          <div class="box-header">
-            <h3>&#128424; Ripoti Kuu ya Fedha (Mapato vs Matumizi)</h3>
-            <div class="no-print" style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-dark" onclick="window.print()">&#128424; Chapisha Ripoti (A4 / PDF)</button>
-              <button type="button" class="btn btn-green" onclick="exportFinanceCSV()">&#128202; Pakua Excel (CSV)</button>
-            </div>
-          </div>
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Aina</th>
-                  <th>Kumbukumbu</th>
-                  <th>Maelezo / Mhusika</th>
-                  <th>Kiasi (TZS)</th>
-                </tr>
-              </thead>
-              <tbody id="tb-full-report"></tbody>
+              <tbody id="tb-clearance"></tbody>
             </table>
           </div>
         </div>
@@ -584,167 +782,361 @@
     </main>
   </div>
   <script>
-    // 1. Pakia Jina na Picha ya Mtumiaji
-    document.addEventListener("DOMContentLoaded", function () {
-      const savedName = localStorage.getItem("activeUserName");
-      if (savedName) {
-        document.getElementById("sidebarUserName").textContent = savedName;
-      }
+    const FEE_RATES = { Hostel: 950000, Kutwa: 450000, Kambi: 200000 };
 
-      const savedPhoto = localStorage.getItem("mhasibuProfilePhoto");
-      if (savedPhoto) {
-        document.getElementById("profilePicDisplay").src = savedPhoto;
-      }
-
-      document.getElementById("topDate").textContent = new Date().toLocaleDateString("sw-TZ", {
-        weekday: "long", year: "numeric", month: "short", day: "numeric"
-      });
-
-      renderFinanceData();
-    });
-
-    // Kubadilisha na kuhifadhi picha ya mtumiaji
-    document.getElementById("photoInput").addEventListener("change", function (e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (event) {
-        document.getElementById("profilePicDisplay").src = event.target.result;
-        localStorage.setItem("mhasibuProfilePhoto", event.target.result);
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // 2. Kufungua Parts na Sub-parts bila kuganda
-    function toggleSubMenu(subId) {
-      const sub = document.getElementById(subId);
-      if (sub) sub.classList.toggle("open");
-    }
-
-    function openPanel(panelId, btnEl) {
-      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
-      const target = document.getElementById(panelId);
-      if (target) target.classList.add("active");
-
-      if (btnEl) {
-        document.querySelectorAll(".part-btn, .sub-btn").forEach(b => {
-          b.classList.remove("active", "active-sub");
-        });
-        btnEl.classList.add(btnEl.classList.contains("sub-btn") ? "active-sub" : "active");
-      }
-    }
-
-    // 3. Hifadhi ya Data ya Mhasibu
-    let finDB = JSON.parse(localStorage.getItem("mhasibuFinanceDB")) || {
-      incomes: [
-        { id: "RCT-1001", student: "Asha Juma", cls: "Kidato cha 4", type: "Ada ya Shule", amount: 350000 }
+    let mhasibuDB = JSON.parse(localStorage.getItem("mhasibuFull31DB")) || {
+      students: [
+        { id: "STU-001", name: "Asha Juma", cls: "Kidato cha 4 - A", cat: "Hostel", phone: "0712000111", paid: 600000, mchangoDue: "Hakuna", clearance: { mhasibu: false, maktaba: true, mtaaluma: true, maabara: true, michezo: true, mazingira: true, mkuu: false } },
+        { id: "STU-002", name: "Baraka Musa", cls: "Kidato cha 2 - B", cat: "Kutwa", phone: "0754000222", paid: 250000, mchangoDue: "Gunia 1 Mahindi", clearance: { mhasibu: false, maktaba: false, mtaaluma: true, maabara: true, michezo: true, mazingira: true, mkuu: false } },
+        { id: "STU-003", name: "Neema Joseph", cls: "Kidato cha 3 - A", cat: "Kambi", phone: "0655000333", paid: 200000, mchangoDue: "Hakuna", clearance: { mhasibu: true, maktaba: true, mtaaluma: true, maabara: true, michezo: true, mazingira: true, mkuu: true } }
       ],
-      expenses: [
-        { id: "EXP-501", desc: "Vifaa vya Ofisi", dept: "Utawala", amount: 45000 }
-      ]
+      receipts: [
+        { id: "RCT-1001", stuId: "STU-001", stuName: "Asha Juma", channel: "Ada ya Shule", method: "NMB Bank", amount: 600000, date: "2026-12-01" }
+      ],
+      projects: [{ name: "Shamba la Shule", desc: "Mauzo ya Mahindi", amount: 1200000 }],
+      scholarships: [{ stuName: "Baraka Musa", sponsor: "Bodi ya Shule", amount: 100000 }],
+      waivers: [],
+      budgets: [
+        { cat: "Chakula & Jikoni", total: 15000000, used: 4200000 },
+        { cat: "Taaluma & Mitihani", total: 8000000, used: 2100000 },
+        { cat: "Maabara & Vifaa", total: 6000000, used: 1500000 },
+        { cat: "Uendeshaji & Ujenzi", total: 10000000, used: 3000000 }
+      ],
+      requests: [
+        { id: "REQ-01", cat: "Chakula & Jikoni", item: "Maharage Gunia 5", min: "Kikao 02/2026", amount: 650000, status: "Approved" }
+      ],
+      foodStore: [
+        { name: "Mahindi (Kg)", inQty: 2000, outQty: 800 },
+        { name: "Maharage (Kg)", inQty: 800, outQty: 650 },
+        { name: "Mchele (Kg)", inQty: 1000, outQty: 400 }
+      ],
+      matStore: [
+        { name: "Karatasi A4 (Reams)", dept: "Taaluma", qty: 45 },
+        { name: "Simenti (Mifuko)", dept: "Ujenzi", qty: 12 }
+      ],
+      issuedLog: [],
+      assets: [{ code: "AST-001", name: "Jenereta Kuu (KVA 50)", cond: "Nzima (Inafanya Kazi)" }],
+      payroll: [{ name: "Mwl. Grace", type: "Mshahara wa Mwezi", gross: 900000 }],
+      suppliers: [{ name: "Mwanza Nafaka Ltd", goods: "Mahindi & Maharage", total: 3500000, paid: 2500000 }],
+      banks: [{ bank: "NMB Bank - Akaunti Kuu", slip: "SLP-4410", amount: 600000, date: "2026-12-02" }],
+      audit: [{ time: "Leo 08:00", user: "Mhasibu Mkuu", action: "Kufungua mfumo wa hesabu" }]
     };
 
-    function saveFinDB() {
-      localStorage.setItem("mhasibuFinanceDB", JSON.stringify(finDB));
-      renderFinanceData();
+    function logAudit(text) {
+      const user = document.getElementById("loggedUserName").textContent;
+      mhasibuDB.audit.unshift({ time: new Date().toLocaleTimeString("sw-TZ"), user: user, action: text });
     }
 
-    function renderFinanceData() {
-      const totalInc = finDB.incomes.reduce((sum, item) => sum + Number(item.amount), 0);
-      const totalExp = finDB.expenses.reduce((sum, item) => sum + Number(item.amount), 0);
-      const balance = totalInc - totalExp;
-
-      document.getElementById("stat-income").textContent = "TZS " + totalInc.toLocaleString();
-      document.getElementById("stat-expense").textContent = "TZS " + totalExp.toLocaleString();
-      document.getElementById("stat-balance").textContent = "TZS " + balance.toLocaleString();
-
-      document.getElementById("tb-income").innerHTML = finDB.incomes.map((inc, idx) => `
-        <tr>
-          <td><strong>${inc.id}</strong></td>
-          <td>${inc.student}</td>
-          <td>${inc.cls}</td>
-          <td>${inc.type}</td>
-          <td style="color:#059669; font-weight:600;">${Number(inc.amount).toLocaleString()}</td>
-          <td class="no-print"><button class="btn btn-red btn-sm" onclick="deleteRecord('incomes', ${idx})">Futa</button></td>
-        </tr>
-      `).join("");
-
-      document.getElementById("tb-expense").innerHTML = finDB.expenses.map((exp, idx) => `
-        <tr>
-          <td><strong>${exp.id}</strong></td>
-          <td>${exp.desc}</td>
-          <td>${exp.dept}</td>
-          <td style="color:#dc2626; font-weight:600;">${Number(exp.amount).toLocaleString()}</td>
-          <td class="no-print"><button class="btn btn-red btn-sm" onclick="deleteRecord('expenses', ${idx})">Futa</button></td>
-        </tr>
-      `).join("");
-
-      const reportRows = [
-        ...finDB.incomes.map(i => `<tr><td style="color:#059669; font-weight:600;">Mapato (+)</td><td>${i.id}</td><td>${i.student} (${i.type})</td><td>${Number(i.amount).toLocaleString()}</td></tr>`),
-        ...finDB.expenses.map(e => `<tr><td style="color:#dc2626; font-weight:600;">Matumizi (-)</td><td>${e.id}</td><td>${e.desc} (${e.dept})</td><td>${Number(e.amount).toLocaleString()}</td></tr>`)
-      ];
-      document.getElementById("tb-full-report").innerHTML = reportRows.join("");
+    function saveAllDB() {
+      localStorage.setItem("mhasibuFull31DB", JSON.stringify(mhasibuDB));
+      renderAllViews();
     }
-    // 4. Kusajili Mapato na Matumizi
-    document.getElementById("incomeForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      finDB.incomes.unshift({
-        id: "RCT-" + Math.floor(1000 + Math.random() * 9000),
-        student: document.getElementById("incStudent").value,
-        cls: document.getElementById("incClass").value,
-        type: document.getElementById("incType").value,
-        amount: document.getElementById("incAmount").value
-      });
-      this.reset();
-      saveFinDB();
-      alert("Risiti ya malipo imehifadhiwa kikamilifu!");
+
+    // Picha ya Mtumiaji & Tarehe
+    document.addEventListener("DOMContentLoaded", () => {
+      const u = localStorage.getItem("activeUserName");
+      if (u) document.getElementById("loggedUserName").textContent = u;
+      const pic = localStorage.getItem("mhasibuAvatarPic");
+      if (pic) document.getElementById("userAvatar").src = pic;
+      document.getElementById("currentDateTop").textContent = new Date().toLocaleDateString("sw-TZ", { weekday: "long", year: "numeric", month: "short", day: "numeric" });
+      renderAllViews();
     });
 
-    document.getElementById("expenseForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      finDB.expenses.unshift({
-        id: "EXP-" + Math.floor(100 + Math.random() * 900),
-        desc: document.getElementById("expDesc").value,
-        dept: document.getElementById("expDept").value,
-        amount: document.getElementById("expAmount").value
-      });
-      this.reset();
-      saveFinDB();
-      alert("Matumizi yamehifadhiwa kikamilifu!");
+    document.getElementById("avatarInput").addEventListener("change", function(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { document.getElementById("userAvatar").src = ev.target.result; localStorage.setItem("mhasibuAvatarPic", ev.target.result); };
+      r.readAsDataURL(f);
     });
 
-    function deleteRecord(listName, index) {
-      if (confirm("Je, una uhakika unataka kufuta rekodi hii?")) {
-        finDB[listName].splice(index, 1);
-        saveFinDB();
-      }
+    function toggleGroup(grpId, btn) {
+      document.getElementById(grpId).classList.toggle("open");
+      document.querySelectorAll(".main-part-btn").forEach(b => b.classList.remove("active-part"));
+      btn.classList.add("active-part");
     }
 
-    function filterTable(tbodyId, inputId) {
-      const q = document.getElementById(inputId).value.toLowerCase();
-      document.querySelectorAll(`#${tbodyId} tr`).forEach(row => {
-        row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+    function showView(viewId, subBtn) {
+      document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      if (subBtn) {
+        document.querySelectorAll(".sub-part-btn").forEach(b => b.classList.remove("active-sub"));
+        subBtn.classList.add("active-sub");
+      }
+      if (viewId === "v-taarifa-mzazi") generateParentA4();
+    }
+
+    function filterRows(tbId, inpId) {
+      const q = document.getElementById(inpId).value.toLowerCase();
+      document.querySelectorAll(`#${tbId} tr`).forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none");
+    }
+    function renderAllViews() {
+      // KPI & Chati
+      const totalReceipts = mhasibuDB.receipts.reduce((s, r) => s + Number(r.amount), 0);
+      const totalProjects = mhasibuDB.projects.reduce((s, p) => s + Number(p.amount), 0);
+      const totalIncome = totalReceipts + totalProjects;
+
+      let totalExpected = 0, totalPaid = 0;
+      let catStats = { Hostel: { cnt: 0, exp: 0, paid: 0 }, Kutwa: { cnt: 0, exp: 0, paid: 0 }, Kambi: { cnt: 0, exp: 0, paid: 0 } };
+
+      mhasibuDB.students.forEach(st => {
+        const fee = FEE_RATES[st.cat] || 450000;
+        totalExpected += fee;
+        totalPaid += Number(st.paid);
+        if (catStats[st.cat]) {
+          catStats[st.cat].cnt++;
+          catStats[st.cat].exp += fee;
+          catStats[st.cat].paid += Number(st.paid);
+        }
       });
+
+      const totalDebt = Math.max(0, totalExpected - totalPaid);
+      const totalBudgetBal = mhasibuDB.budgets.reduce((s, b) => s + (b.total - b.used), 0);
+      const totalExpenses = mhasibuDB.budgets.reduce((s, b) => s + b.used, 0);
+
+      document.getElementById("kpi-makusanyo").textContent = "TZS " + totalIncome.toLocaleString();
+      document.getElementById("kpi-madeni").textContent = "TZS " + totalDebt.toLocaleString();
+      document.getElementById("kpi-bajeti").textContent = "TZS " + totalBudgetBal.toLocaleString();
+      document.getElementById("kpi-salio").textContent = "TZS " + (totalIncome - totalExpenses).toLocaleString();
+
+      // Bar Charts
+      ["Hostel", "Kutwa", "Kambi"].forEach(c => {
+        const pct = catStats[c].exp > 0 ? Math.round((catStats[c].paid / catStats[c].exp) * 100) : 0;
+        document.getElementById("lbl-" + c.toLowerCase()).textContent = pct + "% (TZS " + catStats[c].paid.toLocaleString() + ")";
+        document.getElementById("bar-" + c.toLowerCase()).style.width = pct + "%";
+      });
+
+      // Mlinganisho & Kategori
+      document.getElementById("tb-mlinganisho").innerHTML = `
+        <tr><td>Jumla ya Mapato (Ada + Miradi)</td><td style="color:#059669;font-weight:700;">${totalIncome.toLocaleString()}</td><td><span class="badge b-green">Imara</span></td></tr>
+        <tr><td>Jumla ya Matumizi ya Bajeti</td><td style="color:#dc2626;font-weight:700;">${totalExpenses.toLocaleString()}</td><td><span class="badge b-yellow">Ndani ya Bajeti</span></td></tr>
+        <tr><td>Salio Halisi</td><td style="font-weight:700;">${(totalIncome - totalExpenses).toLocaleString()}</td><td><span class="badge b-green">Ziada</span></td></tr>
+      `;
+
+      document.getElementById("tb-kategori").innerHTML = ["Hostel", "Kutwa", "Kambi"].map(c => `
+        <tr><td><strong>${c}</strong></td><td>${catStats[c].cnt}</td><td>${catStats[c].exp.toLocaleString()}</td><td>${catStats[c].paid.toLocaleString()}</td><td style="color:#dc2626;">${(catStats[c].exp - catStats[c].paid).toLocaleString()}</td></tr>
+      `).join("");
+
+      // Audit & Cashbook
+      document.getElementById("tb-audit").innerHTML = mhasibuDB.audit.map(a => `<tr><td>${a.time}</td><td><strong>${a.user}</strong></td><td>${a.action}</td></tr>`).join("");
+      document.getElementById("tb-cashbook").innerHTML = [
+        ...mhasibuDB.receipts.map(r => `<tr><td>${r.id}</td><td>${r.stuName} (${r.channel})</td><td style="color:#059669;">${Number(r.amount).toLocaleString()}</td><td>-</td></tr>`),
+        ...mhasibuDB.requests.filter(q => q.status === "Approved").map(q => `<tr><td>${q.id}</td><td>${q.item}</td><td>-</td><td style="color:#dc2626;">${Number(q.amount).toLocaleString()}</td></tr>`)
+      ].join("");
+
+      // Dropdowns za Wanafunzi
+      const stuOptions = mhasibuDB.students.map(s => `<option value="${s.id}">${s.name} (${s.cls} - ${s.cat})</option>`).join("");
+      document.getElementById("payStuSelect").innerHTML = stuOptions;
+      document.getElementById("parentStmtStu").innerHTML = stuOptions;
+      document.getElementById("schStu").innerHTML = stuOptions;
+
+      // Daftari la Risiti & Simu/Benki
+      document.getElementById("tb-risiti").innerHTML = mhasibuDB.receipts.map((r, i) => `
+        <tr><td><strong>${r.id}</strong></td><td>${r.stuName}</td><td>${r.channel}</td><td>${r.method}</td><td>${Number(r.amount).toLocaleString()}</td>
+        <td class="no-print"><button class="btn btn-dark btn-sm" onclick="reprintThermal(${i})">&#128424; Re-print</button></td></tr>
+      `).join("");
+
+      document.getElementById("tb-simu-benki").innerHTML = mhasibuDB.receipts.map(r => `
+        <tr><td>${r.id}</td><td><strong>${r.method}</strong></td><td>${r.stuName}</td><td>${Number(r.amount).toLocaleString()}</td><td><span class="badge b-green">&#10004; Imehakikiwa</span></td></tr>
+      `).join("");
+
+      document.getElementById("tb-miradi").innerHTML = mhasibuDB.projects.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.desc}</td><td>${Number(p.amount).toLocaleString()}</td></tr>`).join("");
+
+      // Wadaiwa & SMS
+      const debtors = mhasibuDB.students.filter(s => (FEE_RATES[s.cat] - s.paid) > 0);
+      document.getElementById("tb-wadaiwa-ada").innerHTML = debtors.map(d => {
+        const fee = FEE_RATES[d.cat];
+        return `<tr><td><strong>${d.name}</strong></td><td>${d.cls}</td><td>${d.cat}</td><td>${fee.toLocaleString()}</td><td>${d.paid.toLocaleString()}</td><td style="color:#dc2626;font-weight:700;">${(fee - d.paid).toLocaleString()}</td></tr>`;
+      }).join("");
+
+      document.getElementById("tb-wadaiwa-michango").innerHTML = mhasibuDB.students.filter(s => s.mchangoDue !== "Hakuna").map(s => `
+        <tr><td><strong>${s.name}</strong></td><td>${s.cls}</td><td>${s.mchangoDue}</td><td><span class="badge b-yellow">Anadaiwa</span></td></tr>
+      `).join("");
+
+      document.getElementById("tb-sms-list").innerHTML = debtors.map(d => {
+        const bal = FEE_RATES[d.cat] - d.paid;
+        const msg = encodeURIComponent(`Mzazi wa ${d.name}, unakumbushwa kukamilisha salio la ada TZS ${bal.toLocaleString()}. Asante - Uongozi wa Shule.`);
+        return `<tr><td><strong>${d.name}</strong></td><td>${d.phone}</td><td>${bal.toLocaleString()}</td><td><a href="sms:${d.phone}?body=${msg}" class="btn btn-primary btn-sm">&#128242; Tuma SMS</a></td></tr>`;
+      }).join("");
+
+      document.getElementById("tb-scholar").innerHTML = mhasibuDB.scholarships.map(sc => `<tr><td>${sc.stuName}</td><td>${sc.sponsor}</td><td>${Number(sc.amount).toLocaleString()}</td></tr>`).join("");
+      document.getElementById("tb-waiver").innerHTML = mhasibuDB.waivers.map(w => `<tr><td>${w.type}</td><td>${w.stu}</td><td>${Number(w.amount).toLocaleString()}</td></tr>`).join("");
+
+      // Bajeti & Maombi
+      document.getElementById("tb-bajeti").innerHTML = mhasibuDB.budgets.map(b => `<tr><td><strong>${b.cat}</strong></td><td>${b.total.toLocaleString()}</td><td>${b.used.toLocaleString()}</td><td style="color:#059669;font-weight:700;">${(b.total - b.used).toLocaleString()}</td></tr>`).join("");
+      document.getElementById("tb-maombi").innerHTML = mhasibuDB.requests.map((q, idx) => `
+        <tr><td>${q.cat}</td><td>${q.item}</td><td>${q.min}</td><td>${Number(q.amount).toLocaleString()}</td>
+        <td><span class="badge ${q.status==='Approved'?'b-green':q.status==='Rejected'?'b-red':'b-yellow'}">${q.status}</span></td>
+        <td class="no-print">${q.status==='Pending'?`<button class="btn btn-green btn-sm" onclick="approveReq(${idx})">Idhinisha (Mkuu)</button>`:'Tayari'}</td></tr>
+      `).join("");
+
+      document.getElementById("tb-vocha").innerHTML = mhasibuDB.requests.filter(q => q.status === "Approved").map(q => `
+        <tr><td><strong>VCH-${q.id}</strong></td><td>${q.item} (${q.min})</td><td>${Number(q.amount).toLocaleString()}</td><td><span class="badge b-green">Imelipwa</span></td></tr>
+      `).join("");
+
+      renderStorePayrollClearance();
+    }
+    function renderStorePayrollClearance() {
+      // Stoo Chakula & Tahadhari
+      let alertsHTML = "";
+      document.getElementById("tb-food-store").innerHTML = mhasibuDB.foodStore.map(f => {
+        const bal = f.inQty - f.outQty;
+        if (bal < 200) alertsHTML += `<div style="background:#fee2e2;color:#b91c1c;padding:8px 12px;border-radius:8px;margin-bottom:6px;font-weight:600;">&#9888;&#65039; Tahadhari Stoo: ${f.name} imebaki ${bal} pekee!</div>`;
+        return `<tr><td><strong>${f.name}</strong></td><td>${f.inQty}</td><td>${f.outQty}</td><td><strong>${bal}</strong></td></tr>`;
+      }).join("");
+      document.getElementById("lowStockAlerts").innerHTML = alertsHTML || `<div style="color:#059669;font-weight:600;">&#10004; Hali ya Stoo iko salama.</div>`;
+
+      // Stoo Vifaa
+      document.getElementById("tb-mat-store").innerHTML = mhasibuDB.matStore.map(m => `<tr><td><strong>${m.name}</strong></td><td>${m.dept}</td><td>${m.qty}</td></tr>`).join("");
+      document.getElementById("issueMatSelect").innerHTML = mhasibuDB.matStore.map((m, i) => `<option value="${i}">${m.name} (Salio: ${m.qty})</option>`).join("");
+      document.getElementById("tb-issued-log").innerHTML = mhasibuDB.issuedLog.map(l => `<tr><td>${l.item}</td><td>${l.receiver}</td><td>${l.qty}</td><td>${l.date}</td></tr>`).join("");
+      document.getElementById("tb-assets").innerHTML = mhasibuDB.assets.map(a => `<tr><td><strong>${a.code}</strong></td><td>${a.name}</td><td>${a.cond}</td></tr>`).join("");
+
+      // Payroll & Makato
+      document.getElementById("tb-payroll").innerHTML = mhasibuDB.payroll.map(p => {
+        const g = Number(p.gross);
+        const ded = Math.round(g * 0.15);
+        return `<tr><td><strong>${p.name}</strong></td><td>${p.type}</td><td>${g.toLocaleString()}</td><td style="color:#dc2626;">${ded.toLocaleString()}</td><td style="color:#059669;font-weight:700;">${(g - ded).toLocaleString()}</td></tr>`;
+      }).join("");
+
+      document.getElementById("tb-makato").innerHTML = mhasibuDB.payroll.map(p => {
+        const g = Number(p.gross);
+        const nssf = Math.round(g * 0.05), paye = Math.round(g * 0.07), nhif = Math.round(g * 0.03);
+        return `<tr><td><strong>${p.name}</strong></td><td>${nssf.toLocaleString()}</td><td>${paye.toLocaleString()}</td><td>${nhif.toLocaleString()}</td><td><strong>${(nssf+paye+nhif).toLocaleString()}</strong></td></tr>`;
+      }).join("");
+
+      document.getElementById("tb-wazabuni").innerHTML = mhasibuDB.suppliers.map(s => `
+        <tr><td><strong>${s.name}</strong></td><td>${s.goods}</td><td>${Number(s.total).toLocaleString()}</td><td>${Number(s.paid).toLocaleString()}</td><td style="color:#dc2626;">${(s.total - s.paid).toLocaleString()}</td></tr>
+      `).join("");
+
+      // Benki
+      document.getElementById("tb-benki").innerHTML = mhasibuDB.banks.map(b => `<tr><td><strong>${b.bank}</strong></td><td>${b.slip}</td><td>${Number(b.amount).toLocaleString()}</td><td>${b.date}</td></tr>`).join("");
+      const bnkTotal = mhasibuDB.banks.reduce((s, b) => s + Number(b.amount), 0);
+      document.getElementById("tb-reconcile").innerHTML = `<tr><td>Akaunti Kuu za Shule (NMB & CRDB)</td><td><strong>TZS ${bnkTotal.toLocaleString()}</strong></td><td><span class="badge b-green">&#10004; Imesuluhishwa (Balanced)</span></td></tr>`;
+
+      // Wanafunzi & Clearance
+      document.getElementById("tb-orodha-stu").innerHTML = mhasibuDB.students.map(s => {
+        const fee = FEE_RATES[s.cat];
+        return `<tr><td><strong>${s.id}</strong></td><td>${s.name}</td><td>${s.cls}</td><td>${s.cat}</td><td>${fee.toLocaleString()}</td><td>${Number(s.paid).toLocaleString()}</td><td style="color:#dc2626;">${(fee - s.paid).toLocaleString()}</td></tr>`;
+      }).join("");
+
+      document.getElementById("tb-clearance").innerHTML = mhasibuDB.students.map((s, idx) => {
+        const c = s.clearance;
+        const badge = ok => ok ? `<span class="badge b-green">&#10004; Imesainiwa</span>` : `<span class="badge b-yellow">Bado</span>`;
+        return `<tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${c.mhasibu ? `<span class="badge b-green">&#9997; Mhasibu OK</span>` : `<button class="btn btn-primary btn-sm" onclick="signClearance(${idx})">Saini Sasa</button>`}</td>
+          <td>${badge(c.maktaba)}</td><td>${badge(c.mtaaluma)}</td><td>${badge(c.maabara)}</td><td>${badge(c.michezo)}</td><td>${badge(c.mazingira)}</td><td>${badge(c.mkuu)}</td>
+        </tr>`;
+      }).join("");
+    }
+    // KUSANYA ADA + AUTO-ID + SMS + THERMAL RISITI
+    document.getElementById("formKusanya").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const stuId = document.getElementById("payStuSelect").value;
+      const stu = mhasibuDB.students.find(s => s.id === stuId);
+      const channel = document.getElementById("payChannel").value;
+      const method = document.getElementById("payMethod").value;
+      const amt = Number(document.getElementById("payAmount").value);
+      const phone = document.getElementById("payParentPhone").value;
+      const autoId = "RCT-" + Math.floor(1000 + Math.random() * 9000);
+
+      stu.paid = Number(stu.paid) + amt;
+      const rec = { id: autoId, stuId: stu.id, stuName: stu.name, channel, method, amount: amt, date: new Date().toLocaleDateString("sw-TZ") };
+      mhasibuDB.receipts.unshift(rec);
+      logAudit(`Kupokea ${autoId} - TZS ${amt.toLocaleString()} kutoka kwa ${stu.name}`);
+      saveAllDB();
+
+      // Onyesha Thermal Risiti
+      showThermal(rec);
+
+      // Fungua SMS ya kawaida kwenye simu ya Mhasibu
+      const smsBody = encodeURIComponent(`RISITI ${autoId}: Tumepokea TZS ${amt.toLocaleString()} (${channel}) kwa ajili ya ${stu.name}. Salio: TZS ${(FEE_RATES[stu.cat] - stu.paid).toLocaleString()}. Asante.`);
+      window.location.href = `sms:${phone}?body=${smsBody}`;
+      this.reset();
+    });
+
+    function showThermal(r) {
+      const user = document.getElementById("loggedUserName").textContent;
+      document.getElementById("thermalArea").style.display = "block";
+      document.getElementById("thermalContent").innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:8px; margin-bottom:8px;">
+          <strong>RISITI YA MALIPO YA SHULE</strong><br>Auto-ID: ${r.id}<br>Tarehe: ${r.date}
+        </div>
+        Mwanafunzi: ${r.stuName}<br>Maelezo: ${r.channel}<br>Njia: ${r.method}<br>
+        <strong>Kiasi: TZS ${Number(r.amount).toLocaleString()}</strong><br>
+        <div style="border-top:1px dashed #000; margin-top:8px; padding-top:6px; font-size:0.8rem;">
+          Mpokeaji: ${user}<br>Asante kwa kushirikiana nasi!
+        </div>
+      `;
     }
 
-    // 5. Pakua Excel (CSV)
-    function exportFinanceCSV() {
-      let lines = ["Aina,Kumbukumbu,Maelezo,Kiasi (TZS)"];
-      finDB.incomes.forEach(i => lines.push(`"Mapato","${i.id}","${i.student} - ${i.type}","${i.amount}"`));
-      finDB.expenses.forEach(e => lines.push(`"Matumizi","${e.id}","${e.desc} - ${e.dept}","${e.amount}"`));
-
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Ripoti_Mhasibu_Shule.csv";
-      a.click();
+    function reprintThermal(idx) {
+      showThermal(mhasibuDB.receipts[idx]);
+      showView("v-kusanya");
     }
 
-    // 6. Toka (Logout) kurudi index.html
-    function logoutMhasibu() {
-      if (confirm("Je, unataka kufunga idara ya Mhasibu na kurudi ukurasa wa kuingia?")) {
-        window.location.href = "index.html";
-      }
+    // TAARIFA YA MZAZI (A4 PAGE 1)
+    function generateParentA4() {
+      const stuId = document.getElementById("parentStmtStu").value;
+      const stu = mhasibuDB.students.find(s => s.id === stuId);
+      if (!stu) return;
+      const notes = document.getElementById("parentNotes").value || "Tafadhali hakikisha unakamilisha malipo yote kwa wakati.";
+      const user = document.getElementById("loggedUserName").textContent;
+      const fee = FEE_RATES[stu.cat];
+      const stuRecs = mhasibuDB.receipts.filter(r => r.stuId === stu.id);
+
+      document.getElementById("a4ParentSheet").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #1e293b; padding-bottom:12px; margin-bottom:18px;">
+          <h2>TAARIFA YA FEDHA NA MICHANGO YA MWANAFUNZI</h2>
+          <p>Ofisi ya Mhasibu wa Shule | Tarehe: ${new Date().toLocaleDateString("sw-TZ")}</p>
+        </div>
+        <p><strong>Jina la Mwanafunzi:</strong> ${stu.name} (${stu.id}) &nbsp;|&nbsp; <strong>Darasa:</strong> ${stu.cls} &nbsp;|&nbsp; <strong>Kategori:</strong> ${stu.cat}</p>
+        <table style="margin:16px 0; border:1px solid #cbd5e1;">
+          <thead><tr><th>Risiti</th><th>Tarehe</th><th>Aina ya Mchango / Ada</th><th>Kiasi (TZS)</th></tr></thead>
+          <tbody>
+            ${stuRecs.map(r => `<tr><td>${r.id}</td><td>${r.date}</td><td>${r.channel}</td><td>${Number(r.amount).toLocaleString()}</td></tr>`).join("") || "<tr><td colspan='4'>Hakuna malipo yaliyorekodiwa bado.</td></tr>"}
+          </tbody>
+        </table>
+        <div style="background:#f8fafc; padding:12px; border:1px solid #cbd5e1; margin-bottom:15px;">
+          <strong>UFUPISHO WA HESABU:</strong> Ada Tarajiwa: TZS ${fee.toLocaleString()} | Jumla Imelipwa: TZS ${Number(stu.paid).toLocaleString()} | <strong>Salio Linalodaiwa: TZS ${(fee - stu.paid).toLocaleString()}</strong>
+        </div>
+        <p style="margin-bottom:28px;"><strong>Maagizo / Maelekezo:</strong> ${notes}</p>
+        <div style="display:flex; justify-content:space-between; margin-top:35px;">
+          <div>Imeandaliwa na: <strong>${user}</strong><br>(Mhasibu wa Shule)</div>
+          <div>Imethibitishwa na: _______________________<br><strong>Mkuu wa Shule (Saini & Muhuri)</strong></div>
+        </div>
+      `;
+    }
+
+    // FOMU ZINGINE ZOTE
+    document.getElementById("formMiradi").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.projects.unshift({ name: prjName.value, desc: prjDesc.value, amount: prjAmt.value }); logAudit("Mapato ya mradi: " + prjName.value); this.reset(); saveAllDB(); });
+    document.getElementById("formScholar").addEventListener("submit", function(e) { e.preventDefault(); const st = mhasibuDB.students.find(s => s.id === schStu.value); st.paid += Number(schAmt.value); mhasibuDB.scholarships.unshift({ stuName: st.name, sponsor: schSponsor.value, amount: schAmt.value }); logAudit("Ufadhili kwa " + st.name); this.reset(); saveAllDB(); });
+    document.getElementById("formWaiver").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.waivers.unshift({ type: wavType.value, stu: wavStu.value, amount: wavAmt.value }); logAudit(wavType.value + " - " + wavStu.value); this.reset(); saveAllDB(); });
+    document.getElementById("formOmbi").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.requests.unshift({ id: "REQ-" + Math.floor(10+Math.random()*89), cat: reqCat.value, item: reqItem.value, min: reqMin.value, amount: reqAmt.value, status: "Pending" }); logAudit("Ombi la matumizi: " + reqItem.value); this.reset(); saveAllDB(); alert("Ombi limetumwa kwa Mkuu wa Shule!"); });
+
+    function approveReq(idx) {
+      const q = mhasibuDB.requests[idx];
+      q.status = "Approved";
+      const b = mhasibuDB.budgets.find(x => x.cat === q.cat);
+      if (b) b.used += Number(q.amount);
+      logAudit("Idhini ya matumizi: " + q.item);
+      saveAllDB();
+    }
+
+    document.getElementById("formFoodStore").addEventListener("submit", function(e) { e.preventDefault(); const f = mhasibuDB.foodStore.find(x => x.name === foodItem.value); if(foodAction.value==="IN") f.inQty += Number(foodQty.value); else f.outQty += Number(foodQty.value); logAudit(`Stoo Chakula (${foodAction.value}): ${foodItem.value}`); this.reset(); saveAllDB(); });
+    document.getElementById("formMatStore").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.matStore.unshift({ name: matName.value, dept: matDept.value, qty: Number(matQty.value) }); logAudit("Stoo Vifaa: " + matName.value); this.reset(); saveAllDB(); });
+    document.getElementById("formIssueStore").addEventListener("submit", function(e) { e.preventDefault(); const m = mhasibuDB.matStore[issueMatSelect.value]; const q = Number(issueQty.value); if(q > m.qty) return alert("Salio halitoshi!"); m.qty -= q; mhasibuDB.issuedLog.unshift({ item: m.name, receiver: issueReceiver.value, qty: q, date: new Date().toLocaleDateString("sw-TZ") }); logAudit("Kutoa stoo: " + m.name); this.reset(); saveAllDB(); });
+    document.getElementById("formAsset").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.assets.unshift({ code: astCode.value, name: astName.value, cond: astCond.value }); logAudit("Usajili mali: " + astName.value); this.reset(); saveAllDB(); });
+    document.getElementById("formPayroll").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.payroll.unshift({ name: payStaffName.value, type: payStaffType.value, gross: Number(payStaffGross.value) }); logAudit("Payroll: " + payStaffName.value); this.reset(); saveAllDB(); });
+    document.getElementById("formSupplier").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.suppliers.unshift({ name: supName.value, goods: supGoods.value, total: Number(supTotal.value), paid: Number(supPaid.value) }); logAudit("Mzabuni: " + supName.value); this.reset(); saveAllDB(); });
+    document.getElementById("formBank").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.banks.unshift({ bank: bnkName.value, slip: bnkSlip.value, amount: Number(bnkAmt.value), date: new Date().toLocaleDateString("sw-TZ") }); logAudit("Bank Deposit: " + bnkSlip.value); this.reset(); saveAllDB(); });
+    document.getElementById("formNewStu").addEventListener("submit", function(e) { e.preventDefault(); mhasibuDB.students.unshift({ id: "STU-" + Math.floor(100+Math.random()*899), name: nStuName.value, cls: nStuClass.value, cat: nStuCat.value, phone: nStuPhone.value, paid: 0, mchangoDue: "Hakuna", clearance: { mhasibu: false, maktaba: false, mtaaluma: false, maabara: false, michezo: false, mazingira: false, mkuu: false } }); logAudit("Usajili mwanafunzi: " + nStuName.value); this.reset(); saveAllDB(); alert("Mwanafunzi amesajiliwa!"); });
+
+    function signClearance(idx) {
+      mhasibuDB.students[idx].clearance.mhasibu = true;
+      logAudit("Saini ya Clearance (Mhasibu) kwa " + mhasibuDB.students[idx].name);
+      saveAllDB();
     }
   </script>
 </body>
