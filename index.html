@@ -3,342 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mfumo wa Shule - ERP</title>
-  <script src="https://cloudflare.com"></script>
+  <title>Ingia - Mfumo wa Usimamizi wa Shule</title>
   <style>
-    :root { --primary: #1e3a8a; --dark: #0f172a; --green: #10b981; --red: #ef4444; --bg: #f1f5f9; }
-    * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
-    body { background: var(--bg); color: #1e293b; }
-    .hidden { display: none !important; }
-    .login-wrap { display: flex; min-height: 100vh; align-items: center; justify-content: center; background: linear-gradient(135deg, #0f172a, #1e3a8a); padding: 15px; }
-    .login-card { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; }
-    .login-card h2 { color: var(--primary); margin-bottom: 5px; }
-    .fg { text-align: left; margin-bottom: 15px; }
-    .fg label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #334155; }
-    .fg input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .btn-blue { background: var(--primary); color: white; }
-    .btn-green { background: var(--green); color: white; }
-    .btn-dark { background: var(--dark); color: white; }
-    .btn-sm { width: auto; padding: 8px 14px; font-size: 13px; margin: 2px; }
-    .app-layout { display: flex; min-height: 100vh; }
-    .sidebar { width: 250px; background: var(--dark); color: white; padding: 20px; transition: 0.3s; position: fixed; top: 0; bottom: 0; left: 0; z-index: 1000; overflow-y: auto; }
-    .sidebar.closed { left: -250px; }
-    .user-box { background: #1e293b; padding: 12px; border-radius: 8px; margin: 15px 0; font-size: 13px; line-height: 1.5; }
-    .menu-item { display: block; width: 100%; text-align: left; background: none; border: none; color: #cbd5e1; padding: 12px; border-radius: 6px; margin-bottom: 5px; font-size: 14px; cursor: pointer; }
-    .menu-item:hover, .menu-item.active { background: var(--primary); color: white; font-weight: bold; }
-    .main { flex: 1; margin-left: 250px; padding: 20px; transition: 0.3s; width: 100%; }
-    .main.expanded { margin-left: 0; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; }
-    .toggle-btn { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; font-size: 18px; cursor: pointer; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 20px; }
-    .card { background: white; padding: 18px; border-radius: 8px; border-left: 4px solid var(--primary); }
-    .card .num { font-size: 20px; font-weight: bold; margin-top: 5px; }
-    .panel { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
-    .panel h3 { color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
-    .badge { padding: 3px 7px; border-radius: 4px; font-size: 11px; font-weight: bold; }
-    .pending { background: #fef3c7; color: #d97706; }
-    .approved { background: #d1fae5; color: #059669; }
-    @media (max-width: 768px) { .sidebar { left: -250px; } .sidebar.open { left: 0; } .main { margin-left: 0; } }
-    #print-area { display: none; }
-    @media print {
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
-      #print-area { display: block !important; position: absolute; left: 0; top: 0; width: 100%; }
-      .thermal { width: 58mm; font-family: monospace; font-size: 12px; }
-      .a4 { width: 210mm; padding: 15mm; border: 2px solid #000; }
-      .id-card { width: 85mm; height: 54mm; border: 2px solid #1e3a8a; padding: 10px; display: flex; justify-content: space-between; }
-      .qr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .qr-sticker { border: 1px dashed #000; padding: 10px; text-align: center; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+    body { background: #0f172a; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    
+    .login-wrapper { display: flex; width: 100%; max-width: 900px; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    
+    /* UPANDE WA KUSHOTO (NEMBO NA TAARIFA ZA SHULE) */
+    .left-panel { flex: 1; background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .school-logo { width: 90px; height: 90px; background: white; color: #1e3a8a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    .left-panel h1 { font-size: 24px; margin-bottom: 10px; letter-spacing: 1px; }
+    .left-panel p { font-size: 14px; color: #cbd5e1; line-height: 1.6; max-width: 280px; }
+    .status-pill { margin-top: 25px; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+    /* UPANDE WA KULIA (FOMU YA KUINGIA) */
+    .right-panel { flex: 1; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+    .right-panel h2 { color: #0f172a; font-size: 22px; margin-bottom: 5px; }
+    .right-panel .sub { color: #64748b; font-size: 14px; margin-bottom: 25px; }
+    
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .form-group select, .form-group input { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; transition: 0.2s; }
+    .form-group select:focus, .form-group input:focus { border-color: #1e3a8a; }
+    
+    .pin-box { position: relative; }
+    .toggle-pin { position: absolute; right: 12px; top: 12px; background: none; border: none; color: #64748b; cursor: pointer; font-size: 13px; font-weight: bold; }
+    
+    .btn-login { width: 100%; padding: 14px; background: #1e3a8a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 5px; }
+    .btn-login:hover { background: #1d4ed8; }
+    .footer-note { text-align: center; margin-top: 20px; font-size: 12px; color: #94a3b8; }
+
+    /* KWA AJILI YA SIMU (MOBILE VIEW) */
+    @media (max-width: 768px) {
+      .login-wrapper { flex-direction: column; }
+      .left-panel { padding: 25px; }
+      .right-panel { padding: 25px; }
     }
   </style>
 </head>
 <body>
-  <div id="login-view" class="login-wrap">
-    <div class="login-card">
-      <h2>MFUMO WA SHULE</h2>
-      <p style="font-size:13px; color:#64748b; margin-bottom:20px;">Ingia kwa ID yako (MHS001, MAA001, MTA001, MKT001, MWL001, MKU001, ADM001, MZZ001)</p>
-      <div class="fg"><label>Namba ya Usajili (ID)</label><input type="text" id="uid" value="MHS001"></div>
-      <div class="fg"><label>Namba ya Siri (PIN)</label><input type="password" id="upin" value="1234"></div>
-      <button class="btn btn-blue" onclick="login()">INGIA KWENYE MFUMO</button>
-      <p id="lmsg" style="color:red; margin-top:10px; font-size:13px;"></p>
-    </div>
-  </div>
 
-  <div id="app-view" class="app-layout hidden">
-    <div id="sidebar" class="sidebar">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="color:#38bdf8;">SHULE-ERP</h3>
-        <button class="toggle-btn" style="background:#ef4444; padding:4px 8px; font-size:14px;" onclick="toggleMenu()">✕</button>
-      </div>
-      <div class="user-box">
-        <strong id="u-name">Jina</strong><br>
-        Cheo: <span id="u-role" style="color:#38bdf8;">Cheo</span><br>
-        ID: <span id="u-id">ID</span>
-      </div>
-      <div id="dynamic-menu"></div>
-      <button class="menu-item" style="color:#fca5a5; margin-top:20px;" onclick="location.reload()">Ondoka (Logout)</button>
+  <div class="login-wrapper">
+    <!-- UPANDE WA KUSHOTO -->
+    <div class="left-panel">
+      <div class="school-logo">🏫</div>
+      <h1>MFUMO WA SHULE</h1>
+      <p>Mfumo wa Kisasa wa Usimamizi wa Taaluma, Fedha, Maktaba, Maabara, na Mawasiliano ya Wazazi.</p>
+      <div class="status-pill">● Kompyuta & Simu (Firebase Cloud)</div>
     </div>
 
-    <div id="main-area" class="main">
-      <div class="topbar">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <button class="toggle-btn" onclick="toggleMenu()">☰</button>
-          <h3 id="view-title">Dashibodi</h3>
+    <!-- UPANDE WA KULIA -->
+    <div class="right-panel">
+      <h2>Karibu Tena!</h2>
+      <p class="sub">Chagua cheo chako na uingize taarifa zako ili kuendelea.</p>
+
+      <div class="form-group">
+        <label>Chagua Cheo / Wadhifa Wako</label>
+        <select id="role-select">
+          <option value="Mhasibu">Mhasibu Mkuu</option>
+          <option value="Mhasibu Msaidizi">Mhasibu Msaidizi</option>
+          <option value="Mtaaluma">Mwalimu Mtaaluma</option>
+          <option value="Mkuu wa Shule">Mkuu wa Shule</option>
+          <option value="Maktaba">Mkutubi (Maktaba)</option>
+          <option value="Maabara">Mtaalamu wa Maabara</option>
+          <option value="Mwalimu">Mwalimu wa Somo / Darasa</option>
+          <option value="Mazingira">Msimamizi wa Mazingira</option>
+          <option value="Michezo">Mwalimu wa Michezo</option>
+          <option value="Admin">Admin (Msimamizi wa Data)</option>
+          <option value="IT">IT (Mtaalamu wa Mifumo)</option>
+          <option value="Mzazi">Mzazi / Mlezi</option>
+          <option value="Mwanafunzi">Mwanafunzi</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Namba ya Usajili (ID)</label>
+        <input type="text" id="user-id" placeholder="Mfano: MHS001, MAA001, S001">
+      </div>
+
+      <div class="form-group">
+        <label>Namba ya Siri (PIN)</label>
+        <div class="pin-box">
+          <input type="password" id="user-pin" placeholder="Weka PIN yako">
+          <button type="button" class="toggle-pin" onclick="onaPin()">Onyesha</button>
         </div>
-        <span style="color:#10b981; font-weight:bold; font-size:13px;">● Live</span>
       </div>
-      <div id="summary-cards" class="cards"></div>
-      <div id="workspace"></div>
+
+      <button type="button" class="btn-login" onclick="jaribuKuingia()">INGIA KWENYE MFUMO</button>
+      <p id="msg" style="color:#ef4444; font-size:13px; font-weight:bold; margin-top:12px; text-align:center;"></p>
+
+      <div class="footer-note">Umesahau PIN? Wasiliana na Idara ya IT Shuleni.</div>
     </div>
   </div>
-  <div id="print-area"></div>
+
   <script>
-    const DB_URL = "https://firebaseio.com";
-    let user = null;
-
-    let DB = {
-      Watumiaji: {
-        IT001: { jina: "Mtaalamu IT", role: "IT", pin: "1234" },
-        ADM001: { jina: "Msimamizi Admin", role: "Admin", pin: "1234" },
-        MKU001: { jina: "Mkuu wa Shule", role: "Mkuu wa Shule", pin: "1234" },
-        MHS001: { jina: "Mhasibu Mkuu", role: "Mhasibu", pin: "1234" },
-        MHS002: { jina: "Mhasibu Msaidizi", role: "Mhasibu Msaidizi", pin: "1234" },
-        MTA001: { jina: "Mwalimu Mtaaluma", role: "Mtaaluma", pin: "1234" },
-        MKT001: { jina: "Mkutubi Maktaba", role: "Maktaba", pin: "1234" },
-        MWL001: { jina: "Mwalimu Darasa", role: "Mwalimu", pin: "1234" },
-        MAZ001: { jina: "Msimamizi Mazingira", role: "Mazingira", pin: "1234" },
-        MIC001: { jina: "Mwalimu Michezo", role: "Michezo", pin: "1234" },
-        MAA001: { jina: "Mtaalamu Maabara", role: "Maabara", pin: "1234" },
-        MZZ001: { jina: "Mzazi wa Aisha", role: "Mzazi", pin: "1234" },
-        S001: { jina: "Aisha Juma", role: "Mwanafunzi", pin: "1234" }
-      },
-      Wanafunzi: {
-        S001: { jina: "Aisha Juma", darasa: "Kidato cha 4A", ada_jumla: 500000, ada_amelipa: 350000, ada_deni: 150000, wastani: "74.5%", mahudhurio: "Amefika Leo" }
-      },
-      Matumizi: [
-        { maelezo: "Ununuzi wa Chaki na Karatasi", kiasi: 45000, tarehe: "2026-12-08" }
-      ],
-      Clearance: {
-        S001: { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" }
-      },
-      Vitabu: {
-        LIB001: { jina: "Kiswahili Kidato cha 4", hali: "Kipo Maktaba" },
-        LIB002: { jina: "Hisabati Kidato cha 4", hali: "Kimeazimwa" }
-      },
-      Maabara: [
-        { kifaa: "Sulphuric Acid (H2SO4)", kiasi: "Lita 5", hali: "Salama" },
-        { kifaa: "Beaker 250ml", kiasi: "24", hali: "2 Zimevunjika" }
-      ],
-      IdaraRipoti: [
-        { idara: "Mazingira", taarifa: "Usafi wa Kidato cha 4A - Alama 95%", tarehe: "Leo" },
-        { idara: "Michezo", taarifa: "Mechi ya Mpira wa Miguu Ijumaa", tarehe: "Leo" }
-      ]
-    };
-    const MENUS = {
-      "Mhasibu": [
-        { id: "fedha_kusanya", label: "1. Kusanya Mapato & Risiti" },
-        { id: "fedha_matumizi", label: "2. Rekodi Matumizi" },
-        { id: "fedha_wadaiwa", label: "3. Orodha ya Wadaiwa" },
-        { id: "clearance", label: "4. Clearance ya Fedha" }
-      ],
-      "Mhasibu Msaidizi": [
-        { id: "fedha_kusanya", label: "1. Pokea Malipo & Risiti" },
-        { id: "fedha_wadaiwa", label: "2. Orodha ya Wadaiwa" }
-      ],
-      "Maabara": [
-        { id: "maabara_vifaa", label: "1. Kemikali & Vifaa Maabara" }
-      ],
-      "Mtaaluma": [
-        { id: "taaluma_alama", label: "1. Weka Alama & Ripoti A4" },
-        { id: "clearance", label: "2. Clearance ya Taaluma" }
-      ],
-      "Maktaba": [
-        { id: "maktaba_vitabu", label: "1. Vitabu & QR Stika" },
-        { id: "clearance", label: "2. Clearance ya Maktaba" }
-      ],
-      "Mwalimu": [{ id: "taaluma_alama", label: "1. Alama & Mahudhurio" }],
-      "Mkuu wa Shule": [
-        { id: "fedha_wadaiwa", label: "1. Hali ya Fedha & Madeni" },
-        { id: "taaluma_alama", label: "2. Taaluma & Ripoti A4" },
-        { id: "clearance", label: "3. Idhinisha Final Clearance" }
-      ],
-      "Admin": [{ id: "admin_sajili", label: "1. Sajili Mwanafunzi & ID Card" }],
-      "IT": [{ id: "admin_sajili", label: "1. Usimamizi wa Watumiaji & ID" }],
-      "Mazingira": [{ id: "idara_kazi", label: "1. Ripoti ya Usafi & Mazingira" }],
-      "Michezo": [{ id: "idara_kazi", label: "1. Vifaa & Matokeo ya Michezo" }],
-      "Mzazi": [{ id: "mzazi_view", label: "1. Matokeo & Salio la Ada" }],
-      "Mwanafunzi": [{ id: "mzazi_view", label: "1. Matokeo & Ratiba Yangu" }]
-    };
-
-    function toggleMenu() {
-      const sb = document.getElementById('sidebar');
-      const main = document.getElementById('main-area');
-      if (window.innerWidth <= 768) sb.classList.toggle('open');
-      else { sb.classList.toggle('closed'); main.classList.toggle('expanded'); }
+    function onaPin() {
+      const p = document.getElementById('user-pin');
+      p.type = p.type === 'password' ? 'text' : 'password';
     }
-
-    function login() {
-      const id = document.getElementById('uid').value.trim().toUpperCase();
-      const pin = document.getElementById('upin').value.trim();
-      const u = DB.Watumiaji[id];
-      if (!u || u.pin !== pin) { document.getElementById('lmsg').innerText = "ID au PIN siyo sahihi!"; return; }
-      user = { id, ...u };
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('app-view').classList.remove('hidden');
-      document.getElementById('u-name').innerText = u.jina;
-      document.getElementById('u-role').innerText = u.role;
-      document.getElementById('u-id').innerText = id;
-
-      const userMenus = MENUS[u.role] || [];
-      const menuDiv = document.getElementById('dynamic-menu');
-      menuDiv.innerHTML = "";
-      userMenus.forEach((m, idx) => {
-        menuDiv.innerHTML += `<button class="menu-item ${idx===0?'active':''}" onclick="openTab('${m.id}', '${m.label}', this)">${m.label}</button>`;
-      });
-      if (userMenus.length > 0) openTab(userMenus[0].id, userMenus[0].label);
-      syncFirebase();
-    }
-
-    function syncFirebase() {
-      fetch(DB_URL + "/.json").then(r => r.json()).then(data => {
-        if (data && data.Wanafunzi) DB = { ...DB, ...data }; else saveFirebase();
-      }).catch(() => {});
-    }
-    function saveFirebase() { fetch(DB_URL + "/.json", { method: "PUT", body: JSON.stringify(DB) }).catch(() => {}); }
-    function openTab(tabId, title, btn) {
-      document.getElementById('view-title').innerText = title;
-      if (btn) { document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
-
-      const ws = document.getElementById('workspace');
-      const cards = document.getElementById('summary-cards');
-      cards.innerHTML = "";
-
-      if (tabId === "fedha_kusanya") {
-        let jumlaLipwa = 0, jumlaDeni = 0;
-        for (let s in DB.Wanafunzi) { jumlaLipwa += Number(DB.Wanafunzi[s].ada_amelipa); jumlaDeni += Number(DB.Wanafunzi[s].ada_deni); }
-        cards.innerHTML = `<div class="card" style="border-color:#10b981;"><div>Makusanyo ya Ada</div><div class="num">TZS ${jumlaLipwa.toLocaleString()}</div></div><div class="card" style="border-color:#ef4444;"><div>Madeni Yaliyobaki</div><div class="num">TZS ${jumlaDeni.toLocaleString()}</div></div>`;
-        ws.innerHTML = `<div class="panel"><h3>Kusanya Mapato / Ada ya Mwanafunzi</h3><div class="grid-2"><div class="fg"><label>Namba ya Mwanafunzi (Mfano: S001)</label><input type="text" id="p-sid" value="S001"></div><div class="fg"><label>Kiasi Anacholipa (TZS)</label><input type="number" id="p-amt" placeholder="50000"></div></div><button class="btn btn-green btn-sm" onclick="pokeaMalipo()">Hifadhi Malipo & Print Risiti (Thermal 58mm)</button></div>`;
+    function jaribuKuingia() {
+      const cheo = document.getElementById('role-select').value;
+      const id = document.getElementById('user-id').value.trim();
+      if (!id) {
+        document.getElementById('msg').innerText = "Tafadhali andika Namba ya Usajili (ID) yako!";
+        return;
       }
-      else if (tabId === "fedha_matumizi") {
-        let rows = (DB.Matumizi || []).map(m => `<tr><td>${m.tarehe}</td><td>${m.maelezo}</td><td>TZS ${Number(m.kiasi).toLocaleString()}</td></tr>`).join("");
-        ws.innerHTML = `<div class="panel"><h3>Rekodi Matumizi Mapya</h3><div class="grid-2"><div class="fg"><label>Maelezo ya Matumizi</label><input type="text" id="m-desc" placeholder="Chakula / Umeme"></div><div class="fg"><label>Kiasi (TZS)</label><input type="number" id="m-amt" placeholder="100000"></div></div><button class="btn btn-blue btn-sm" onclick="rekodiMatumizi()">Hifadhi Matumizi</button></div><div class="panel"><h3>Orodha ya Matumizi</h3><table><tr><th>Tarehe</th><th>Maelezo</th><th>Kiasi</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "fedha_wadaiwa") {
-        let rows = "";
-        for (let sid in DB.Wanafunzi) {
-          let s = DB.Wanafunzi[sid];
-          rows += `<tr><td>${sid}</td><td>${s.jina}</td><td>${s.darasa}</td><td>${Number(s.ada_amelipa).toLocaleString()}</td><td style="color:red;"><strong>${Number(s.ada_deni).toLocaleString()}</strong></td></tr>`;
-        }
-        ws.innerHTML = `<div class="panel"><h3>Orodha ya Wanafunzi na Madeni ya Ada</h3><table><tr><th>ID</th><th>Jina</th><th>Darasa</th><th>Amelipa</th><th>Deni</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "maabara_vifaa") {
-        cards.innerHTML = `<div class="card"><div>Jumla ya Vifaa & Kemikali</div><div class="num">${(DB.Maabara || []).length}</div></div>`;
-        let rows = (DB.Maabara || []).map(item => `<tr><td>${item.kifaa}</td><td>${item.kiasi}</td><td><span class="badge pending">${item.hali}</span></td></tr>`).join("");
-        ws.innerHTML = `<div class="panel"><h3>Sajili Kifaa / Kemikali ya Maabara</h3><div class="grid-2"><div class="fg"><label>Jina la Kifaa / Kemikali</label><input type="text" id="lab-name" placeholder="Microscope / HCl"></div><div class="fg"><label>Kiasi / Idadi</label><input type="text" id="lab-qty" placeholder="10"></div><div class="fg"><label>Hali Yake</label><input type="text" id="lab-cond" value="Salama"></div></div><button class="btn btn-blue btn-sm" onclick="ongezaMaabara()">Hifadhi Kwenye Maabara</button></div><div class="panel"><h3>Orodha ya Vifaa vya Maabara</h3><table><tr><th>Kifaa / Kemikali</th><th>Kiasi</th><th>Hali</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "taaluma_alama") {
-        let rows = "";
-        for (let sid in DB.Wanafunzi) {
-          let s = DB.Wanafunzi[sid];
-          rows += `<tr><td>${sid}</td><td>${s.jina}</td><td>${s.wastani}</td><td><button class="btn btn-dark btn-sm" onclick="printA4('${sid}')">Print Ripoti A4</button></td></tr>`;
-        }
-        ws.innerHTML = `<div class="panel"><h3>Weka Wastani wa Mtihani</h3><div class="grid-2"><div class="fg"><label>ID ya Mwanafunzi</label><input type="text" id="t-sid" value="S001"></div><div class="fg"><label>Wastani Mpya (%)</label><input type="text" id="t-avg" placeholder="81.0%"></div></div><button class="btn btn-blue btn-sm" onclick="hifadhiAlama()">Hifadhi Matokeo</button></div><div class="panel"><h3>Matokeo</h3><table><tr><th>ID</th><th>Jina</th><th>Wastani</th><th>Ripoti</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "maktaba_vitabu") {
-        let rows = "";
-        for (let bid in DB.Vitabu) rows += `<tr><td>${bid}</td><td>${DB.Vitabu[bid].jina}</td><td>${DB.Vitabu[bid].hali}</td></tr>`;
-        ws.innerHTML = `<div class="panel"><h3>Vitabu & QR Stika</h3><button class="btn btn-green btn-sm" onclick="printQRVitabu()">Print QR Stika za Vitabu</button><table><tr><th>Namba</th><th>Jina</th><th>Hali</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "clearance") {
-        let rows = "";
-        for (let sid in DB.Wanafunzi) {
-          let c = DB.Clearance[sid] || { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
-          rows += `<tr><td>${sid}</td><td>${DB.Wanafunzi[sid].jina}</td><td><span class="badge ${c.Maktaba==='Approved'?'approved':'pending'}">${c.Maktaba}</span></td><td><span class="badge ${c.Mhasibu==='Approved'?'approved':'pending'}">${c.Mhasibu}</span></td><td><span class="badge ${c.Mtaaluma==='Approved'?'approved':'pending'}">${c.Mtaaluma}</span></td><td><span class="badge ${c.Mkuu_Wa_Shule==='Approved'?'approved':'pending'}">${c.Mkuu_Wa_Shule}</span></td><td><button class="btn btn-green btn-sm" onclick="approveClearance('${sid}')">Thibitisha</button></td></tr>`;
-        }
-        ws.innerHTML = `<div class="panel"><h3>Idhini ya Clearance</h3><table><tr><th>ID</th><th>Jina</th><th>Maktaba</th><th>Mhasibu</th><th>Mtaaluma</th><th>Mkuu</th><th>Hatua</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "admin_sajili") {
-        ws.innerHTML = `<div class="panel"><h3>Sajili Mwanafunzi & Print Kitambulisho</h3><div class="grid-2"><div class="fg"><label>ID Mpya</label><input type="text" id="a-sid"></div><div class="fg"><label>Jina Kamili</label><input type="text" id="a-name"></div><div class="fg"><label>Darasa</label><input type="text" id="a-cls"></div></div><button class="btn btn-blue btn-sm" onclick="sajiliMwanafunzi()">Sajili Mwanafunzi</button><button class="btn btn-dark btn-sm" onclick="printID('S001')">Print Kitambulisho (S001)</button></div>`;
-      }
-      else if (tabId === "idara_kazi") {
-        let rows = (DB.IdaraRipoti || []).map(r => `<tr><td>${r.idara}</td><td>${r.taarifa}</td><td>${r.tarehe}</td></tr>`).join("");
-        ws.innerHTML = `<div class="panel"><h3>Tuma Ripoti ya ${user.role}</h3><div class="fg"><label>Maelezo</label><input type="text" id="idara-txt"></div><button class="btn btn-blue btn-sm" onclick="tumaRipotiIdara()">Tuma Ripoti</button><table><tr><th>Idara</th><th>Taarifa</th><th>Muda</th></tr>${rows}</table></div>`;
-      }
-      else if (tabId === "mzazi_view") {
-        let s = DB.Wanafunzi["S001"];
-        ws.innerHTML = `<div class="panel"><h3>Taarifa za: ${s.jina} (${s.darasa})</h3><p style="margin:10px 0;"><strong>Wastani:</strong> ${s.wastani}</p><p style="margin:10px 0; color:red;"><strong>Deni la Ada:</strong> TZS ${Number(s.ada_deni).toLocaleString()}</p><button class="btn btn-dark btn-sm" onclick="printA4('S001')">Print Ripoti (A4)</button></div>`;
-      }
-    }
-    function pokeaMalipo() {
-      const sid = document.getElementById('p-sid').value.trim().toUpperCase();
-      const amt = Number(document.getElementById('p-amt').value);
-      if (!DB.Wanafunzi[sid] || amt <= 0) { alert("Weka ID sahihi na kiasi!"); return; }
-      const s = DB.Wanafunzi[sid];
-      s.ada_amelipa = Number(s.ada_amelipa) + amt;
-      s.ada_deni = Number(s.ada_jumla) - s.ada_amelipa;
-      saveFirebase();
-      openTab("fedha_kusanya", "1. Kusanya Mapato & Risiti");
-      document.getElementById('print-area').innerHTML = `<div class="thermal"><center><strong>SHULE YA SEKONDARI</strong><br>RISITI YA ADA<br>----------------</center>Jina: ${s.jina}<br>ID: ${sid}<br>Lipwa: TZS ${amt.toLocaleString()}<br><strong>DENI: TZS ${s.ada_deni.toLocaleString()}</strong><br>Mhasibu: ${user.jina}<div id="qr-r"></div></div>`;
-      new QRCode(document.getElementById("qr-r"), { text: sid + ":" + amt, width: 65, height: 65 });
-      setTimeout(() => window.print(), 300);
-    }
-    function rekodiMatumizi() {
-      const maelezo = document.getElementById('m-desc').value.trim(), kiasi = Number(document.getElementById('m-amt').value);
-      if (!maelezo || kiasi <= 0) return;
-      DB.Matumizi.push({ maelezo, kiasi, tarehe: new Date().toLocaleDateString() });
-      saveFirebase(); openTab("fedha_matumizi", "2. Rekodi Matumizi");
-    }
-    function ongezaMaabara() {
-      const kifaa = document.getElementById('lab-name').value.trim(), kiasi = document.getElementById('lab-qty').value.trim(), hali = document.getElementById('lab-cond').value.trim();
-      if (!kifaa) return;
-      DB.Maabara.push({ kifaa, kiasi, hali });
-      saveFirebase(); openTab("maabara_vifaa", "1. Kemikali & Vifaa Maabara");
-    }
-    function hifadhiAlama() {
-      const sid = document.getElementById('t-sid').value.trim().toUpperCase(), avg = document.getElementById('t-avg').value.trim();
-      if (!DB.Wanafunzi[sid] || !avg) return;
-      DB.Wanafunzi[sid].wastani = avg; saveFirebase(); openTab("taaluma_alama", "1. Weka Alama & Ripoti A4");
-    }
-    function approveClearance(sid) {
-      let roleKey = user.role === "Mkuu wa Shule" ? "Mkuu_Wa_Shule" : user.role;
-      DB.Clearance[sid][roleKey] = "Approved"; saveFirebase(); openTab("clearance", "Idhini ya Clearance");
-    }
-    function sajiliMwanafunzi() {
-      const sid = document.getElementById('a-sid').value.trim().toUpperCase(), jina = document.getElementById('a-name').value.trim(), darasa = document.getElementById('a-cls').value.trim();
-      if (!sid || !jina) return;
-      DB.Wanafunzi[sid] = { jina, darasa, ada_jumla: 500000, ada_amelipa: 0, ada_deni: 500000, wastani: "0%", mahudhurio: "Mpya" };
-      DB.Clearance[sid] = { Maktaba: "Pending", Mhasibu: "Pending", Mtaaluma: "Pending", Mkuu_Wa_Shule: "Pending" };
-      saveFirebase(); alert("Mwanafunzi amesajiliwa!");
-    }
-    function tumaRipotiIdara() {
-      const taarifa = document.getElementById('idara-txt').value.trim();
-      if (!taarifa) return;
-      DB.IdaraRipoti.push({ idara: user.role, taarifa, tarehe: new Date().toLocaleDateString() });
-      saveFirebase(); openTab("idara_kazi", "Ripoti ya " + user.role);
-    }
-    function printA4(sid) {
-      const s = DB.Wanafunzi[sid];
-      document.getElementById('print-area').innerHTML = `<div class="a4"><center><h1>SHULE YA SEKONDARI</h1><h3>RIPOTI YA MZAZI (A4)</h3></center><hr><br><p><strong>Jina:</strong> ${s.jina} | <strong>ID:</strong> ${sid} | <strong>Darasa:</strong> ${s.darasa}</p><br><p><strong>Wastani:</strong> ${s.wastani} | <strong>Deni la Ada:</strong> TZS ${Number(s.ada_deni).toLocaleString()}</p><br><br><p>Saini ya Mkuu wa Shule: _______________________</p></div>`;
-      setTimeout(() => window.print(), 300);
-    }
-    function printID(sid) {
-      const s = DB.Wanafunzi[sid];
-      document.getElementById('print-area').innerHTML = `<div class="id-card"><div><strong>KITAMBULISHO CHA SHULE</strong><br><br>Jina: ${s.jina}<br>ID: ${sid}<br>Darasa: ${s.darasa}</div><div id="qr-id"></div></div>`;
-      new QRCode(document.getElementById("qr-id"), { text: sid, width: 80, height: 80 });
-      setTimeout(() => window.print(), 300);
-    }
-    function printQRVitabu() {
-      let html = `<div class="qr-grid">`;
-      for (let bid in DB.Vitabu) html += `<div class="qr-sticker"><strong>${DB.Vitabu[bid].jina}</strong><div id="qr-${bid}" style="margin:5px auto; width:75px;"></div><small>${bid}</small></div>`;
-      document.getElementById('print-area').innerHTML = html + `</div>`;
-      for (let bid in DB.Vitabu) new QRCode(document.getElementById(`qr-${bid}`), { text: bid, width: 75, height: 75 });
-      setTimeout(() => window.print(), 400);
+      alert("Safi! Umechagua cheo cha: " + cheo + " (ID: " + id + "). Sasa tuko tayari kuunganisha Dashibodi yako!");
     }
   </script>
+
 </body>
 </html>
+s
