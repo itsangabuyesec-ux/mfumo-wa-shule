@@ -3,23 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mfumo wa Usimamizi wa Shule</title>
+  <title>Mfumo wa Shule - Ingia (Login)</title>
   <style>
-    :root {
-      --bg-body: #f4f6f9;
-      --bg-card: #ffffff;
-      --sidebar-bg: #1e293b;
-      --sidebar-active: #2563eb;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --primary: #2563eb;
-      --success: #059669;
-      --warning: #d97706;
-      --purple: #7c3aed;
-      --danger: #dc2626;
-      --border: #e2e8f0;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,871 +13,165 @@
     }
 
     body {
-      background-color: var(--bg-body);
-      color: var(--text-main);
-    }
-
-    /* UKURASA WA LOGIN */
-    #login-page {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       padding: 20px;
+      color: #1e293b;
     }
 
-    .login-card {
+    .login-container {
       background: #ffffff;
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
       padding: 35px 30px;
-      border-radius: 14px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      border-radius: 16px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
       text-align: center;
     }
 
-    .login-card h2 {
-      margin: 10px 0 5px;
-      color: var(--text-main);
+    .school-logo {
+      width: 70px;
+      height: 70px;
+      background: #eff6ff;
+      color: #2563eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 12px;
+      border: 2px solid #bfdbfe;
     }
 
-    .login-card p {
-      color: var(--text-muted);
+    .login-container h2 {
+      font-size: 1.45rem;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .login-container p {
+      color: #64748b;
       font-size: 0.9rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .form-group {
       text-align: left;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text-main);
+      color: #334155;
+      margin-bottom: 6px;
     }
 
-    .form-control {
+    .input-box {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 8px;
       font-size: 0.95rem;
       background: #f8fafc;
+      color: #1e293b;
       outline: none;
+      transition: border-color 0.2s;
     }
 
-    .form-control:focus {
+    .input-box:focus {
       background: #ffffff;
-      border-color: var(--primary);
+      border-color: #2563eb;
     }
 
-    /* MFUMO MKUU (DASHIBODI) */
-    #main-app {
-      display: none;
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      width: 260px;
-      background: var(--sidebar-bg);
-      color: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      transition: width 0.25s;
-    }
-
-    .sidebar.collapsed {
-      width: 72px;
-    }
-
-    .sidebar.collapsed .nav-text,
-    .sidebar.collapsed .arrow {
-      display: none;
-    }
-
-    .sidebar-header {
-      padding: 20px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      border-bottom: 1px solid #334155;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #38bdf8;
-    }
-
-    .nav-menu {
-      list-style: none;
-      padding: 12px 10px;
-      flex: 1;
-    }
-
-    .nav-item {
-      margin-bottom: 5px;
-    }
-
-    .nav-btn {
+    .btn-enter {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      background: transparent;
+      padding: 12px;
+      background: #2563eb;
+      color: #ffffff;
       border: none;
-      color: #cbd5e1;
-      font-size: 0.94rem;
       border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
       cursor: pointer;
-      text-align: left;
+      margin-top: 8px;
+      transition: background 0.2s;
     }
 
-    .nav-btn:hover, .nav-btn.active {
-      background: var(--sidebar-active);
-      color: #ffffff;
+    .btn-enter:hover {
+      background: #1d4ed8;
     }
 
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .submenu {
-      list-style: none;
-      padding-left: 24px;
-      display: none;
-      margin-top: 4px;
-    }
-
-    .submenu.open {
-      display: block;
-    }
-
-    .submenu button {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      padding: 8px 10px;
+    .error-msg {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 10px;
+      border-radius: 8px;
       font-size: 0.88rem;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .submenu button:hover {
-      color: #ffffff;
-      background: #334155;
-    }
-
-    /* ENEO LA MAUDHUI */
-    .content-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .topbar {
-      background: #ffffff;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .main-container {
-      padding: 24px;
-      flex: 1;
-    }
-
-    .section-view {
-      display: none;
-    }
-
-    .section-view.active {
-      display: block;
-    }
-
-    /* KADI ZA TAKWIMU */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .kpi-card {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      border-left: 5px solid var(--primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .kpi-card.green { border-left-color: var(--success); }
-    .kpi-card.purple { border-left-color: var(--purple); }
-    .kpi-card.amber { border-left-color: var(--warning); }
-
-    .kpi-card h4 {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .kpi-card .val {
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    /* KADI YA FOMU NA MAJEDWALI */
-    .card-box {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-header h3 {
-      font-size: 1.1rem;
-      color: var(--text-main);
-    }
-
-    .grid-inputs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
       margin-bottom: 15px;
-    }
-
-    .btn {
-      padding: 9px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-warning { background: var(--warning); color: #fff; }
-    .btn-dark { background: #1e293b; color: #fff; }
-    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
-    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
-
-    /* MAJEDWALI */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    th {
-      background: #f8fafc;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      padding: 12px 14px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.92rem;
-    }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .badge-green { background: #dcfce7; color: #166534; }
-    .badge-yellow { background: #fef9c3; color: #854d0e; }
-
-    /* PRINT MODE (A4) */
-    @media print {
-      .sidebar, .topbar, .no-print { display: none !important; }
-      #main-app { display: block !important; }
-      .card-box { box-shadow: none; border: 1px solid #cbd5e1; }
+      display: none;
     }
   </style>
 </head>
 <body>
-  <!-- 1. UKURASA WA LOGIN -->
-  <div id="login-page">
-    <div class="login-card">
-      <div style="font-size: 2.8rem;">&#127979;</div>
-      <h2>Mfumo wa Shule</h2>
-      <p>Ingiza taarifa zako kufungua Dashibodi</p>
-      <form id="loginForm">
-        <div class="form-group">
-          <label>Jina la Mtumiaji</label>
-          <input type="text" id="usernameInput" class="form-control" value="admin" required>
-        </div>
-        <div class="form-group">
-          <label>Nenosiri</label>
-          <input type="password" id="passwordInput" class="form-control" value="1234" required>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
-          &#128275; Ingia Kwenye Mfumo
-        </button>
-      </form>
-    </div>
-  </div>
+  <div class="login-container">
+    <div class="school-logo">&#127979;</div>
+    <h2>Mfumo wa Usimamizi wa Shule</h2>
+    <p>Chagua idara yako na uingie kwenye mfumo</p>
 
-  <!-- 2. MFUMO MKUU -->
-  <div id="main-app">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <span>&#127979;</span>
-        <span class="nav-text">SHULE SYSTEM</span>
+    <div id="errorBox" class="error-msg"></div>
+
+    <form id="portalLoginForm">
+      <div class="form-group">
+        <label>Chagua Idara / Mtumiaji</label>
+        <select id="userRole" class="input-box" required>
+          <option value="mhasibu.html">Mhasibu (Fedha & Mapato)</option>
+          <option value="maktaba.html">Mkutubi (Maktaba ya Vitabu)</option>
+          <option value="maabara.html">Mtaalamu wa Maabara</option>
+          <option value="mtaaluma.html">Mtaaluma (Taaluma & Mitihani)</option>
+          <option value="admin.html">Mkuu wa Shule / Admin</option>
+        </select>
       </div>
 
-      <ul class="nav-menu">
-        <li class="nav-item">
-          <button class="nav-btn active" onclick="showSection('sec-dash', this)">
-            <span class="nav-left"><span>&#128202;</span> <span class="nav-text">Dashibodi</span></span>
-          </button>
-        </li>
+      <div class="form-group">
+        <label>Jina la Mtumiaji</label>
+        <input type="text" id="staffName" class="input-box" placeholder="Mfano: Mwl. Juma" value="Mhasibu Mkuu" required>
+      </div>
 
-        <li class="nav-item">
-          <button class="nav-btn" onclick="toggleSub('sub-watu')">
-            <span class="nav-left"><span>&#127891;</span> <span class="nav-text">Walimu & Wanafunzi</span></span>
-            <span class="arrow">&#9662;</span>
-          </button>
-          <ul class="submenu" id="sub-watu">
-            <li><button onclick="showSection('sec-wanafunzi')">Orodha ya Wanafunzi</button></li>
-            <li><button onclick="showSection('sec-walimu')">Orodha ya Walimu</button></li>
-          </ul>
-        </li>
+      <div class="form-group">
+        <label>Nenosiri (Password)</label>
+        <input type="password" id="staffPass" class="input-box" placeholder="Ingiza nenosiri" value="1234" required>
+      </div>
 
-        <li class="nav-item">
-          <button class="nav-btn" onclick="toggleSub('sub-fedha')">
-            <span class="nav-left"><span>&#128176;</span> <span class="nav-text">Mhasibu & Mapato</span></span>
-            <span class="arrow">&#9662;</span>
-          </button>
-          <ul class="submenu" id="sub-fedha">
-            <li><button onclick="showSection('sec-mhasibu')">Pokea Malipo / Ada</button></li>
-            <li><button onclick="showSection('sec-ripoti')">Ripoti za Fedha (A4/Excel)</button></li>
-          </ul>
-        </li>
-
-        <li class="nav-item">
-          <button class="nav-btn" onclick="showSection('sec-maabara', this)">
-            <span class="nav-left"><span>&#129514;</span> <span class="nav-text">Maabara</span></span>
-          </button>
-        </li>
-
-        <li class="nav-item">
-          <button class="nav-btn" onclick="showSection('sec-maktaba', this)">
-            <span class="nav-left"><span>&#128218;</span> <span class="nav-text">Maktaba (Vitabu)</span></span>
-          </button>
-        </li>
-
-        <li class="nav-item">
-          <button class="nav-btn" onclick="showSection('sec-taaluma', this)">
-            <span class="nav-left"><span>&#128221;</span> <span class="nav-text">Mtaaluma & Matokeo</span></span>
-          </button>
-        </li>
-      </ul>
-    </aside>
-
-    <div class="content-area">
-      <header class="topbar">
-        <button class="btn" style="background:#f1f5f9; border:1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
-          &#9776; Menyu
-        </button>
-        <div style="display:flex; align-items:center; gap:15px;">
-          <span style="font-weight:600;">&#128100; <span id="userLabel">Admin</span></span>
-          <button class="btn btn-danger btn-sm" onclick="logoutApp()">&#128682; Toka</button>
-        </div>
-      </header>
-
-      <main class="main-container">
-
-        <!-- SEHEMU 1: DASHIBODI -->
-        <section id="sec-dash" class="section-view active">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div>
-                <h4>Wanafunzi</h4>
-                <div class="val" id="kpi-students">0</div>
-              </div>
-              <div style="font-size:2rem;">&#127891;</div>
-            </div>
-            <div class="kpi-card green">
-              <div>
-                <h4>Mapato ya Mhasibu</h4>
-                <div class="val" id="kpi-finance">TZS 0</div>
-              </div>
-              <div style="font-size:2rem;">&#128176;</div>
-            </div>
-            <div class="kpi-card purple">
-              <div>
-                <h4>Vifaa vya Maabara</h4>
-                <div class="val" id="kpi-lab">0</div>
-              </div>
-              <div style="font-size:2rem;">&#129514;</div>
-            </div>
-            <div class="kpi-card amber">
-              <div>
-                <h4>Vitabu Vilivyoazimwa</h4>
-                <div class="val" id="kpi-lib">0</div>
-              </div>
-              <div style="font-size:2rem;">&#128218;</div>
-            </div>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header"><h3>&#9889; Njia za Haraka</h3></div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button class="btn btn-primary" onclick="showSection('sec-wanafunzi')">+ Sajili Mwanafunzi</button>
-              <button class="btn btn-success" onclick="showSection('sec-mhasibu')">+ Ingiza Malipo</button>
-              <button class="btn btn-purple" onclick="showSection('sec-maabara')">+ Kifaa cha Maabara</button>
-              <button class="btn btn-warning" onclick="showSection('sec-maktaba')">+ Azimisha Kitabu</button>
-              <button class="btn btn-dark" onclick="showSection('sec-ripoti')">&#128424; Chapisha Ripoti</button>
-            </div>
-          </div>
-        </section>
-        <!-- SEHEMU 2: WANAFUNZI -->
-        <section id="sec-wanafunzi" class="section-view">
-          <div class="card-box no-print">
-            <div class="card-header"><h3>&#127891; Sajili Mwanafunzi Mpya</h3></div>
-            <form id="formStudent">
-              <div class="grid-inputs">
-                <div class="form-group">
-                  <label>Namba ya Usajili</label>
-                  <input type="text" id="stuId" class="form-control" placeholder="Mfano: S-101" required>
-                </div>
-                <div class="form-group">
-                  <label>Jina Kamili</label>
-                  <input type="text" id="stuName" class="form-control" placeholder="Mfano: Juma Ally" required>
-                </div>
-                <div class="form-group">
-                  <label>Kidato</label>
-                  <select id="stuClass" class="form-control">
-                    <option>Kidato cha 1</option>
-                    <option>Kidato cha 2</option>
-                    <option>Kidato cha 3</option>
-                    <option>Kidato cha 4</option>
-                  </select>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">Hifadhi Mwanafunzi</button>
-            </form>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header"><h3>Orodha ya Wanafunzi</h3></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Namba</th><th>Jina</th><th>Kidato</th><th class="no-print">Hatua</th></tr></thead>
-                <tbody id="tb-students"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- SEHEMU 3: WALIMU -->
-        <section id="sec-walimu" class="section-view">
-          <div class="card-box no-print">
-            <div class="card-header"><h3>&#128104;&#8205;&#127979; Sajili Mwalimu Mpya</h3></div>
-            <form id="formTeacher">
-              <div class="grid-inputs">
-                <div class="form-group">
-                  <label>Jina la Mwalimu</label>
-                  <input type="text" id="tchName" class="form-control" placeholder="Mfano: Mwl. Grace" required>
-                </div>
-                <div class="form-group">
-                  <label>Somo Analofundisha</label>
-                  <input type="text" id="tchSub" class="form-control" placeholder="Mfano: Hisabati" required>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">Hifadhi Mwalimu</button>
-            </form>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header"><h3>Orodha ya Walimu</h3></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Jina la Mwalimu</th><th>Somo</th><th class="no-print">Hatua</th></tr></thead>
-                <tbody id="tb-teachers"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- SEHEMU 4: MHASIBU -->
-        <section id="sec-mhasibu" class="section-view">
-          <div class="card-box no-print">
-            <div class="card-header"><h3>&#128176; Ingiza Malipo ya Fedha (Mhasibu)</h3></div>
-            <form id="formFinance">
-              <div class="grid-inputs">
-                <div class="form-group">
-                  <label>Jina la Mwanafunzi / Mlipaji</label>
-                  <input type="text" id="finName" class="form-control" placeholder="Mfano: Asha Juma" required>
-                </div>
-                <div class="form-group">
-                  <label>Aina ya Malipo</label>
-                  <select id="finType" class="form-control">
-                    <option>Ada ya Shule</option>
-                    <option>Mchango wa Maabara</option>
-                    <option>Mchango wa Chakula</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Kiasi (TZS)</label>
-                  <input type="number" id="finAmount" class="form-control" placeholder="Mfano: 250000" required>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-success">Hifadhi Malipo</button>
-            </form>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header"><h3>Miamala ya Fedha</h3></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Risiti</th><th>Mlipaji</th><th>Maelezo</th><th>Kiasi (TZS)</th><th class="no-print">Hatua</th></tr></thead>
-                <tbody id="tb-finance"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-        <!-- SEHEMU 5: MAABARA -->
-        <section id="sec-maabara" class="section-view">
-          <div class="card-box no-print">
-            <div class="card-header"><h3>&#129514; Ongeza Kifaa / Kemikali ya Maabara</h3></div>
-            <form id="formLab">
-              <div class="grid-inputs">
-                <div class="form-group">
-                  <label>Jina la Kifaa / Kemikali</label>
-                  <input type="text" id="labName" class="form-control" placeholder="Mfano: Microscope" required>
-                </div>
-                <div class="form-group">
-                  <label>Maabara</label>
-                  <select id="labDept" class="form-control">
-                    <option>Kemia</option>
-                    <option>Fizikia</option>
-                    <option>Biolojia</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Idadi</label>
-                  <input type="number" id="labQty" class="form-control" placeholder="Mfano: 10" required>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-purple">Ongeza Maabara</button>
-            </form>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header"><h3>Vifaa Vilivyopo Maabara</h3></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Kifaa</th><th>Idara</th><th>Idadi</th><th class="no-print">Hatua</th></tr></thead>
-                <tbody id="tb-lab"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- SEHEMU 6: MAKTABA -->
-        <section id="sec-maktaba" class="section-view">
-          <div class="card-box no-print">
-            <div class="card-header"><h3>&#128218; Toa Kitabu (Maktaba)</h3></div>
-            <form id="formLibrary">
-              <div class="grid-inputs">
-                <div class="form-group">
-                  <label>Jina la Mwanafunzi</label>
-                  <input type="text" id="libStu" class="form-control" placeholder="Mfano: Neema Musa" required>
-                </div>
-                <div class="form-group">
-                  <label>Jina la Kitabu</label>
-                  <input type="text" id="libBook" class="form-control" placeholder="Mfano: Kemia Kidato cha 3" required>
-                </div>
-                <div class="form-group">
-                  <label>Tarehe ya Kurudisha</label>
-                  <input type="date" id="libDate" class="form-control" required>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-warning">Toa Kitabu</button>
-            </form>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header">
-              <h3>Vitabu Vilivyoazimwa</h3>
-              <input type="text" id="searchLib" class="form-control no-print" style="max-width:250px;" placeholder="Tafuta kitabu/mwanafunzi..." onkeyup="filterLib()">
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Mwanafunzi</th><th>Kitabu</th><th>Tarehe</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead>
-                <tbody id="tb-library"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- SEHEMU 7: MTAALUMA -->
-        <section id="sec-taaluma" class="section-view">
-          <div class="card-box no-print">
-            <div class="card-header"><h3>&#128221; Ingiza Alama za Mtihani (Mtaaluma)</h3></div>
-            <form id="formGrades">
-              <div class="grid-inputs">
-                <div class="form-group">
-                  <label>Jina la Mwanafunzi</label>
-                  <input type="text" id="grdStu" class="form-control" placeholder="Mfano: Juma Ally" required>
-                </div>
-                <div class="form-group">
-                  <label>Somo</label>
-                  <input type="text" id="grdSub" class="form-control" placeholder="Mfano: Fizikia" required>
-                </div>
-                <div class="form-group">
-                  <label>Alama (%)</label>
-                  <input type="number" id="grdScore" class="form-control" min="0" max="100" placeholder="Mfano: 82" required>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">Hifadhi Alama</button>
-            </form>
-          </div>
-
-          <div class="card-box">
-            <div class="card-header"><h3>Matokeo ya Wanafunzi</h3></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Mwanafunzi</th><th>Somo</th><th>Alama</th><th>Daraja</th><th class="no-print">Hatua</th></tr></thead>
-                <tbody id="tb-grades"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- SEHEMU 8: RIPOTI & EXCEL -->
-        <section id="sec-ripoti" class="section-view">
-          <div class="card-box">
-            <div class="card-header">
-              <h3>&#128424; Ripoti Kuu ya Fedha (A4 / Excel)</h3>
-              <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="btn btn-dark" onclick="window.print()">&#128424; Chapisha (A4 / PDF)</button>
-                <button class="btn btn-success" onclick="exportCSV()">&#128202; Pakua Excel (CSV)</button>
-                <button class="btn btn-danger" onclick="resetSystem()">&#128465; Rudisha Data za Awali</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Risiti</th><th>Mlipaji</th><th>Aina ya Malipo</th><th>Kiasi (TZS)</th></tr></thead>
-                <tbody id="tb-report"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </div>
+      <button type="submit" class="btn-enter">&#128275; Ingia Kwenye Idara</button>
+    </form>
   </div>
+
   <script>
-    // DATA YA MFUMO (LOCALSTORAGE)
-    let appData = JSON.parse(localStorage.getItem("shuleIndexDB")) || {
-      students: [{ id: "S-101", name: "Asha Juma", cls: "Kidato cha 4" }],
-      teachers: [{ name: "Mwl. Grace", sub: "Hisabati" }],
-      finance: [{ id: "INV-201", name: "Asha Juma", type: "Ada ya Shule", amount: 350000 }],
-      lab: [{ name: "Microscope", dept: "Biolojia", qty: 10 }],
-      library: [{ stu: "Neema Musa", book: "Kemia Kidato cha 3", date: "2026-12-25", status: "Imeazimwa" }],
-      grades: [{ stu: "Asha Juma", sub: "Hisabati", score: 85 }]
-    };
-
-    function saveData() {
-      localStorage.setItem("shuleIndexDB", JSON.stringify(appData));
-      renderAll();
-    }
-
-    // LOGIN
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
+    document.getElementById("portalLoginForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const u = document.getElementById("usernameInput").value.trim();
-      document.getElementById("userLabel").textContent = u || "Admin";
-      document.getElementById("login-page").style.display = "none";
-      document.getElementById("main-app").style.display = "flex";
-      renderAll();
-    });
+      const targetPage = document.getElementById("userRole").value;
+      const staffName = document.getElementById("staffName").value.trim();
+      const pass = document.getElementById("staffPass").value.trim();
 
-    // LOGOUT
-    function logoutApp() {
-      if (confirm("Je, unataka kutoka kwenye mfumo?")) {
-        document.getElementById("main-app").style.display = "none";
-        document.getElementById("login-page").style.display = "flex";
+      if (!staffName || !pass) {
+        const err = document.getElementById("errorBox");
+        err.textContent = "Tafadhali jaza jina na nenosiri.";
+        err.style.display = "block";
+        return;
       }
-    }
 
-    // NAVIGATION
-    function showSection(id, btn) {
-      document.querySelectorAll(".section-view").forEach(s => s.classList.remove("active"));
-      const target = document.getElementById(id);
-      if (target) target.classList.add("active");
+      // Hifadhi jina la mtumiaji ili lionekane kwenye ukurasa wake
+      localStorage.setItem("activeUserName", staffName);
+      localStorage.setItem("activeUserRole", targetPage);
 
-      if (btn) {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-      }
-    }
-
-    function toggleSub(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle("open");
-    }
-
-    // RENDER ALL TABLES & KPI
-    function renderAll() {
-      document.getElementById("kpi-students").textContent = appData.students.length;
-      const totalFin = appData.finance.reduce((a, b) => a + Number(b.amount), 0);
-      document.getElementById("kpi-finance").textContent = "TZS " + totalFin.toLocaleString();
-      const totalLab = appData.lab.reduce((a, b) => a + Number(b.qty), 0);
-      document.getElementById("kpi-lab").textContent = totalLab;
-      document.getElementById("kpi-lib").textContent = appData.library.filter(x => x.status === "Imeazimwa").length;
-
-      document.getElementById("tb-students").innerHTML = appData.students.map((s, i) => `
-        <tr><td><strong>${s.id}</strong></td><td>${s.name}</td><td>${s.cls}</td>
-        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="delItem('students', ${i})">Futa</button></td></tr>
-      `).join("");
-
-      document.getElementById("tb-teachers").innerHTML = appData.teachers.map((t, i) => `
-        <tr><td><strong>${t.name}</strong></td><td>${t.sub}</td>
-        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="delItem('teachers', ${i})">Futa</button></td></tr>
-      `).join("");
-
-      document.getElementById("tb-finance").innerHTML = appData.finance.map((f, i) => `
-        <tr><td><strong>${f.id}</strong></td><td>${f.name}</td><td>${f.type}</td><td>${Number(f.amount).toLocaleString()}</td>
-        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="delItem('finance', ${i})">Futa</button></td></tr>
-      `).join("");
-
-      document.getElementById("tb-report").innerHTML = appData.finance.map(f => `
-        <tr><td>${f.id}</td><td>${f.name}</td><td>${f.type}</td><td>${Number(f.amount).toLocaleString()}</td></tr>
-      `).join("");
-
-      document.getElementById("tb-lab").innerHTML = appData.lab.map((l, i) => `
-        <tr><td><strong>${l.name}</strong></td><td>${l.dept}</td><td>${l.qty}</td>
-        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="delItem('lab', ${i})">Futa</button></td></tr>
-      `).join("");
-
-      document.getElementById("tb-library").innerHTML = appData.library.map((b, i) => `
-        <tr><td><strong>${b.stu}</strong></td><td>${b.book}</td><td>${b.date}</td>
-        <td><span class="badge ${b.status === 'Kimerudishwa' ? 'badge-green' : 'badge-yellow'}">${b.status}</span></td>
-        <td class="no-print">
-          ${b.status === 'Imeazimwa'
-            ? `<button class="btn btn-success btn-sm" onclick="returnBook(${i})">&#10004; Rudisha</button>`
-            : `<button class="btn btn-danger btn-sm" onclick="delItem('library', ${i})">Futa</button>`}
-        </td></tr>
-      `).join("");
-
-      document.getElementById("tb-grades").innerHTML = appData.grades.map((g, i) => {
-        const sc = Number(g.score);
-        const gr = sc >= 75 ? "A" : sc >= 65 ? "B" : sc >= 45 ? "C" : sc >= 30 ? "D" : "F";
-        return `<tr><td><strong>${g.stu}</strong></td><td>${g.sub}</td><td>${sc}%</td><td><strong>${gr}</strong></td>
-        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="delItem('grades', ${i})">Futa</button></td></tr>`;
-      }).join("");
-    }
-
-    // FORMS
-    document.getElementById("formStudent").addEventListener("submit", function(e) {
-      e.preventDefault();
-      appData.students.unshift({ id: document.getElementById("stuId").value, name: document.getElementById("stuName").value, cls: document.getElementById("stuClass").value });
-      this.reset(); saveData();
+      // Peleka mtumiaji kwenye faili lake la HTML husika
+      window.location.href = targetPage;
     });
-
-    document.getElementById("formTeacher").addEventListener("submit", function(e) {
-      e.preventDefault();
-      appData.teachers.unshift({ name: document.getElementById("tchName").value, sub: document.getElementById("tchSub").value });
-      this.reset(); saveData();
-    });
-
-    document.getElementById("formFinance").addEventListener("submit", function(e) {
-      e.preventDefault();
-      appData.finance.unshift({
-        id: "INV-" + Math.floor(100 + Math.random() * 900),
-        name: document.getElementById("finName").value,
-        type: document.getElementById("finType").value,
-        amount: document.getElementById("finAmount").value
-      });
-      this.reset(); saveData();
-    });
-
-    document.getElementById("formLab").addEventListener("submit", function(e) {
-      e.preventDefault();
-      appData.lab.unshift({ name: document.getElementById("labName").value, dept: document.getElementById("labDept").value, qty: document.getElementById("labQty").value });
-      this.reset(); saveData();
-    });
-
-    document.getElementById("formLibrary").addEventListener("submit", function(e) {
-      e.preventDefault();
-      appData.library.unshift({ stu: document.getElementById("libStu").value, book: document.getElementById("libBook").value, date: document.getElementById("libDate").value, status: "Imeazimwa" });
-      this.reset(); saveData();
-    });
-
-    document.getElementById("formGrades").addEventListener("submit", function(e) {
-      e.preventDefault();
-      appData.grades.unshift({ stu: document.getElementById("grdStu").value, sub: document.getElementById("grdSub").value, score: document.getElementById("grdScore").value });
-      this.reset(); saveData();
-    });
-
-    // ACTIONS
-    function returnBook(i) { appData.library[i].status = "Kimerudishwa"; saveData(); }
-    function delItem(key, i) { if (confirm("Futa taarifa hii?")) { appData[key].splice(i, 1); saveData(); } }
-    function filterLib() {
-      const q = document.getElementById("searchLib").value.toLowerCase();
-      document.querySelectorAll("#tb-library tr").forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none");
-    }
-
-    function exportCSV() {
-      let rows = ["Risiti,Mlipaji,Aina ya Malipo,Kiasi (TZS)"];
-      appData.finance.forEach(f => rows.push(`"${f.id}","${f.name}","${f.type}","${f.amount}"`));
-      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Ripoti_Fedha_Shule.csv";
-      a.click();
-    }
-
-    function resetSystem() {
-      if (confirm("Rudisha mfumo kwenye data za awali?")) {
-        localStorage.removeItem("shuleIndexDB");
-        location.reload();
-      }
-    }
   </script>
 </body>
 </html>
