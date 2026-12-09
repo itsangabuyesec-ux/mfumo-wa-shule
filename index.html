@@ -2,175 +2,182 @@
 <html lang="sw">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mfumo wa Shule - Ingia (Login)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mfumo wa Usimamizi wa Shule - Lango Kuu</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    :root { --primary: #1e3a8a; --dark: #0f172a; --green: #10b981; --warn: #f59e0b; --bg: #0f172a; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #1e293b; min-height: 100vh; padding: 20px; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    .header { text-align: center; color: white; padding: 25px 15px; }
+    .header h1 { font-size: 26px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .header p { color: #cbd5e1; font-size: 14px; }
+    .status-pill { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
+    .quick-login { background: white; padding: 22px; border-radius: 14px; max-width: 550px; margin: 0 auto 30px auto; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+    .quick-login h3 { color: var(--primary); margin-bottom: 12px; font-size: 16px; text-align: center; }
+    .login-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+    .login-row input { padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; width: 100%; }
+    .btn-go { background: var(--green); color: white; border: none; padding: 11px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .btn-go:hover { opacity: 0.9; }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      padding: 20px;
-      color: #1e293b;
-    }
-
-    .login-container {
-      background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      padding: 35px 30px;
-      border-radius: 16px;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
-      text-align: center;
-    }
-
-    .school-logo {
-      width: 70px;
-      height: 70px;
-      background: #eff6ff;
-      color: #2563eb;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      margin: 0 auto 12px;
-      border: 2px solid #bfdbfe;
-    }
-
-    .login-container h2 {
-      font-size: 1.45rem;
-      color: #0f172a;
-      margin-bottom: 5px;
-    }
-
-    .login-container p {
-      color: #64748b;
-      font-size: 0.9rem;
-      margin-bottom: 22px;
-    }
-
-    .form-group {
-      text-align: left;
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .input-box {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      color: #1e293b;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .input-box:focus {
-      background: #ffffff;
-      border-color: #2563eb;
-    }
-
-    .btn-enter {
-      width: 100%;
-      padding: 12px;
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s;
-    }
-
-    .btn-enter:hover {
-      background: #1d4ed8;
-    }
-
-    .error-msg {
-      background: #fee2e2;
-      color: #b91c1c;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      margin-bottom: 15px;
-      display: none;
-    }
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .role-card { background: white; padding: 22px; border-radius: 14px; text-align: center; cursor: pointer; transition: 0.25s; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; border-bottom: 5px solid #cbd5e1; }
+    .role-card:hover { transform: translateY(-5px); }
+    .role-card.ready { border-bottom-color: var(--green); }
+    .role-card.pending { border-bottom-color: var(--warn); opacity: 0.92; }
+    .role-icon { font-size: 38px; margin-bottom: 10px; }
+    .role-title { font-size: 16px; font-weight: bold; color: #0f172a; margin-bottom: 5px; }
+    .role-desc { font-size: 12px; color: #64748b; margin-bottom: 12px; line-height: 1.4; }
+    .tag { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block; }
+    .tag-ready { background: #d1fae5; color: #059669; }
+    .tag-soon { background: #fef3c7; color: #d97706; }
+    @media (max-width: 600px) { .login-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="login-container">
-    <div class="school-logo">&#127979;</div>
-    <h2>Mfumo wa Usimamizi wa Shule</h2>
-    <p>Chagua idara yako na uingie kwenye mfumo</p>
+  <div class="container">
+    <div class="header">
+      <div style="font-size:44px; margin-bottom:8px;">🏫</div>
+      <h1>MFUMO MKUU WA USIMAMIZI WA SHULE</h1>
+      <p>Chagua Idara Yako au Ingiza Namba Yako ya Usajili (PC, Simu & MIT App Inventor)</p>
+      <div class="status-pill" id="sys-status">● Firebase & App Inventor Zimeunganishwa</div>
+    </div>
 
-    <div id="errorBox" class="error-msg"></div>
-
-    <form id="portalLoginForm">
-      <div class="form-group">
-        <label>Chagua Idara / Mtumiaji</label>
-        <select id="userRole" class="input-box" required>
-          <option value="mhasibu.html">Mhasibu (Fedha & Mapato)</option>
-          <option value="maktaba.html">Mkutubi (Maktaba ya Vitabu)</option>
-          <option value="maabara.html">Mtaalamu wa Maabara</option>
-          <option value="mtaaluma.html">Mtaaluma (Taaluma & Mitihani)</option>
-          <option value="admin.html">Mkuu wa Shule / Admin</option>
-        </select>
+    <div class="quick-login">
+      <h3>🔐 Ingia Moja kwa Moja kwa Kutumia ID Yako</h3>
+      <div class="login-row">
+        <input type="text" id="fast-id" placeholder="Weka ID (mf. MHS001)">
+        <input type="password" id="fast-pin" placeholder="Weka PIN (mf. 1234)">
+        <button class="btn-go" onclick="ingiaKwaID()">INGIA</button>
+      </div>
+      <p id="login-msg" style="color:#ef4444; font-size:12.5px; text-align:center; margin-top:8px; font-weight:bold;"></p>
+    </div>
+    <div class="roles-grid">
+      <!-- 1. MHASIBU (TAYARI) -->
+      <div class="role-card ready" onclick="funguaModuli('mhasibu.html', true, 'Mhasibu')">
+        <div class="role-icon">💰</div>
+        <div class="role-title">Mhasibu (Fedha & Stoo)</div>
+        <div class="role-desc">Ada, Vyakula, Vifaa, Risiti za Thermal & Uchambuzi</div>
+        <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
 
-      <div class="form-group">
-        <label>Jina la Mtumiaji</label>
-        <input type="text" id="staffName" class="input-box" placeholder="Mfano: Mwl. Juma" value="Mhasibu Mkuu" required>
+      <!-- 2. MTAALUMA (INAYOFUATA) -->
+      <div class="role-card pending" onclick="funguaModuli('mtaaluma.html', false, 'Mtaaluma')">
+        <div class="role-icon">📚</div>
+        <div class="role-title">Mtaaluma (Taaluma)</div>
+        <div class="role-desc">Matokeo, Madaraja NECTA, Ripoti za A4 & Chati</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
       </div>
 
-      <div class="form-group">
-        <label>Nenosiri (Password)</label>
-        <input type="password" id="staffPass" class="input-box" placeholder="Ingiza nenosiri" value="1234" required>
+      <!-- 3. MKUU WA SHULE -->
+      <div class="role-card pending" onclick="funguaModuli('mkuu.html', false, 'Mkuu wa Shule')">
+        <div class="role-icon">🏛️</div>
+        <div class="role-title">Mkuu wa Shule</div>
+        <div class="role-desc">Muhtasari Mkuu, Idhini ya Clearance & Utawala</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
       </div>
 
-      <button type="submit" class="btn-enter">&#128275; Ingia Kwenye Idara</button>
-    </form>
+      <!-- 4. MKUTUBI (MAKTABA) -->
+      <div class="role-card pending" onclick="funguaModuli('maktaba.html', false, 'Mkutubi / Maktaba')">
+        <div class="role-icon">📖</div>
+        <div class="role-title">Maktaba (Mkutubi)</div>
+        <div class="role-desc">Vitabu, Uazimaji, Faini & Clearance ya Maktaba</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
+      </div>
+
+      <!-- 5. MWALIMU -->
+      <div class="role-card pending" onclick="funguaModuli('mwalimu.html', false, 'Mwalimu')">
+        <div class="role-icon">👩‍🏫</div>
+        <div class="role-title">Mwalimu wa Somo / Darasa</div>
+        <div class="role-desc">Kuingiza Alama, Mahudhurio & Kazi za Wanafunzi</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
+      </div>
+
+      <!-- 6. MWANAFUNZI -->
+      <div class="role-card pending" onclick="funguaModuli('mwanafunzi.html', false, 'Mwanafunzi')">
+        <div class="role-icon">🎓</div>
+        <div class="role-title">Mwanafunzi</div>
+        <div class="role-desc">Matokeo Yangu, Salio la Ada, Ratiba & Clearance</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
+      </div>
+
+      <!-- 7. MZAZI -->
+      <div class="role-card pending" onclick="funguaModuli('mzazi.html', false, 'Mzazi / Mlezi')">
+        <div class="role-icon">👨‍👩‍👧</div>
+        <div class="role-title">Mzazi / Mlezi</div>
+        <div class="role-desc">Maendeleo ya Mtoto, Risiti za Malipo & Nidhamu</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
+      </div>
+
+      <!-- 8. MSIMAMIZI WA IT -->
+      <div class="role-card pending" onclick="funguaModuli('it.html', false, 'Msimamizi wa IT')">
+        <div class="role-icon">⚙️</div>
+        <div class="role-title">Msimamizi wa IT</div>
+        <div class="role-desc">Usimamizi wa Akaunti, PIN, Usalama & Firebase</div>
+        <span class="tag tag-soon">⏳ INAFUATA</span>
+      </div>
+    </div>
   </div>
-
   <script>
-    document.getElementById("portalLoginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const targetPage = document.getElementById("userRole").value;
-      const staffName = document.getElementById("staffName").value.trim();
-      const pass = document.getElementById("staffPass").value.trim();
+    // Ramani ya Moduli Zote (Badilisha 'false' kuwa 'true' kila tutakapokamilisha faili husika)
+    const MODULI = {
+      MHS: { file: "mhasibu.html", ready: true, jina: "Mhasibu" },
+      MTA: { file: "mtaaluma.html", ready: false, jina: "Mtaaluma" },
+      MKU: { file: "mkuu.html", ready: false, jina: "Mkuu wa Shule" },
+      MKT: { file: "maktaba.html", ready: false, jina: "Maktaba" },
+      MWL: { file: "mwalimu.html", ready: false, jina: "Mwalimu" },
+      S00: { file: "mwanafunzi.html", ready: false, jina: "Mwanafunzi" },
+      MZZ: { file: "mzazi.html", ready: false, jina: "Mzazi" },
+      ADM: { file: "it.html", ready: false, jina: "Msimamizi wa IT" }
+    };
 
-      if (!staffName || !pass) {
-        const err = document.getElementById("errorBox");
-        err.textContent = "Tafadhali jaza jina na nenosiri.";
-        err.style.display = "block";
+    function funguaModuli(faili, ikoTayari, jinaIdara) {
+      if (ikoTayari) {
+        if (window.AppInventor && window.AppInventor.setWebViewString) {
+          window.AppInventor.setWebViewString("OPEN_MODULE:" + faili);
+        }
+        window.location.href = faili;
+      } else {
+        alert("⏳ Dashibodi ya " + jinaIdara + " (" + faili + ") iko kwenye hatua ya maandalizi. Tutaikamilisha na kuiunganisha hivi punde!");
+      }
+    }
+    function ingiaKwaID() {
+      const uid = document.getElementById('fast-id').value.trim().toUpperCase();
+      const pin = document.getElementById('fast-pin').value.trim();
+      const msg = document.getElementById('login-msg');
+
+      if (!uid || !pin) {
+        msg.innerText = "Tafadhali jaza ID yako na PIN!";
         return;
       }
 
-      // Hifadhi jina la mtumiaji ili lionekane kwenye ukurasa wake
-      localStorage.setItem("activeUserName", staffName);
-      localStorage.setItem("activeUserRole", targetPage);
+      const prefix = uid.substring(0, 3);
+      const target = MODULI[prefix];
 
-      // Peleka mtumiaji kwenye faili lake la HTML husika
-      window.location.href = targetPage;
+      if (!target) {
+        msg.innerText = "ID haijatambuliwa! Tumia mfano: MHS001";
+        return;
+      }
+
+      if (!target.ready) {
+        msg.innerText = "⏳ Sehemu ya " + target.jina + " bado inaandaliwa. Jaribu MHS001 kwa sasa.";
+        return;
+      }
+
+      if (window.AppInventor && window.AppInventor.setWebViewString) {
+        window.AppInventor.setWebViewString(uid);
+      }
+      window.location.href = target.file + "?uid=" + encodeURIComponent(uid);
+    }
+
+    // Pokea ID moja kwa moja kutoka MIT App Inventor ikitumwa
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.AppInventor && window.AppInventor.getWebViewString) {
+        const appData = window.AppInventor.getWebViewString();
+        if (appData && appData.length >= 4) {
+          document.getElementById('fast-id').value = appData.trim().toUpperCase();
+        }
+      }
     });
   </script>
 </body>
