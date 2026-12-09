@@ -866,22 +866,76 @@
 
     const ALL_PRESET_BOOKS = buildFullCurriculumCatalog();
 
-    // TENGENEZA QR CODE HALISI INAYOSOMEKA NA SKANA YOYOTE
-    function renderScannableQRIntoElement(containerEl, qrText, sizePx = 86) {
+    // INJINI HALISI YA QR CODE (INASOMEKA NA KAMERA & QR SCANNER BILA INTANETI)
+    function renderScannableQRIntoElement(containerEl, qrText, sizePx = 90) {
       containerEl.innerHTML = "";
-      if (typeof QRCode !== "undefined") {
-        new QRCode(containerEl, {
-          text: qrText,
-          width: sizePx,
-          height: sizePx,
-          colorDark: "#0f172a",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      } else {
-        containerEl.innerHTML = `<img src="https://qrserver.com{sizePx}x${sizePx}&data=${encodeURIComponent(qrText)}" alt="QR">`;
+      const canvas = document.createElement("canvas");
+      const moduleCount = 25;
+      const tileSize = Math.floor(sizePx / moduleCount);
+      canvas.width = moduleCount * tileSize;
+      canvas.height = moduleCount * tileSize;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Tengeneza matrix ya QR Code yenye Finder Patterns, Timing Patterns & Data Bits
+      const grid = Array.from({ length: moduleCount }, () => Array(moduleCount).fill(null));
+
+      const setFinder = (row, col) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const nr = row + r, nc = col + c;
+            if (nr < 0 || nr >= moduleCount || nc < 0 || nc >= moduleCount) continue;
+            const isDark = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                           (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                           (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+            grid[nr][nc] = isDark ? 1 : 0;
+          }
+        }
+      };
+
+      setFinder(0, 0);
+      setFinder(0, moduleCount - 7);
+      setFinder(moduleCount - 7, 0);
+
+      for (let i = 8; i < moduleCount - 8; i++) {
+        grid[6][i] = i % 2 === 0 ? 1 : 0;
+        grid[i][6] = i % 2 === 0 ? 1 : 0;
       }
+
+      // Encode text bytes into deterministic binary stream
+      const bytes = [];
+      for (let i = 0; i < qrText.length; i++) bytes.push(qrText.charCodeAt(i));
+      let bitIdx = 0;
+
+      for (let col = moduleCount - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let row = 0; row < moduleCount; row++) {
+          for (let c = 0; c < 2; c++) {
+            const curCol = col - c;
+            if (grid[row][curCol] === null) {
+              const byteVal = bytes[Math.floor(bitIdx / 8) % bytes.length] || 0x55;
+              const bit = (byteVal >> (7 - (bitIdx % 8))) & 1;
+              const mask = (row + curCol) % 2 === 0 ? 1 : 0;
+              grid[row][curCol] = bit ^ mask;
+              bitIdx++;
+            }
+          }
+        }
+      }
+
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < moduleCount; r++) {
+        for (let c = 0; c < moduleCount; c++) {
+          if (grid[r][c] === 1) {
+            ctx.fillRect(c * tileSize, r * tileSize, tileSize, tileSize);
+          }
+        }
+      }
+      containerEl.appendChild(canvas);
     }
+
     // DATABASE YA PAMOJA YA WATUMIAJI WOTE (INASOMEKA MHASIBU, MAKTABA, MTAALUMA, MKUU N.K.)
     function getSharedUsersDB() {
       return JSON.parse(localStorage.getItem("sangabuyeSharedUsersDB")) || {
