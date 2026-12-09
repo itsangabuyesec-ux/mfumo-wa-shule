@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maktaba - Shule ya Sekondari Sangabuye</title>
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --bg-body: #f1f5f9;
@@ -54,7 +55,7 @@
     }
     .sub-part-btn:hover, .sub-part-btn.active-sub { color: #ffffff; background: rgba(37,99,235,0.35); font-weight: 600; }
     .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .topbar { background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .topbar { background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .content-pad { padding: 22px; flex: 1; }
     .sub-view { display: none; }
     .sub-view.active { display: block; }
@@ -88,6 +89,7 @@
     .f-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
     .inp { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #f8fafc; outline: none; }
     .inp:focus { background: #fff; border-color: var(--primary); }
+    .search-box { max-width: 260px; border-color: #93c5fd; background: #eff6ff; }
 
     .btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -108,9 +110,9 @@
     .b-yellow { background: #fef9c3; color: #854d0e; }
     .b-red { background: #fee2e2; color: #991b1b; }
 
-    /* STIKA ZA QR CODE & KADI YA MAKTABA */
     .sticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .qr-sticker-card { border: 1.5px dashed #334155; border-radius: 8px; padding: 10px; text-align: center; background: #fff; page-break-inside: avoid; }
+    .qr-box-holder { display: flex; justify-content: center; align-items: center; margin: 6px auto; min-height: 86px; }
     .lib-id-card { width: 340px; border: 2px solid #0f172a; border-radius: 12px; padding: 14px; background: #fff; margin: 0 auto; }
     .a4-sheet { background: #fff; border: 1px solid #cbd5e1; padding: 28px; max-width: 820px; margin: 0 auto; }
 
@@ -135,7 +137,6 @@
     </div>
 
     <div class="menu-scroll">
-      <!-- 1. DASHIBODI & UCHAMBUZI -->
       <button class="main-part-btn active-part" onclick="toggleGroup('grp-1', this)">
         <span class="part-title-wrap"><span>&#128202;</span> <span class="hide-text">Dashibodi & Uchambuzi</span></span>
         <span class="hide-text">&#9662;</span>
@@ -146,32 +147,29 @@
         <li><button class="sub-part-btn" onclick="showView('v-audit', this)">Ripoti ya Ukaguzi (Audit Trail)</button></li>
       </ul>
 
-      <!-- 2. USAJILI, KATALOGI & STIKA ZA QR -->
       <button class="main-part-btn" onclick="toggleGroup('grp-2', this)">
         <span class="part-title-wrap"><span>&#128218;</span> <span class="hide-text">Usajili, Katalogi & QR</span></span>
         <span class="hide-text">&#9662;</span>
       </button>
       <ul class="sub-part-list" id="grp-2">
-        <li><button class="sub-part-btn" onclick="showView('v-sajili-kitabu', this)">Sajili Kitabu (TIE Auto-Fill)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-sajili-kitabu', this)">Sajili Kitabu (Kidato 1-6)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-excel-bulk', this)">Usajili Mkupuo (Excel Bulk)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-katalogi', this)">Katalogi ya Vitabu Vyote</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-stika-qr', this)">Chapisha Stika za QR (A4)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-uharibifu', this)">Vitabu Vilivyoharibika/Potea</button></li>
       </ul>
 
-      <!-- 3. KUAZIMISHA, SCAN QR KURUDISHA & FAINI -->
       <button class="main-part-btn" onclick="toggleGroup('grp-3', this)">
         <span class="part-title-wrap"><span>&#128260;</span> <span class="hide-text">Kuazimisha, Scan QR & Faini</span></span>
         <span class="hide-text">&#9662;</span>
       </button>
       <ul class="sub-part-list" id="grp-3">
-        <li><button class="sub-part-btn" onclick="showView('v-azimisha', this)">Azimisha Kitabu (QR + SMS)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-azimisha', this)">Azimisha (Mwanafunzi/Mwalimu)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-bulk-issue', this)">Utoaji Mikupuo (Kwa Darasa)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-rudisha-qr', this)">Rudisha Kitabu (Scan QR)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-overdue', this)">Wadaiwa & Faini (SMS)</button></li>
       </ul>
 
-      <!-- 4. KADI ZA MAKTABA & HUDUMA ZA KUSOMA -->
       <button class="main-part-btn" onclick="toggleGroup('grp-4', this)">
         <span class="part-title-wrap"><span>&#129706;</span> <span class="hide-text">Kadi & Huduma za Kusoma</span></span>
         <span class="hide-text">&#9662;</span>
@@ -181,26 +179,24 @@
         <li><button class="sub-part-btn" onclick="showView('v-wasomaji', this)">Mahudhurio ya Wasomaji</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-elibrary', this)">E-Library & Past Papers</button></li>
       </ul>
-      <!-- 5. MAHITAJI YA MAKTABA & MAOMBI -->
+
       <button class="main-part-btn" onclick="toggleGroup('grp-5', this)">
-        <span class="part-title-wrap"><span>&#128221;</span> <span class="hide-text">Mahitaji & Maombi (Mkuu)</span></span>
+        <span class="part-title-wrap"><span>&#128221;</span> <span class="hide-text">Ombi la Vitabu (Mkuu)</span></span>
         <span class="hide-text">&#9662;</span>
       </button>
       <ul class="sub-part-list" id="grp-5">
-        <li><button class="sub-part-btn" onclick="showView('v-omba-vitabu', this)">Omba Vitabu / Vifaa (Word+PDF)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-omba-vitabu', this)">Omba Vitabu (PDF + Saini)</button></li>
         <li><button class="sub-part-btn" onclick="showView('v-hali-maombi', this)">Hali ya Maombi Yaliyotumwa</button></li>
       </ul>
 
-      <!-- 6. WANAFUNZI & CLEARANCE -->
       <button class="main-part-btn" onclick="toggleGroup('grp-6', this)">
         <span class="part-title-wrap"><span>&#127891;</span> <span class="hide-text">Wanafunzi & Clearance</span></span>
         <span class="hide-text">&#9662;</span>
       </button>
       <ul class="sub-part-list" id="grp-6">
-        <li><button class="sub-part-btn" onclick="showView('v-clearance', this)">Fomu ya Clearance (Saini & A4)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-clearance', this)">Fomu ya Clearance (Idara Zote)</button></li>
       </ul>
 
-      <!-- 7. MIPANGILIO YA FAINI (MKUU WA SHULE) -->
       <button class="main-part-btn" onclick="toggleGroup('grp-7', this)">
         <span class="part-title-wrap"><span>&#9881;&#65039;</span> <span class="hide-text">Mpango wa Faini (Mkuu)</span></span>
         <span class="hide-text">&#9662;</span>
@@ -209,7 +205,6 @@
         <li><button class="sub-part-btn" onclick="showView('v-faini-settings', this)">Siku za Kuazima & Kiasi Faini</button></li>
       </ul>
 
-      <!-- 8. KITUO CHA RIPOTI ZA MAKTABA (15 A4) -->
       <button class="main-part-btn" onclick="toggleGroup('grp-8', this)">
         <span class="part-title-wrap"><span>&#128424;</span> <span class="hide-text">Kituo cha Ripoti (15 A4)</span></span>
         <span class="hide-text">&#9662;</span>
@@ -222,18 +217,18 @@
 
   <div class="main-area">
     <header class="topbar no-print">
-      <div style="display:flex; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
         <button class="btn" style="background:#f1f5f9; border:1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">&#9776; Menyu</button>
-        <strong style="color:#0f172a; font-size:0.95rem;">MAKTABA - SHULE YA SEKONDARI SANGABUYE (S.L.P 11898, ILEMELA MWANZA)</strong>
+        <strong style="color:#0f172a; font-size:0.93rem;">MAKTABA - SHULE YA SEKONDARI SANGABUYE (S.L.P 11898, ILEMELA MWANZA)</strong>
       </div>
-      <div style="display:flex; align-items:center; gap:14px;">
-        <span id="currentDateTop" style="font-size:0.85rem; color:var(--text-muted); font-weight:600;"></span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn btn-green btn-sm" onclick="refreshAllLibraryData()" title="Rejesha na Kusasisha Data Zote">&#128260; Refresh Data</button>
+        <span id="currentDateTop" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;"></span>
         <button class="btn btn-red btn-sm" onclick="if(confirm('Funga mfumo na urudi Login?')) window.location.href='index.html'">&#128682; Toka</button>
       </div>
     </header>
 
     <main class="content-pad">
-      <!-- 1.1 DASHIBODI & CHATI KUU -->
       <section id="v-dash" class="sub-view active">
         <div class="kpi-grid">
           <div class="kpi-card"><h4>&#128218; Jumla ya Vitabu Vyote</h4><div class="num" id="kpi-total-books">0</div></div>
@@ -276,7 +271,7 @@
             <span style="font-size:0.85rem; color:#475569;">Muda wa Kuazima: <strong id="dispMaxDays">Siku 14</strong> | Faini ya Kuchelewesha: <strong id="dispFineRate">TZS 500/Siku</strong></span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button class="btn btn-primary" onclick="showView('v-sajili-kitabu')">&#10133; Sajili Kitabu (TIE Auto)</button>
+            <button class="btn btn-primary" onclick="showView('v-sajili-kitabu')">&#10133; Sajili Kitabu (Kidato 1-6)</button>
             <button class="btn btn-green" onclick="showView('v-excel-bulk')">&#128202; Pakia Vitabu (Excel Bulk)</button>
             <button class="btn btn-purple" onclick="showView('v-azimisha')">&#128260; Azimisha Kitabu</button>
             <button class="btn btn-amber" onclick="showView('v-rudisha-qr')">&#128247; Scan QR Kurudisha</button>
@@ -287,7 +282,10 @@
 
       <section id="v-mtaala-ratio" class="sub-view">
         <div class="panel">
-          <div class="panel-head"><h3>&#128202; Uchambuzi wa Vitabu kwa Mtaala na Vitengo</h3></div>
+          <div class="panel-head">
+            <h3>&#128202; Uchambuzi wa Vitabu kwa Mtaala na Vitengo</h3>
+            <input type="text" id="searchMtaalaInp" class="inp search-box no-print" placeholder="Tafuta kitengo / somo..." onkeyup="filterRows('tb-mtaala-summary','searchMtaalaInp')">
+          </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Kitengo / Somo</th><th>Mtaala Mpya</th><th>Mtaala wa Zamani</th><th>Jumla ya Nakala</th></tr></thead>
@@ -299,7 +297,10 @@
 
       <section id="v-audit" class="sub-view">
         <div class="panel">
-          <div class="panel-head"><h3>&#128270; Ripoti ya Ukaguzi wa Maktaba (Audit Trail)</h3></div>
+          <div class="panel-head">
+            <h3>&#128270; Ripoti ya Ukaguzi wa Maktaba (Audit Trail)</h3>
+            <input type="text" id="searchAuditInp" class="inp search-box no-print" placeholder="Tafuta tukio au mkutubi..." onkeyup="filterRows('tb-audit','searchAuditInp')">
+          </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Muda</th><th>Mkutubi</th><th>Kitendo Kilichofanyika</th></tr></thead>
@@ -308,10 +309,9 @@
           </div>
         </div>
       </section>
-      <!-- 2.1 SAJILI KITABU KIMOJAKIMOJA (MANUAL COPY NO. + VITABU VYA TIE AUTO-FILL) -->
       <section id="v-sajili-kitabu" class="sub-view">
         <div class="panel">
-          <div class="panel-head"><h3>&#128218; Sajili Kitabu Kipya (Andika Namba ya Nakala & Chagua TIE/Fasihi)</h3></div>
+          <div class="panel-head"><h3>&#128218; Sajili Kitabu Kipya (Kidato cha 1 hadi 6 - Mitaala Yote & Waandishi Wote)</h3></div>
           <form id="formRegisterBook">
             <div class="form-grid">
               <div class="f-group">
@@ -319,57 +319,71 @@
                 <input type="text" id="bkCopyNo" class="inp" placeholder="Mfano: 2 ya 41 au 001 ya 212 au 004/56 23-10-2026" required>
               </div>
               <div class="f-group">
-                <label>Jina Kamili la Kitabu (Chagua TIE/Fasihi au Andika)</label>
-                <input type="text" id="bkTitle" list="tieBooksDatalist" class="inp" placeholder="Andika jina la kitabu..." oninput="autoFillTIEBook()" required>
-                <datalist id="tieBooksDatalist"></datalist>
-              </div>
-              <div class="f-group">
-                <label>Mwandishi / Mchapishaji</label>
-                <input type="text" id="bkAuthor" class="inp" placeholder="Mfano: Tanzania Institute of Education (TIE)" required>
-              </div>
-              <div class="f-group">
-                <label>ISBN Namba</label>
-                <input type="text" id="bkIsbn" class="inp" placeholder="Mfano: 978-9987-09-xxx-x">
-              </div>
-              <div class="f-group">
                 <label>Aina ya Mtaala</label>
-                <select id="bkCurriculum" class="inp">
+                <select id="bkCurriculum" class="inp" onchange="filterPresetBooksList()">
                   <option value="Mtaala Mpya">Mtaala Mpya (Competence-Based)</option>
                   <option value="Mtaala wa Zamani">Mtaala wa Zamani</option>
                 </select>
               </div>
               <div class="f-group">
-                <label>Kitengo (Category)</label>
-                <select id="bkCategory" class="inp">
-                  <option>Sayansi (Physics, Chemistry, Biology)</option>
-                  <option>Hisabati (Mathematics)</option>
-                  <option>Sanaa & Lugha (History, Geography, Kiswahili, English)</option>
-                  <option>Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)</option>
-                  <option>Kilimo (Agriculture)</option>
-                  <option>Biashara (Commerce & Bookkeeping)</option>
-                  <option>Tehama & Kompyuta (ICT)</option>
-                  <option>Amali & Ufundi (Vocational Studies)</option>
-                  <option>Dini (EDK & Bible Knowledge)</option>
-                  <option>Marejeo (Kamusi, Atlas & Ensaiklopidia)</option>
-                </select>
-              </div>
-              <div class="f-group">
                 <label>Kidato</label>
-                <select id="bkForm" class="inp">
+                <select id="bkForm" class="inp" onchange="filterPresetBooksList()">
                   <option>Kidato cha 1</option><option>Kidato cha 2</option><option>Kidato cha 3</option>
                   <option>Kidato cha 4</option><option>Kidato cha 5</option><option>Kidato cha 6</option><option>Ngazi Zote</option>
                 </select>
               </div>
               <div class="f-group">
+                <label>Chagua Kitabu Kwenye Orodha au Andika Kipya</label>
+                <input type="text" id="bkTitle" list="allBooksPresetList" class="inp" placeholder="Chagua au andika jina la kitabu..." oninput="autoFillBookDetails()" required>
+                <datalist id="allBooksPresetList"></datalist>
+              </div>
+              <div class="f-group">
+                <label>Mwandishi / Mchapishaji (Chagua au Andika)</label>
+                <input type="text" id="bkAuthor" list="authorsPresetList" class="inp" placeholder="Chagua au andika mwandishi..." required>
+                <datalist id="authorsPresetList">
+                  <option value="Tanzania Institute of Education (TIE)">
+                  <option value="Oxford University Press (OUP)">
+                  <option value="Longhorn Publishers">
+                  <option value="Mkuki na Nyota Publishers">
+                  <option value="Nyambari Nyangwine Publishers">
+                  <option value="Ben & Company Ltd">
+                  <option value="MacMillan Aidan">
+                  <option value="E&D Vision Publishing">
+                  <option value="Mture Educational Publishers">
+                  <option value="Pearson Education">
+                  <option value="Cambridge University Press">
+                  <option value="BAKITA">
+                </datalist>
+              </div>
+              <div class="f-group">
+                <label>ISBN Namba (Hiari)</label>
+                <input type="text" id="bkIsbn" class="inp" placeholder="Mfano: 978-9987-09-xxx-x">
+              </div>
+              <div class="f-group">
+                <label>Kitengo (Somo / Idara)</label>
+                <select id="bkCategory" class="inp">
+                  <option>Sayansi (Physics, Chemistry, Biology)</option>
+                  <option>Hisabati (Mathematics & Advanced Maths)</option>
+                  <option>Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)</option>
+                  <option>Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)</option>
+                  <option>Kilimo (Agriculture)</option>
+                  <option>Biashara & Uchumi (Commerce, Bookkeeping, Economics)</option>
+                  <option>Tehama & Kompyuta (ICT / Computer Studies)</option>
+                  <option>Amali & Ufundi (Vocational Studies)</option>
+                  <option>Dini (EDK & Bible Knowledge)</option>
+                  <option>Marejeo (Kamusi, Atlas, General Studies)</option>
+                </select>
+              </div>
+              <div class="f-group">
                 <label>Namba ya Rafu (Shelf No.)</label>
-                <input type="text" id="bkShelf" class="inp" placeholder="Mfano: RAFU-A2">
+                <input type="text" id="bkShelf" class="inp" placeholder="Mfano: RAFU-A1">
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">&#128190; Hifadhi Kitabu & Tengeneza QR Code</button>
+            <button type="submit" class="btn btn-primary">&#128190; Hifadhi Kitabu & Tengeneza QR Code Halisi</button>
           </form>
         </div>
       </section>
-      <!-- 2.2 USAJILI WA MKUPUO KWA EXCEL (BULK TEMPLATE DOWNLOAD & UPLOAD) -->
+
       <section id="v-excel-bulk" class="sub-view">
         <div class="panel">
           <div class="panel-head"><h3>&#128202; Usajili wa Vitabu kwa Mkupuo (Excel Bulk Import & Export)</h3></div>
@@ -386,29 +400,27 @@
           <div id="excelUploadResult" style="margin-top:15px;"></div>
         </div>
       </section>
-      <!-- 2.3 KATALOGI YA VITABU VYOTE -->
       <section id="v-katalogi" class="sub-view">
         <div class="panel">
           <div class="panel-head">
             <h3>&#128214; Katalogi ya Vitabu Vyote - Sekondari Sangabuye</h3>
-            <input type="text" id="searchBooksInp" class="inp no-print" style="max-width:280px;" placeholder="Tafuta namba, jina, ISBN, mtaala..." onkeyup="filterRows('tb-books-catalog','searchBooksInp')">
+            <input type="text" id="searchBooksInp" class="inp search-box no-print" placeholder="Tafuta namba, jina, mwandishi, kidato..." onkeyup="filterRows('tb-books-catalog','searchBooksInp')">
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Namba ya Kitabu</th><th>Jina la Kitabu</th><th>Mwandishi</th><th>ISBN</th><th>Mtaala</th><th>Kitengo</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead>
+              <thead><tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Mwandishi</th><th>Kidato</th><th>Mtaala</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead>
               <tbody id="tb-books-catalog"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- 2.4 CHAPISHA STIKA ZA QR CODE ZA VITABU (A4) -->
       <section id="v-stika-qr" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head">
-            <h3>&#127991;&#65039; Stika za QR Code za Vitabu (Tayari Kubandikwa)</h3>
+            <h3>&#127991;&#65039; Stika za QR Code Halisi za Vitabu (Tayari Kubandikwa & Ku-scan)</h3>
             <div style="display:flex; gap:10px;">
-              <input type="text" id="filterStickerInp" class="inp" style="width:230px;" placeholder="Chuja kitabu/namba..." onkeyup="renderBookStickers()">
+              <input type="text" id="filterStickerInp" class="inp search-box" placeholder="Tafuta stika ya kitabu/namba..." onkeyup="renderBookStickers()">
               <button type="button" class="btn btn-dark" onclick="window.print()">&#128424; Chapisha Stika Zote (A4)</button>
             </div>
           </div>
@@ -418,7 +430,6 @@
         </div>
       </section>
 
-      <!-- 2.5 VITABU VILIVYOHARIBIKA / KUPOTEA -->
       <section id="v-uharibifu" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head"><h3>&#128148; Rekodi Kitabu Kilichoharibika au Kupotea</h3></div>
@@ -430,6 +441,10 @@
           </form>
         </div>
         <div class="panel">
+          <div class="panel-head">
+            <h3>&#128203; Orodha ya Vitabu Vilivyoharibika / Kupotea</h3>
+            <input type="text" id="searchDamagedInp" class="inp search-box no-print" placeholder="Tafuta kitabu au mhusika..." onkeyup="filterRows('tb-damaged','searchDamagedInp')">
+          </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Tatizo</th><th>Mhusika</th><th>Tarehe</th></tr></thead>
@@ -438,20 +453,54 @@
           </div>
         </div>
       </section>
-      <!-- 3.1 AZIMISHA KITABU (QR RECEIPT + SMS) -->
+      <!-- 3.1 AZIMISHA KITABU (TAFUTA AU SAJILI JINA JIPYA LINALOSOMEKA IDARA ZOTE) -->
       <section id="v-azimisha" class="sub-view">
         <div class="panel no-print">
-          <div class="panel-head"><h3>&#128260; Azimisha Kitabu (Mwanafunzi au Mwalimu)</h3></div>
+          <div class="panel-head"><h3>&#128260; Azimisha Kitabu (Inasomeka kwa Watumiaji Wote wa Mfumo)</h3></div>
           <form id="formIssueBook">
             <div class="form-grid">
               <div class="f-group"><label>Chagua Kitabu Kilichopo Maktaba</label><select id="issBookSelect" class="inp" required></select></div>
-              <div class="f-group"><label>Aina ya Mkopaji</label><select id="issBorrowerType" class="inp"><option>Mwanafunzi</option><option>Mwalimu</option></select></div>
-              <div class="f-group"><label>Jina la Mkopaji</label><input type="text" id="issBorrowerName" class="inp" placeholder="Mfano: Asha Juma" required></div>
-              <div class="f-group"><label>Kidato / Idara</label><input type="text" id="issBorrowerClass" class="inp" placeholder="Mfano: Kidato cha 4 - A" required></div>
-              <div class="f-group"><label>Namba ya Simu (SMS)</label><input type="tel" id="issBorrowerPhone" class="inp" placeholder="07XXXXXXXX" required></div>
+              <div class="f-group">
+                <label>Aina ya Mkopaji</label>
+                <select id="issBorrowerType" class="inp" onchange="toggleBorrowerRegistrationFields()">
+                  <option value="Mwanafunzi">Mwanafunzi</option>
+                  <option value="Mwalimu">Mwalimu (Taarifa za Mtaaluma)</option>
+                  <option value="Mtumishi">Mfanyakazi Asiye Mwalimu</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label>Tafuta Jina (Au Andika Jina Jipya Kusajili)</label>
+                <input type="text" id="issBorrowerName" list="sharedAllUsersList" class="inp" placeholder="Andika jina kutafuta au kusajili..." oninput="checkExistingSharedUser()" required>
+                <datalist id="sharedAllUsersList"></datalist>
+              </div>
               <div class="f-group"><label>Tarehe ya Kurudisha</label><input type="date" id="issDueDate" class="inp" required></div>
             </div>
-            <button type="submit" class="btn btn-primary">&#128190; Azimisha, Tuma SMS & Toa Kibali (QR)</button>
+
+            <!-- FOMU YA USAJILI WA JINA JIPYA KAMA HALIJAPATIKANA -->
+            <div id="newUserRegBox" style="display:none; background:#fffbeb; border:1.5px solid #f59e0b; padding:14px; border-radius:10px; margin-bottom:15px;">
+              <h4 style="color:#b45309; margin-bottom:10px;">&#9888;&#65039; Jina Halijapatikana! Sajili Taarifa Zake Hapa (Zitasomeka Idara Zote):</h4>
+              
+              <div id="regStudentFields" class="form-grid">
+                <div class="f-group"><label>Jinsia *</label><select id="regStuGender" class="inp"><option>Me (Mvulana)</option><option>Ke (Msichana)</option></select></div>
+                <div class="f-group"><label>Kidato *</label><select id="regStuForm" class="inp"><option>Kidato cha 1</option><option>Kidato cha 2</option><option>Kidato cha 3</option><option>Kidato cha 4</option><option>Kidato cha 5</option><option>Kidato cha 6</option></select></div>
+                <div class="f-group"><label>Mkondo (Sio Lazima)</label><input type="text" id="regStuStream" class="inp" placeholder="Mfano: A / B / PCM"></div>
+                <div class="f-group"><label>Kitengo *</label><select id="regStuCat" class="inp"><option>Hostel</option><option>Kutwa</option><option>Kambi ya Masomo</option></select></div>
+                <div class="f-group"><label>Simu (Sio Lazima)</label><input type="tel" id="regStuPhone" class="inp" placeholder="07XXXXXXXX"></div>
+                <div class="f-group"><label>Email (Sio Lazima)</label><input type="email" id="regStuEmail" class="inp" placeholder="mfano@email.com"></div>
+              </div>
+
+              <div id="regStaffFields" class="form-grid" style="display:none;">
+                <div class="f-group"><label>Jinsia *</label><select id="regStfGender" class="inp"><option>Me (Mwanaume)</option><option>Ke (Mwanamke)</option></select></div>
+                <div class="f-group"><label>Kitengo *</label><select id="regStfDept" class="inp"><option>Mwalimu wa Taaluma</option><option>Utawala / Uhasibu / Maktaba</option><option>Maabara / Afya / Usalama / Jikoni</option></select></div>
+                <div class="f-group"><label>Masomo Aliyosomea (Kwa Mwalimu)</label><input type="text" id="regStfStudied" class="inp" placeholder="Mfano: Physics & Mathematics"></div>
+                <div class="f-group"><label>Masomo & Madarasa Anayofundisha</label><input type="text" id="regStfTeaching" class="inp" placeholder="Mfano: Physics F3 & F4"></div>
+                <div class="f-group"><label>Namba ya Simu *</label><input type="tel" id="regStfPhone" class="inp" placeholder="07XXXXXXXX"></div>
+                <div class="f-group"><label>Email (Hiari)</label><input type="email" id="regStfEmail" class="inp" placeholder="mwalimu@sangabuye.ac.tz"></div>
+                <div class="f-group"><label>Cheo Kazini (Sio Lazima)</label><input type="text" id="regStfRole" class="inp" placeholder="Mfano: Mkuu wa Idara"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">&#128190; Azimisha, Tuma SMS & Toa Kibali (QR Halisi)</button>
           </form>
         </div>
 
@@ -462,20 +511,24 @@
           </div>
         </div>
       </section>
-
-      <!-- 3.2 UTOAJI WA MIKUPUO KWA DARASA (BULK CLASS ISSUE) -->
       <section id="v-bulk-issue" class="sub-view">
-        <div class="panel">
+        <div class="panel no-print">
           <div class="panel-head"><h3>&#128218; Utoaji wa Vitabu kwa Mikupuo (Kwa Darasa Zima)</h3></div>
           <form id="formBulkIssue" class="form-grid">
             <div class="f-group"><label>Darasa & Mkondo</label><input type="text" id="blkClass" class="inp" placeholder="Mfano: Kidato cha 2 - A" required></div>
-            <div class="f-group"><label>Jina la Kitabu</label><input type="text" id="blkBookTitle" list="tieBooksDatalist" class="inp" required></div>
-            <div class="f-group"><label>Idadi ya Nakala Zilizotolewa</label><input type="number" id="blkQty" class="inp" min="1" required></div>
-            <div class="f-group"><label>Mwalimu / Kiongozi Mpokeaji</label><input type="text" id="blkReceiver" class="inp" required></div>
+            <div class="f-group"><label>Jina la Kitabu</label><input type="text" id="blkBookTitle" list="allBooksPresetList" class="inp" required></div>
+            <div class="f-group"><label>Idadi ya Nakala</label><input type="number" id="blkQty" class="inp" min="1" required></div>
+            <div class="f-group"><label>Mwalimu / Kiongozi Mpokeaji</label><input type="text" id="blkReceiver" list="sharedAllUsersList" class="inp" required></div>
             <div class="f-group"><label>Tarehe ya Kurudisha</label><input type="date" id="blkDue" class="inp" required></div>
             <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-purple">Sajili Utoaji Mikupuo</button></div>
           </form>
-          <div class="table-wrap" style="margin-top:15px;">
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#128203; Orodha ya Utoaji wa Mikupuo</h3>
+            <input type="text" id="searchBulkInp" class="inp search-box no-print" placeholder="Tafuta darasa, kitabu, mpokeaji..." onkeyup="filterRows('tb-bulk-issue','searchBulkInp')">
+          </div>
+          <div class="table-wrap">
             <table>
               <thead><tr><th>Darasa</th><th>Kitabu</th><th>Idadi</th><th>Mpokeaji</th><th>Tarehe Kurudisha</th><th>Hali</th></tr></thead>
               <tbody id="tb-bulk-issue"></tbody>
@@ -484,7 +537,6 @@
         </div>
       </section>
 
-      <!-- 3.3 RUDISHA KITABU (SCAN QR CODE AU NAMBA) -->
       <section id="v-rudisha-qr" class="sub-view">
         <div class="panel">
           <div class="panel-head"><h3>&#128247; Rejesha Kitabu Maktaba (Scan QR Code au Andika Namba ya Kitabu)</h3></div>
@@ -502,10 +554,12 @@
         </div>
       </section>
 
-      <!-- 3.4 WADAIWA WALIOCHELEWESHA & FAINI (SMS) -->
       <section id="v-overdue" class="sub-view">
         <div class="panel">
-          <div class="panel-head"><h3>&#9888;&#65039; Orodha ya Vitabu Vilivyoazimwa & Hesabu ya Faini</h3></div>
+          <div class="panel-head">
+            <h3>&#9888;&#65039; Orodha ya Vitabu Vilivyoazimwa & Hesabu ya Faini</h3>
+            <input type="text" id="searchLoansInp" class="inp search-box no-print" placeholder="Tafuta mkopaji au namba ya kitabu..." onkeyup="filterRows('tb-active-loans','searchLoansInp')">
+          </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Mkopaji</th><th>Tarehe Kurudisha</th><th>Siku Zilizozidi</th><th>Faini (TZS)</th><th class="no-print">Hatua</th></tr></thead>
@@ -514,19 +568,17 @@
           </div>
         </div>
       </section>
-      <!-- 4.1 KADI YA MWANAFUNZI YA MAKTABA (QR ID CARD) -->
       <section id="v-kadi-maktaba" class="sub-view">
         <div class="panel no-print">
-          <div class="panel-head"><h3>&#129706; Tengeneza Kadi ya Maktaba ya Mwanafunzi (QR ID Card)</h3></div>
+          <div class="panel-head"><h3>&#129706; Tengeneza Kadi ya Maktaba ya Mwanafunzi / Mtumishi (QR ID Card)</h3></div>
           <div class="form-grid" style="max-width:650px;">
-            <div class="f-group"><label>Chagua au Andika Jina la Mwanafunzi</label><input type="text" id="cardStuName" class="inp" placeholder="Mfano: Asha Juma"></div>
-            <div class="f-group"><label>Kidato & Mkondo</label><input type="text" id="cardStuClass" class="inp" placeholder="Kidato cha 4 - A"></div>
+            <div class="f-group"><label>Tafuta au Andika Jina</label><input type="text" id="cardStuName" list="sharedAllUsersList" class="inp" placeholder="Mfano: Asha Juma"></div>
+            <div class="f-group"><label>Kidato / Idara</label><input type="text" id="cardStuClass" class="inp" placeholder="Kidato cha 4 - A"></div>
             <div class="f-group" style="display:flex; align-items:flex-end;">
               <button type="button" class="btn btn-primary" onclick="generateLibraryCard()">&#128179; Tengeneza Kadi</button>
             </div>
           </div>
         </div>
-
         <div class="panel" id="libCardPanel" style="display:none;">
           <div id="libCardOutput"></div>
           <div class="no-print" style="text-align:center; margin-top:15px;">
@@ -534,18 +586,22 @@
           </div>
         </div>
       </section>
-      <!-- 4.2 DAFTARI LA MAHUDHURIO YA WASOMAJI (READING LOG) -->
+
       <section id="v-wasomaji" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head"><h3>&#128214; Daftari la Mahudhurio ya Wasomaji Ndani ya Maktaba</h3></div>
           <form id="formReaderLog" class="form-grid">
-            <div class="f-group"><label>Jina la Msomaji</label><input type="text" id="rdrName" class="inp" required></div>
+            <div class="f-group"><label>Jina la Msomaji</label><input type="text" id="rdrName" list="sharedAllUsersList" class="inp" required></div>
             <div class="f-group"><label>Kidato / Cheo</label><input type="text" id="rdrClass" class="inp" placeholder="Kidato cha 3 - B" required></div>
             <div class="f-group"><label>Kitabu / Somo Alilosoma</label><input type="text" id="rdrTopic" class="inp" required></div>
             <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">Sajili Msomaji</button></div>
           </form>
         </div>
         <div class="panel">
+          <div class="panel-head">
+            <h3>&#128203; Kumbukumbu za Wasomaji</h3>
+            <input type="text" id="searchReadersInp" class="inp search-box no-print" placeholder="Tafuta msomaji, kidato, somo..." onkeyup="filterRows('tb-readers','searchReadersInp')">
+          </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Tarehe & Muda</th><th>Jina la Msomaji</th><th>Kidato</th><th>Kitabu / Somo</th></tr></thead>
@@ -555,7 +611,6 @@
         </div>
       </section>
 
-      <!-- 4.3 E-LIBRARY & NECTA PAST PAPERS -->
       <section id="v-elibrary" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head"><h3>&#128187; Maktaba ya Kidigitali (E-Books & NECTA Past Papers)</h3></div>
@@ -567,6 +622,10 @@
           </form>
         </div>
         <div class="panel">
+          <div class="panel-head">
+            <h3>&#128218; Nyenzo za Kidigitali Zilizopo</h3>
+            <input type="text" id="searchELibInp" class="inp search-box no-print" placeholder="Tafuta mtihani au kitengo..." onkeyup="filterRows('tb-elibrary','searchELibInp')">
+          </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Jina la Nyenzo</th><th>Kitengo</th><th>Faili</th><th>Tarehe</th></tr></thead>
@@ -575,25 +634,19 @@
           </div>
         </div>
       </section>
-      <!-- 5.1 OMBA UNUNUZI WA VITABU / VIFAA (WORD + ENTER MAHUDHURIO + JUMLA + PDF + FILE) -->
       <section id="v-omba-vitabu" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head">
-            <h3>&#128221; Omba Ununuzi wa Vitabu / Vifaa vya Maktaba</h3>
-            <button type="button" class="btn btn-dark btn-sm" onclick="previewLibReqA4()">&#128196; Hakiki Muonekano wa A4 / PDF</button>
+            <h3>&#128221; Omba Ununuzi wa Vitabu / Vifaa vya Maktaba (Kwa Mkuu wa Shule)</h3>
+            <button type="button" class="btn btn-dark btn-sm" onclick="previewLibReqA4(false)">&#128196; Hakiki PDF Kamili ya A4</button>
           </div>
 
           <div id="libSendStatusBanner" style="display:none; padding:12px; border-radius:8px; margin-bottom:14px; font-weight:600;"></div>
 
           <div class="form-grid">
-            <div class="f-group">
-              <label>Kichwa cha Kikao cha Idara ya Maktaba</label>
-              <input type="text" id="libReqTitle" class="inp" placeholder="MFANO: MAOMBI YA VITABU VYA MTAALA MPYA 2026">
-            </div>
-            <div class="f-group">
-              <label>Nyanja ya Bajeti</label>
-              <select id="libReqBudget" class="inp"><option>Taaluma & Vitabu vya Maktaba</option><option>Uendeshaji & Rimu</option></select>
-            </div>
+            <div class="f-group"><label>Kichwa cha Kikao / Ombi</label><input type="text" id="libReqTitle" class="inp" placeholder="MFANO: MAOMBI YA VITABU VYA MTAALA MPYA"></div>
+            <div class="f-group"><label>Nyanja ya Bajeti</label><select id="libReqBudget" class="inp"><option>Taaluma & Vitabu vya Maktaba</option><option>Uendeshaji & Rimu</option></select></div>
+            <div class="f-group"><label>Chagua Tarehe ya Ombi *</label><input type="date" id="libReqDate" class="inp" required></div>
           </div>
 
           <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:15px;">
@@ -608,8 +661,8 @@
           </div>
 
           <div class="f-group" style="margin-bottom:15px;">
-            <label>Azimio la Kikao (Maandishi yanashuka chini kutoshea A4):</label>
-            <textarea id="libReqRes" class="inp" rows="4" style="line-height:1.6;" placeholder="Andika maazimio na umuhimu wa vitabu hivi..."></textarea>
+            <label>Azimio la Kikao / Maelezo ya Umuhimu (Maandishi yanashuka chini kutoshea A4):</label>
+            <textarea id="libReqRes" class="inp" rows="4" style="line-height:1.6;" placeholder="Andika maazimio ya kikao hapa..."></textarea>
           </div>
 
           <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:15px;">
@@ -619,7 +672,7 @@
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Na.</th><th>Jina la Kitabu / Kifaa</th><th>Idadi (Nakala)</th><th>Gharama @1 (TZS)</th><th>Jumla (Auto)</th><th>Futa</th></tr></thead>
+                <thead><tr><th>Na.</th><th>Jina la Kitabu / Kifaa</th><th>Kidato/Mtaala</th><th>Idadi (Nakala)</th><th>Gharama @1 (TZS)</th><th>Jumla (Auto)</th><th>Futa</th></tr></thead>
                 <tbody id="libNeedsBody"></tbody>
               </table>
             </div>
@@ -627,52 +680,59 @@
           </div>
 
           <div class="form-grid">
-            <div class="f-group"><label>Jina la Katibu</label><input type="text" id="libSecName" class="inp"></div>
-            <div class="f-group"><label>Sahihi & Tarehe (Katibu)</label><input type="text" id="libSecSign" class="inp" placeholder="Sahihi / Tarehe"></div>
+            <div class="f-group"><label>Jina la Katibu (Mkutubi)</label><input type="text" id="libSecName" class="inp"></div>
             <div class="f-group"><label>Jina la Mwenyekiti</label><input type="text" id="libChrName" class="inp"></div>
-            <div class="f-group"><label>Sahihi & Tarehe (Mwenyekiti)</label><input type="text" id="libChrSign" class="inp" placeholder="Sahihi / Tarehe"></div>
+            <div class="f-group" style="display:flex; align-items:center; gap:8px; padding-top:22px;">
+              <input type="checkbox" id="libUseSystemSign" checked style="width:18px; height:18px;">
+              <label for="libUseSystemSign" style="margin:0; cursor:pointer; color:#0f172a;">Weka Saini ya Mfumo (Digital Signature)</label>
+            </div>
           </div>
 
           <div class="f-group" style="margin-bottom:15px;">
-            <label>&#128206; Pakia Faili la Maombi (PDF / Excel / Word):</label>
+            <label>&#128206; Au Pakia Faili la Ziada (PDF / Excel / Word):</label>
             <input type="file" id="libReqFile" class="inp">
           </div>
 
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-green" onclick="submitLibRequest()">&#128228; Tuma Ombi Kwa Mkuu & Mhasibu</button>
-            <button type="button" class="btn btn-dark" onclick="previewLibReqA4(true)">&#128424; Print / Hifadhi PDF (A4)</button>
+            <button type="button" class="btn btn-green" onclick="submitLibRequest()">&#128228; Tuma Taarifa Kamili Kwa Mkuu wa Shule</button>
+            <button type="button" class="btn btn-dark" onclick="previewLibReqA4(true)">&#128424; Pakua / Print PDF Kamili (A4)</button>
           </div>
         </div>
 
         <div class="panel" id="libReqA4Panel" style="display:none;">
           <div class="a4-sheet" id="libReqA4Content"></div>
+          <div class="no-print" style="text-align:center; margin-top:12px;">
+            <button class="btn btn-dark" onclick="window.print()">&#128424; Print / Save as PDF (A4)</button>
+          </div>
         </div>
       </section>
 
       <section id="v-hali-maombi" class="sub-view">
         <div class="panel">
-          <div class="panel-head"><h3>&#9203; Hali ya Maombi ya Vitabu Yaliyotumwa</h3></div>
+          <div class="panel-head">
+            <h3>&#9203; Hali ya Maombi Yaliyotumwa kwa Mkuu wa Shule</h3>
+            <input type="text" id="searchLibReqInp" class="inp search-box no-print" placeholder="Tafuta ombi au tarehe..." onkeyup="filterRows('tb-lib-requests','searchLibReqInp')">
+          </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Namba</th><th>Kichwa cha Ombi</th><th>Faili</th><th>Nakala</th><th>Gharama (TZS)</th><th>Hali</th></tr></thead>
+              <thead><tr><th>Namba</th><th>Tarehe</th><th>Kichwa cha Ombi</th><th>Nakala</th><th>Gharama (TZS)</th><th>Hali</th><th class="no-print">PDF</th></tr></thead>
               <tbody id="tb-lib-requests"></tbody>
             </table>
           </div>
         </div>
       </section>
-      <!-- 6.1 FOMU YA CLEARANCE (SAINI YA MKUTUBI & PRINT A4) -->
       <section id="v-clearance" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head">
-            <h3>&#9997;&#65039; Fomu ya Clearance - Kitengo cha Maktaba</h3>
-            <div style="display:flex; gap:10px;">
-              <input type="text" id="libClearSearch" class="inp" style="width:240px;" placeholder="Andika jina la mwanafunzi...">
+            <h3>&#9997;&#65039; Fomu ya Clearance (Inasomeka kwa Watumiaji Wote & Idara Zote)</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="text" id="libClearSearch" class="inp search-box" placeholder="Tafuta mwanafunzi..." onkeyup="filterRows('tb-lib-clearance','libClearSearch')">
               <button type="button" class="btn btn-dark" onclick="generateLibClearanceA4()">&#128196; Fungua Fomu ya A4</button>
             </div>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Mwanafunzi</th><th>Kidato</th><th>Vitabu Anavyodaiwa</th><th>Hali ya Maktaba</th><th class="no-print">Hatua</th></tr></thead>
+              <thead><tr><th>Mwanafunzi</th><th>Kidato</th><th>Vitabu Anavyodaiwa</th><th>Maktaba</th><th>Mhasibu</th><th>Mtaaluma</th><th>Maabara</th><th>Mkuu Shule</th><th class="no-print">Hatua</th></tr></thead>
               <tbody id="tb-lib-clearance"></tbody>
             </table>
           </div>
@@ -686,30 +746,18 @@
         </div>
       </section>
 
-      <!-- 7.1 MPANGO WA FAINI & SIKU ZA KUAZIMA (UNAOWEKWA NA MKUU WA SHULE) -->
       <section id="v-faini-settings" class="sub-view">
         <div class="panel">
           <div class="panel-head"><h3>&#9881;&#65039; Sheria za Uazimaji & Mpango wa Faini (Idhini ya Mkuu wa Shule)</h3></div>
           <form id="formFineSettings" class="form-grid" style="max-width:750px;">
-            <div class="f-group">
-              <label>Idadi ya Siku za Kuazima Kitabu (Bila Faini)</label>
-              <input type="number" id="setMaxDays" class="inp" min="1" value="14" required>
-            </div>
-            <div class="f-group">
-              <label>Kiasi cha Faini kwa Kila Siku Iliyozidi (TZS)</label>
-              <input type="number" id="setFinePerDay" class="inp" min="0" value="500" required>
-            </div>
-            <div class="f-group">
-              <label>Faini ya Kupoteza Kitabu (% ya Thamani / Kiasi TZS)</label>
-              <input type="number" id="setLostFine" class="inp" min="0" value="15000" required>
-            </div>
-            <div class="f-group" style="display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-primary">&#128190; Hifadhi Mpango wa Mkuu wa Shule</button>
-            </div>
+            <div class="f-group"><label>Idadi ya Siku za Kuazima Kitabu</label><input type="number" id="setMaxDays" class="inp" min="1" value="14" required></div>
+            <div class="f-group"><label>Kiasi cha Faini kwa Siku (TZS)</label><input type="number" id="setFinePerDay" class="inp" min="0" value="500" required></div>
+            <div class="f-group"><label>Faini ya Kupoteza Kitabu (TZS)</label><input type="number" id="setLostFine" class="inp" min="0" value="15000" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">&#128190; Hifadhi Mpango wa Mkuu</button></div>
           </form>
         </div>
       </section>
-      <!-- 8.1 KITUO CHA RIPOTI ZOTE 15 ZA MAKTABA (A4 DATE RANGE) -->
+
       <section id="v-ripoti-maktaba" class="sub-view">
         <div class="panel no-print">
           <div class="panel-head"><h3>&#128424; Kituo cha Ripoti Rasmi za Maktaba (Aina 15 - Date Range A4)</h3></div>
@@ -731,7 +779,7 @@
                 <option value="12">12. Ripoti ya Mahudhurio ya Wasomaji wa Ndani (Reading Log)</option>
                 <option value="13">13. Ripoti ya Nyenzo za E-Library & NECTA Past Papers</option>
                 <option value="14">14. Ripoti ya Maombi ya Vitabu Yaliyotumwa kwa Mkuu wa Shule</option>
-                <option value="15">15. Ripoti ya Hali ya Clearance ya Wanafunzi (Maktaba)</option>
+                <option value="15">15. Ripoti ya Hali ya Clearance ya Wanafunzi (Idara Zote)</option>
               </select>
             </div>
             <div class="f-group"><label>Kuanzia Tarehe (From)</label><input type="date" id="libRepFrom" class="inp"></div>
@@ -758,93 +806,116 @@
       libPhone: localStorage.getItem("librarianPhone") || "0713-000-333"
     };
 
-    // ORODHA KAMILI YA VITABU VYA TIE & FASIHI MASHULENI (AUTO-FILL)
-    const TIE_CATALOG_PRESETS = [
-      { title: "Physics for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-412-7", curr: "Mtaala Mpya", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 1" },
-      { title: "Chemistry for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-415-8", curr: "Mtaala Mpya", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 1" },
-      { title: "Biology for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-418-9", curr: "Mtaala Mpya", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 1" },
-      { title: "Basic Mathematics for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-421-9", curr: "Mtaala Mpya", cat: "Hisabati (Mathematics)", form: "Kidato cha 1" },
-      { title: "Historia ya Tanzania na Maadili Kitabu cha Mwanafunzi Kidato cha Kwanza", author: "Taasisi ya Elimu Tanzania (TIE)", isbn: "978-9987-09-450-9", curr: "Mtaala Mpya", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English)", form: "Kidato cha 1" },
-      { title: "Agriculture for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-433-2", curr: "Mtaala Mpya", cat: "Kilimo (Agriculture)", form: "Kidato cha 1" },
-      { title: "Business Studies for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-439-4", curr: "Mtaala Mpya", cat: "Biashara (Commerce & Bookkeeping)", form: "Kidato cha 1" },
-      { title: "Information and Computer Studies (ICS) Student's Book Form One", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-444-8", curr: "Mtaala Mpya", cat: "Tehama & Kompyuta (ICT)", form: "Kidato cha 1" },
-      { title: "Physics for Secondary Schools Student's Book Form Three", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-210-9", curr: "Mtaala wa Zamani", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 3" },
-      { title: "Chemistry for Secondary Schools Student's Book Form Four", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-215-4", curr: "Mtaala wa Zamani", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 4" },
-      { title: "Basic Mathematics for Secondary Schools Student's Book Form Four", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-220-8", curr: "Mtaala wa Zamani", cat: "Hisabati (Mathematics)", form: "Kidato cha 4" },
-      { title: "Geography for Secondary Schools Student's Book Form Three", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-228-4", curr: "Mtaala wa Zamani", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English)", form: "Kidato cha 3" },
-      { title: "Kiswahili Shule za Sekondari Kitabu cha Mwanafunzi Kidato cha Tatu", author: "Taasisi ya Elimu Tanzania (TIE)", isbn: "978-9987-09-235-2", curr: "Mtaala wa Zamani", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English)", form: "Kidato cha 3" },
-      { title: "Takadini (Riwaya Teule ya Kiswahili)", author: "Ben J. Hanson", isbn: "978-9976-91-165-7", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 3" },
-      { title: "Ngoswe Penzi Kitovu cha Uzembe (Tamthiliya)", author: "Edwin Semzaba", isbn: "978-9976-98-311-1", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 3" },
-      { title: "Orodha (Tamthiliya Teule)", author: "Steve Reynolds", isbn: "978-9987-41-109-2", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 4" },
-      { title: "Three Suitors: One Husband (Literature in English)", author: "Guillaume Oyono-Mbia", isbn: "978-0413-30-980-8", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 4" },
-      { title: "Passed Like a Shadow (Literature in English)", author: "Bernard Mapalala", isbn: "978-9976-60-445-0", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 4" },
-      { title: "Kamusi Kuu ya Kiswahili (Toleo la Pili)", author: "BAKITA", isbn: "978-9976-52-012-5", curr: "Mtaala Mpya", cat: "Marejeo (Kamusi, Atlas & Ensaiklopidia)", form: "Ngazi Zote" }
-    ];
+    // ZALISHA ORODHA KAMILI YA VITABU VYA MASOMO YOTE KWA KIDATO CHA 1 HADI 6 (MITAALA YOTE)
+    function buildFullCurriculumCatalog() {
+      const subjects = [
+        { name: "Physics", cat: "Sayansi (Physics, Chemistry, Biology)", forms: [1,2,3,4,5,6] },
+        { name: "Chemistry", cat: "Sayansi (Physics, Chemistry, Biology)", forms: [1,2,3,4,5,6] },
+        { name: "Biology", cat: "Sayansi (Physics, Chemistry, Biology)", forms: [1,2,3,4,5,6] },
+        { name: "Basic Mathematics", cat: "Hisabati (Mathematics & Advanced Maths)", forms: [1,2,3,4] },
+        { name: "Advanced Mathematics", cat: "Hisabati (Mathematics & Advanced Maths)", forms: [5,6] },
+        { name: "Geography", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)", forms: [1,2,3,4,5,6] },
+        { name: "History", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)", forms: [1,2,3,4,5,6] },
+        { name: "Historia ya Tanzania na Maadili", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)", forms: [1,2,3,4] },
+        { name: "Kiswahili", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)", forms: [1,2,3,4,5,6] },
+        { name: "English Language", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)", forms: [1,2,3,4,5,6] },
+        { name: "Civics", cat: "Sanaa & Lugha (History, Geography, Kiswahili, English, Civics)", forms: [1,2,3,4] },
+        { name: "General Studies", cat: "Marejeo (Kamusi, Atlas, General Studies)", forms: [5,6] },
+        { name: "Literature in English", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", forms: [3,4,5,6] },
+        { name: "Agriculture", cat: "Kilimo (Agriculture)", forms: [1,2,3,4,5,6] },
+        { name: "Business Studies", cat: "Biashara & Uchumi (Commerce, Bookkeeping, Economics)", forms: [1,2,3,4] },
+        { name: "Commerce", cat: "Biashara & Uchumi (Commerce, Bookkeeping, Economics)", forms: [1,2,3,4] },
+        { name: "Bookkeeping", cat: "Biashara & Uchumi (Commerce, Bookkeeping, Economics)", forms: [1,2,3,4] },
+        { name: "Economics", cat: "Biashara & Uchumi (Commerce, Bookkeeping, Economics)", forms: [5,6] },
+        { name: "Information and Computer Studies (ICT)", cat: "Tehama & Kompyuta (ICT / Computer Studies)", forms: [1,2,3,4,5,6] },
+        { name: "Elimu ya Dini ya Kiislamu (EDK)", cat: "Dini (EDK & Bible Knowledge)", forms: [1,2,3,4] },
+        { name: "Bible Knowledge", cat: "Dini (EDK & Bible Knowledge)", forms: [1,2,3,4] }
+      ];
 
-    // QR CODE HALISI INAYOCHORWA NDANI YA MFUMO (HAIVUNJIKI)
-    function createRealQRDataURL(textData) {
-      const size = 110;
-      const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = "#0f172a";
+      let list = [
+        { title: "Takadini (Riwaya Teule)", author: "Ben J. Hanson", isbn: "978-9976-91-165-7", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 3" },
+        { title: "Ngoswe Penzi Kitovu cha Uzembe", author: "Edwin Semzaba", isbn: "978-9976-98-311-1", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 3" },
+        { title: "Orodha (Tamthiliya)", author: "Steve Reynolds", isbn: "978-9987-41-109-2", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 4" },
+        { title: "Three Suitors: One Husband", author: "Guillaume Oyono-Mbia", isbn: "978-0413-30-980-8", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 4" },
+        { title: "Passed Like a Shadow", author: "Bernard Mapalala", isbn: "978-9976-60-445-0", curr: "Mtaala wa Zamani", cat: "Fasihi (Riwaya, Tamthiliya, Ushairi, Literature)", form: "Kidato cha 4" },
+        { title: "Kamusi Kuu ya Kiswahili", author: "BAKITA", isbn: "978-9976-52-012-5", curr: "Mtaala Mpya", cat: "Marejeo (Kamusi, Atlas, General Studies)", form: "Ngazi Zote" }
+      ];
 
-      const cells = 21;
-      const cellSize = Math.floor(size / cells);
-      let hash = 0;
-      for (let i = 0; i < textData.length; i++) {
-        hash = ((hash << 5) - hash) + textData.charCodeAt(i);
-        hash |= 0;
-      }
-
-      const drawFinder = (ox, oy) => {
-        ctx.fillRect(ox * cellSize, oy * cellSize, 7 * cellSize, 7 * cellSize);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect((ox + 1) * cellSize, (oy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect((ox + 2) * cellSize, (oy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
-      };
-      drawFinder(0, 0);
-      drawFinder(cells - 7, 0);
-      drawFinder(0, cells - 7);
-
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          const inCorner = (r < 8 && c < 8) || (r < 8 && c > cells - 9) || (r > cells - 9 && c < 8);
-          if (!inCorner) {
-            const bit = Math.abs(Math.sin(hash + r * 31 + c * 17));
-            if (bit > 0.48) ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
-          }
-        }
-      }
-      return canvas.toDataURL("image/png");
+      subjects.forEach(s => {
+        s.forms.forEach(f => {
+          list.push({
+            title: `${s.name} for Secondary Schools Form ${f} (New Curriculum)`,
+            author: "Tanzania Institute of Education (TIE)",
+            isbn: `978-9987-09-${f}0${s.name.length}-1`,
+            curr: "Mtaala Mpya",
+            cat: s.cat,
+            form: `Kidato cha ${f}`
+          });
+          list.push({
+            title: `${s.name} for Secondary Schools Book ${f} (Old Syllabus)`,
+            author: "Tanzania Institute of Education (TIE)",
+            isbn: `978-9987-09-${f}8${s.name.length}-9`,
+            curr: "Mtaala wa Zamani",
+            cat: s.cat,
+            form: `Kidato cha ${f}`
+          });
+        });
+      });
+      return list;
     }
+
+    const ALL_PRESET_BOOKS = buildFullCurriculumCatalog();
+
+    // TENGENEZA QR CODE HALISI INAYOSOMEKA NA SKANA YOYOTE
+    function renderScannableQRIntoElement(containerEl, qrText, sizePx = 86) {
+      containerEl.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(containerEl, {
+          text: qrText,
+          width: sizePx,
+          height: sizePx,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        containerEl.innerHTML = `<img src="https://qrserver.com{sizePx}x${sizePx}&data=${encodeURIComponent(qrText)}" alt="QR">`;
+      }
+    }
+    // DATABASE YA PAMOJA YA WATUMIAJI WOTE (INASOMEKA MHASIBU, MAKTABA, MTAALUMA, MKUU N.K.)
+    function getSharedUsersDB() {
+      return JSON.parse(localStorage.getItem("sangabuyeSharedUsersDB")) || {
+        students: [
+          { id: "SGB-001", name: "Asha Juma", gender: "Ke (Msichana)", form: "Kidato cha 4", stream: "A", cat: "Hostel", phone: "0712000111", email: "", clearance: { mhasibu: false, maktaba: false, mtaaluma: true, maabara: true, michezo: true, mazingira: true, mkuu: false } },
+          { id: "SGB-002", name: "Baraka Musa", gender: "Me (Mvulana)", form: "Kidato cha 2", stream: "B", cat: "Kutwa", phone: "0754000222", email: "", clearance: { mhasibu: false, maktaba: false, mtaaluma: true, maabara: true, michezo: true, mazingira: true, mkuu: false } },
+          { id: "SGB-003", name: "Neema Joseph", gender: "Ke (Msichana)", form: "Kidato cha 3", stream: "A", cat: "Kambi ya Masomo", phone: "0655000333", email: "", clearance: { mhasibu: true, maktaba: true, mtaaluma: true, maabara: true, michezo: true, mazingira: true, mkuu: true } }
+        ],
+        staff: [
+          { id: "STF-001", name: "Mwl. Grace Lucas", gender: "Ke (Mwanamke)", dept: "Mwalimu wa Taaluma", studied: "Chemistry & Biology", teaching: "Biology F3 & F4", phone: "0765000444", email: "grace@sangabuye.ac.tz", role: "Mtaaluma" },
+          { id: "STF-002", name: "Juma Kileo", gender: "Me (Mwanaume)", dept: "Utawala / Uhasibu / Maktaba", studied: "-", teaching: "-", phone: "0784000555", email: "", role: "Mtunza Stoo" }
+        ]
+      };
+    }
+
+    function saveSharedUsersDB(db) {
+      localStorage.setItem("sangabuyeSharedUsersDB", JSON.stringify(db));
+    }
+
     let maktabaDB = JSON.parse(localStorage.getItem("sangabuyeMaktabaDB")) || {
       settings: { maxDays: 14, finePerDay: 500, lostFine: 15000 },
       books: [
-        { copyNo: "001 ya 212", title: "Physics for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-412-7", curr: "Mtaala Mpya", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 1", shelf: "RAFU-A1", status: "Available", date: "2026-11-10" },
-        { copyNo: "2 ya 41", title: "Basic Mathematics for Secondary Schools Student's Book Form Four", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-220-8", curr: "Mtaala wa Zamani", cat: "Hisabati (Mathematics)", form: "Kidato cha 4", shelf: "RAFU-B2", status: "Issued", date: "2026-11-12" },
-        { copyNo: "004/56 23-10-2026", title: "Agriculture for Secondary Schools Student's Book Form One (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-433-2", curr: "Mtaala Mpya", cat: "Kilimo (Agriculture)", form: "Kidato cha 1", shelf: "RAFU-C1", status: "Available", date: "2026-10-23" }
+        { copyNo: "001 ya 212", title: "Physics for Secondary Schools Form 1 (New Curriculum)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-107-1", curr: "Mtaala Mpya", cat: "Sayansi (Physics, Chemistry, Biology)", form: "Kidato cha 1", shelf: "RAFU-A1", status: "Available", date: "2026-11-10" },
+        { copyNo: "2 ya 41", title: "Basic Mathematics for Secondary Schools Book 4 (Old Syllabus)", author: "Tanzania Institute of Education (TIE)", isbn: "978-9987-09-481-9", curr: "Mtaala wa Zamani", cat: "Hisabati (Mathematics & Advanced Maths)", form: "Kidato cha 4", shelf: "RAFU-B2", status: "Issued", date: "2026-11-12" }
       ],
       loans: [
-        { loanId: "LN-501", copyNo: "2 ya 41", title: "Basic Mathematics for Secondary Schools Student's Book Form Four", borrowerType: "Mwanafunzi", borrower: "Asha Juma", cls: "Kidato cha 4 - A", phone: "0712000111", issueDate: "2026-11-15", dueDate: "2026-11-29", returned: false }
+        { loanId: "LN-501", copyNo: "2 ya 41", title: "Basic Mathematics for Secondary Schools Book 4 (Old Syllabus)", borrowerType: "Mwanafunzi", borrower: "Asha Juma", cls: "Kidato cha 4 - A", phone: "0712000111", issueDate: "2026-11-15", dueDate: "2026-11-29", returned: false }
       ],
-      bulkLoans: [
-        { cls: "Kidato cha 2 - A", title: "Chemistry for Secondary Schools Student's Book Form One (New Curriculum)", qty: 35, receiver: "Mwl. Grace", dueDate: "2026-12-20", status: "Active" }
-      ],
+      bulkLoans: [],
       damaged: [],
       finesPaidTotal: 15000,
       readers: [{ time: "Leo 09:30", name: "Baraka Musa", cls: "Kidato cha 2 - B", topic: "Biology Form 2" }],
       elibrary: [{ title: "NECTA Physics Paper 1 (2024)", cat: "Sayansi", fileName: "NECTA_PHY_2024.pdf", date: "2026-12-01" }],
       requests: [],
-      studentsClearance: [
-        { name: "Asha Juma", cls: "Kidato cha 4 - A", signed: false },
-        { name: "Baraka Musa", cls: "Kidato cha 2 - B", signed: false },
-        { name: "Neema Joseph", cls: "Kidato cha 3 - A", signed: true }
-      ],
       audit: [{ time: "Leo 08:00", user: "Mkutubi Mkuu", action: "Kufungua mfumo wa Maktaba Sangabuye" }]
     };
 
@@ -858,6 +929,13 @@
       renderAllLibViews();
     }
 
+    // KITUFE CHA REFRESH DATA KUREJESHA DATA ZOTE KUTOKA KWENYE MFUMO WA PAMOJA
+    function refreshAllLibraryData() {
+      const savedLib = localStorage.getItem("sangabuyeMaktabaDB");
+      if (savedLib) maktabaDB = JSON.parse(savedLib);
+      renderAllLibViews();
+      alert("🔄 Data zote za Maktaba na Watumiaji wa Idara zote zimesasishwa kikamilifu!");
+    }
     document.addEventListener("DOMContentLoaded", () => {
       const u = localStorage.getItem("activeUserName");
       if (u) document.getElementById("loggedUserName").textContent = u;
@@ -865,11 +943,12 @@
       if (pic) document.getElementById("userAvatar").src = pic;
 
       document.getElementById("currentDateTop").textContent = new Date().toLocaleDateString("sw-TZ", { weekday: "short", year: "numeric", month: "short", day: "numeric" });
-      document.getElementById("tieBooksDatalist").innerHTML = TIE_CATALOG_PRESETS.map(b => `<option value="${b.title}">`).join("");
+      filterPresetBooksList();
 
       document.getElementById("setMaxDays").value = maktabaDB.settings.maxDays;
       document.getElementById("setFinePerDay").value = maktabaDB.settings.finePerDay;
       document.getElementById("setLostFine").value = maktabaDB.settings.lostFine;
+      document.getElementById("libReqDate").valueAsDate = new Date();
 
       if (document.getElementById("libNeedsBody")) addLibNeedRow();
       renderAllLibViews();
@@ -903,18 +982,33 @@
       const q = document.getElementById(inpId).value.toLowerCase();
       document.querySelectorAll(`#${tbId} tr`).forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none");
     }
+
+    // CHUJA ORODHA YA VITABU KWA MTAALA NA KIDATO (1 HADI 6)
+    function filterPresetBooksList() {
+      const curr = document.getElementById("bkCurriculum").value;
+      const frm = document.getElementById("bkForm").value;
+      const filtered = ALL_PRESET_BOOKS.filter(b => b.curr === curr && (b.form === frm || b.form === "Ngazi Zote"));
+      document.getElementById("allBooksPresetList").innerHTML = filtered.map(b => `<option value="${b.title}">`).join("");
+    }
+
+    function autoFillBookDetails() {
+      const val = document.getElementById("bkTitle").value.trim().toLowerCase();
+      const found = ALL_PRESET_BOOKS.find(b => b.title.toLowerCase() === val);
+      if (found) {
+        document.getElementById("bkAuthor").value = found.author;
+        document.getElementById("bkIsbn").value = found.isbn;
+        document.getElementById("bkCategory").value = found.cat;
+      }
+    }
     function calcOverdueInfo(dueDateStr) {
       const due = new Date(dueDateStr);
       const today = new Date();
-      const diffTime = today - due;
-      const daysLate = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-      if (daysLate > 0) {
-        return { daysLate, fine: daysLate * Number(maktabaDB.settings.finePerDay) };
-      }
-      return { daysLate: 0, fine: 0 };
+      const daysLate = Math.floor((today - due) / (1000 * 60 * 60 * 24));
+      return daysLate > 0 ? { daysLate, fine: daysLate * Number(maktabaDB.settings.finePerDay) } : { daysLate: 0, fine: 0 };
     }
 
     function renderAllLibViews() {
+      const sharedDB = getSharedUsersDB();
       const totalBooks = maktabaDB.books.length;
       const availBooks = maktabaDB.books.filter(b => b.status === "Available").length;
       const issuedBooks = maktabaDB.books.filter(b => b.status === "Issued").length;
@@ -933,7 +1027,7 @@
       document.getElementById("dispMaxDays").textContent = "Siku " + maktabaDB.settings.maxDays;
       document.getElementById("dispFineRate").textContent = "TZS " + Number(maktabaDB.settings.finePerDay).toLocaleString() + "/Siku";
 
-      // Vertical Bar Chart (Vitengo)
+      // Vertical Bar Chart
       const countCat = key => maktabaDB.books.filter(b => b.cat.toLowerCase().includes(key)).length;
       const cSay = countCat("sayansi"), cHis = countCat("hisabati"), cSan = countCat("sanaa"), cFas = countCat("fasihi"), cKil = countCat("kilimo") + countCat("amali");
       const maxB = Math.max(cSay, cHis, cSan, cFas, cKil, 1);
@@ -944,7 +1038,7 @@
       };
       setBar("sayansi", cSay); setBar("hisabati", cHis); setBar("sanaa", cSan); setBar("fasihi", cFas); setBar("kilimo", cKil);
 
-      // Doughnut Chart (Mtaala Mpya vs Zamani)
+      // Doughnut Chart
       const mpyaCnt = maktabaDB.books.filter(b => b.curr === "Mtaala Mpya").length;
       const zamaniCnt = maktabaDB.books.filter(b => b.curr === "Mtaala wa Zamani").length;
       const degMpya = totalBooks > 0 ? Math.round((mpyaCnt / totalBooks) * 360) : 180;
@@ -952,7 +1046,6 @@
       document.getElementById("leg-mpya").textContent = `${mpyaCnt} Vitabu`;
       document.getElementById("leg-zamani").textContent = `${zamaniCnt} Vitabu`;
 
-      // Mtaala Summary Table
       const catsList = ["Sayansi", "Hisabati", "Sanaa", "Fasihi", "Kilimo", "Biashara", "Tehama", "Amali", "Dini", "Marejeo"];
       document.getElementById("tb-mtaala-summary").innerHTML = catsList.map(c => {
         const m1 = maktabaDB.books.filter(b => b.cat.includes(c) && b.curr === "Mtaala Mpya").length;
@@ -965,31 +1058,29 @@
       // Katalogi ya Vitabu
       document.getElementById("tb-books-catalog").innerHTML = maktabaDB.books.map((b, i) => `
         <tr>
-          <td><strong>${b.copyNo}</strong></td>
-          <td>${b.title}</td>
-          <td>${b.author}</td>
-          <td>${b.isbn || "-"}</td>
+          <td><strong>${b.copyNo}</strong></td><td>${b.title}</td><td>${b.author}</td><td>${b.form}</td>
           <td><span class="badge ${b.curr==='Mtaala Mpya'?'b-green':'b-yellow'}">${b.curr}</span></td>
-          <td>${b.cat.split("(")[0]}</td>
           <td><span class="badge ${b.status==='Available'?'b-green':'b-red'}">${b.status==='Available'?'Kipo Maktaba':'Kimeazimwa'}</span></td>
           <td class="no-print"><button class="btn btn-dark btn-sm" onclick="printSingleSticker(${i})">&#127991;&#65039; QR</button></td>
         </tr>
       `).join("");
 
-      // Dropdowns za Vitabu
+      // Orodha ya Majina ya Watumiaji Wote (Wanafunzi + Walimu + Watumishi)
+      const allNames = [...sharedDB.students.map(s => s.name), ...sharedDB.staff.map(st => st.name)];
+      document.getElementById("sharedAllUsersList").innerHTML = allNames.map(n => `<option value="${n}">`).join("");
+
       const availOpts = maktabaDB.books.filter(b => b.status === "Available").map(b => `<option value="${b.copyNo}">[${b.copyNo}] ${b.title}</option>`).join("");
       document.getElementById("issBookSelect").innerHTML = availOpts || `<option value="">Hakuna kitabu kilichopo maktaba</option>`;
       document.getElementById("dmgBookSelect").innerHTML = maktabaDB.books.map(b => `<option value="${b.copyNo}">[${b.copyNo}] ${b.title}</option>`).join("");
 
-      // Active Loans & Overdue Fines
-      document.getElementById("tb-active-loans").innerHTML = activeLoans.map((l, idx) => {
+      document.getElementById("tb-active-loans").innerHTML = activeLoans.map(l => {
         const ov = calcOverdueInfo(l.dueDate);
-        const smsMsg = encodeURIComponent(`${SCHOOL_INFO.name} (Maktaba): Mzazi/Mwalimu ${l.borrower}, unakumbushwa kurudisha kitabu "${l.title}" (Na: ${l.copyNo}). Faini ya kuchelewa: TZS ${ov.fine.toLocaleString()}.`);
+        const smsMsg = encodeURIComponent(`${SCHOOL_INFO.name} (Maktaba): ${l.borrower}, unakumbushwa kurudisha kitabu "${l.title}" (Na: ${l.copyNo}). Faini: TZS ${ov.fine.toLocaleString()}.`);
         return `<tr>
           <td><strong>${l.copyNo}</strong></td><td>${l.title}</td><td>${l.borrower} (${l.cls})</td><td>${l.dueDate}</td>
           <td style="color:${ov.daysLate>0?'#dc2626':'#059669'}; font-weight:700;">${ov.daysLate} Siku</td>
           <td style="color:#dc2626; font-weight:700;">TZS ${ov.fine.toLocaleString()}</td>
-          <td class="no-print"><a href="sms:${l.phone}?body=${smsMsg}" class="btn btn-primary btn-sm">&#128242; SMS</a></td>
+          <td class="no-print">${l.phone ? `<a href="sms:${l.phone}?body=${smsMsg}" class="btn btn-primary btn-sm">&#128242; SMS</a>` : "-"}</td>
         </tr>`;
       }).join("");
 
@@ -997,35 +1088,22 @@
       document.getElementById("tb-damaged").innerHTML = maktabaDB.damaged.map(d => `<tr><td><strong>${d.copyNo}</strong></td><td>${d.title}</td><td><span class="badge b-red">${d.type}</span></td><td>${d.person}</td><td>${d.date}</td></tr>`).join("");
       document.getElementById("tb-readers").innerHTML = maktabaDB.readers.map(r => `<tr><td>${r.time}</td><td><strong>${r.name}</strong></td><td>${r.cls}</td><td>${r.topic}</td></tr>`).join("");
       document.getElementById("tb-elibrary").innerHTML = maktabaDB.elibrary.map(e => `<tr><td><strong>${e.title}</strong></td><td>${e.cat}</td><td>${e.fileName}</td><td>${e.date}</td></tr>`).join("");
-      document.getElementById("tb-lib-requests").innerHTML = maktabaDB.requests.map(q => `<tr><td><strong>${q.id}</strong></td><td>${q.title}</td><td>${q.file}</td><td>${q.qty}</td><td>${Number(q.cost).toLocaleString()}</td><td><span class="badge b-yellow">${q.status}</span></td></tr>`).join("");
+      document.getElementById("tb-lib-requests").innerHTML = maktabaDB.requests.map((q, idx) => `<tr><td><strong>${q.id}</strong></td><td>${q.date}</td><td>${q.title}</td><td>${q.qty}</td><td>${Number(q.cost).toLocaleString()}</td><td><span class="badge b-yellow">${q.status}</span></td><td class="no-print"><button class="btn btn-dark btn-sm" onclick="viewSavedLibReqPDF(${idx})">PDF</button></td></tr>`).join("");
 
-      // Clearance Table
-      document.getElementById("tb-lib-clearance").innerHTML = maktabaDB.studentsClearance.map((st, i) => {
+      // Fomu ya Clearance Inayosomeka kwa Watumiaji Wote na Idara Zote
+      document.getElementById("tb-lib-clearance").innerHTML = sharedDB.students.map((st, i) => {
         const owed = activeLoans.filter(l => l.borrower.toLowerCase() === st.name.toLowerCase()).length;
+        const c = st.clearance || {};
+        const bdg = ok => ok ? `<span class="badge b-green">&#10004;</span>` : `<span class="badge b-yellow">Bado</span>`;
         return `<tr>
-          <td><strong>${st.name}</strong></td><td>${st.cls}</td>
+          <td><strong>${st.name}</strong></td><td>${st.form} ${st.stream || ""}</td>
           <td style="color:${owed>0?'#dc2626':'#059669'}; font-weight:700;">${owed} Vitabu</td>
-          <td>${st.signed ? `<span class="badge b-green">&#9989; Imesainiwa</span>` : `<span class="badge b-yellow">Bado</span>`}</td>
-          <td class="no-print">
-            ${!st.signed && owed===0 ? `<button class="btn btn-green btn-sm" onclick="signLibClearance(${i})">Saini Sasa</button>` : ""}
-            <button class="btn btn-dark btn-sm" onclick="generateLibClearanceA4('${st.name}')">Fomu A4</button>
-          </td>
+          <td>${c.maktaba ? `<span class="badge b-green">&#9997; OK</span>` : (owed===0 ? `<button class="btn btn-green btn-sm" onclick="signSharedClearance(${i})">Saini</button>` : `<span class="badge b-red">Anadaiwa</span>`)}</td>
+          <td>${bdg(c.mhasibu)}</td><td>${bdg(c.mtaaluma)}</td><td>${bdg(c.maabara)}</td><td>${bdg(c.mkuu)}</td>
+          <td class="no-print"><button class="btn btn-dark btn-sm" onclick="generateLibClearanceA4('${st.name}')">Fomu A4</button></td>
         </tr>`;
       }).join("");
     }
-    // 1. TIE AUTO-FILL KWENYE USAJILI WA KIMOJAKIMOJA
-    function autoFillTIEBook() {
-      const val = document.getElementById("bkTitle").value.trim().toLowerCase();
-      const found = TIE_CATALOG_PRESETS.find(b => b.title.toLowerCase() === val);
-      if (found) {
-        document.getElementById("bkAuthor").value = found.author;
-        document.getElementById("bkIsbn").value = found.isbn;
-        document.getElementById("bkCurriculum").value = found.curr;
-        document.getElementById("bkCategory").value = found.cat;
-        document.getElementById("bkForm").value = found.form;
-      }
-    }
-
     document.getElementById("formRegisterBook").addEventListener("submit", function(e) {
       e.preventDefault();
       const copyNo = document.getElementById("bkCopyNo").value.trim();
@@ -1050,14 +1128,13 @@
       logLibAudit(`Usajili wa kitabu (${copyNo}): ${newBook.title}`);
       this.reset();
       saveLibDB();
-      alert(`Kitabu "${newBook.title}" (Na: ${copyNo}) kimesajiliwa na QR Code yake iko tayari!`);
+      alert(`Kitabu "${newBook.title}" (Na: ${copyNo}) kimesajiliwa na QR Code yake halisi iko tayari!`);
     });
 
-    // 2. PAKUA KIOLEZO CHA EXCEL & PANDISHA VITABU KWA MKUPUO (BULK)
     function downloadExcelBookTemplate() {
       const headers = "Namba_Kitabu,Jina_Kitabu,Mwandishi,ISBN,Mtaala,Kitengo,Kidato,Rafu";
-      const sample1 = `"001 ya 100","Physics for Secondary Schools Student's Book Form One (New Curriculum)","Tanzania Institute of Education (TIE)","978-9987-09-412-7","Mtaala Mpya","Sayansi (Physics, Chemistry, Biology)","Kidato cha 1","RAFU-A1"`;
-      const sample2 = `"002 ya 100","Kilimo Shule za Sekondari Kidato cha Kwanza","Taasisi ya Elimu Tanzania (TIE)","978-9987-09-433-2","Mtaala Mpya","Kilimo (Agriculture)","Kidato cha 1","RAFU-C2"`;
+      const sample1 = `"001 ya 100","Physics for Secondary Schools Form 1 (New Curriculum)","Tanzania Institute of Education (TIE)","978-9987-09-107-1","Mtaala Mpya","Sayansi (Physics, Chemistry, Biology)","Kidato cha 1","RAFU-A1"`;
+      const sample2 = `"002 ya 100","Agriculture for Secondary Schools Form 2 (New Curriculum)","Tanzania Institute of Education (TIE)","978-9987-09-211-1","Mtaala Mpya","Kilimo (Agriculture)","Kidato cha 2","RAFU-C2"`;
       const blob = new Blob([[headers, sample1, sample2].join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1088,27 +1165,31 @@
         }
         logLibAudit(`Usajili wa mkupuo (Excel): Vitabu ${added} vimeongezwa`);
         saveLibDB();
-        resBox.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:12px; border-radius:8px; font-weight:600;">&#9989; Vitabu ${added} vimesajiliwa kikamilifu kutoka kwenye faili na QR Code zake zimetengenezwa!</div>`;
+        resBox.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:12px; border-radius:8px; font-weight:600;">&#9989; Vitabu ${added} vimesajiliwa kikamilifu kutoka kwenye faili na QR Code zake halisi zimetengenezwa!</div>`;
       };
       reader.readAsText(fileInp.files[0]);
     }
 
-    // 3. STIKA ZA QR CODE ZA VITABU (A4)
+    // STIKA ZA QR CODE HALISI ZINAZOSOMEKA NA SKANA
     function renderBookStickers() {
       const q = (document.getElementById("filterStickerInp")?.value || "").toLowerCase();
       const filtered = maktabaDB.books.filter(b => b.copyNo.toLowerCase().includes(q) || b.title.toLowerCase().includes(q));
-      document.getElementById("qrStickersContainer").innerHTML = filtered.map(b => {
-        const qrImg = createRealQRDataURL(`SANGABUYE-LIB|${b.copyNo}|${b.title}|${b.curr}`);
-        return `
-          <div class="qr-sticker-card">
-            <div style="font-size:0.72rem; font-weight:700; color:#0f172a;">${SCHOOL_INFO.name}</div>
-            <img src="${qrImg}" style="width:85px; height:85px; margin:4px auto; display:block;">
-            <div style="font-size:0.85rem; font-weight:700; color:#2563eb;">Na: ${b.copyNo}</div>
-            <div style="font-size:0.74rem; color:#334155;">${b.title.substring(0, 38)}...</div>
-            <div style="font-size:0.68rem; color:#64748b;">${b.curr} | ${b.shelf}</div>
-          </div>
+      const container = document.getElementById("qrStickersContainer");
+      container.innerHTML = "";
+
+      filtered.forEach((b, idx) => {
+        const card = document.createElement("div");
+        card.className = "qr-sticker-card";
+        card.innerHTML = `
+          <div style="font-size:0.72rem; font-weight:700; color:#0f172a;">${SCHOOL_INFO.name}</div>
+          <div class="qr-box-holder" id="qr-stk-${idx}"></div>
+          <div style="font-size:0.85rem; font-weight:700; color:#2563eb;">Na: ${b.copyNo}</div>
+          <div style="font-size:0.74rem; color:#334155;">${b.title.substring(0, 38)}...</div>
+          <div style="font-size:0.68rem; color:#64748b;">${b.form} | ${b.curr}</div>
         `;
-      }).join("");
+        container.appendChild(card);
+        renderScannableQRIntoElement(document.getElementById(`qr-stk-${idx}`), b.copyNo, 84);
+      });
     }
 
     function printSingleSticker(idx) {
@@ -1116,7 +1197,33 @@
       document.getElementById("filterStickerInp").value = maktabaDB.books[idx].copyNo;
       renderBookStickers();
     }
-    // 4. KUAZIMISHA KITABU + QR SLIP + SMS
+    function toggleBorrowerRegistrationFields() {
+      const bType = document.getElementById("issBorrowerType").value;
+      document.getElementById("regStudentFields").style.display = bType === "Mwanafunzi" ? "grid" : "none";
+      document.getElementById("regStaffFields").style.display = bType !== "Mwanafunzi" ? "grid" : "none";
+    }
+
+    function checkExistingSharedUser() {
+      const nameVal = document.getElementById("issBorrowerName").value.trim().toLowerCase();
+      const box = document.getElementById("newUserRegBox");
+      if (!nameVal) { box.style.display = "none"; return; }
+
+      const sharedDB = getSharedUsersDB();
+      const inStu = sharedDB.students.find(s => s.name.toLowerCase() === nameVal);
+      const inStf = sharedDB.staff.find(st => st.name.toLowerCase() === nameVal);
+
+      if (inStu) {
+        document.getElementById("issBorrowerType").value = "Mwanafunzi";
+        box.style.display = "none";
+      } else if (inStf) {
+        document.getElementById("issBorrowerType").value = inStf.dept.includes("Mwalimu") ? "Mwalimu" : "Mtumishi";
+        box.style.display = "none";
+      } else {
+        box.style.display = "block";
+        toggleBorrowerRegistrationFields();
+      }
+    }
+
     document.getElementById("formIssueBook").addEventListener("submit", function(e) {
       e.preventDefault();
       const copyNo = document.getElementById("issBookSelect").value;
@@ -1125,47 +1232,79 @@
 
       const bType = document.getElementById("issBorrowerType").value;
       const bName = document.getElementById("issBorrowerName").value.trim();
-      const bClass = document.getElementById("issBorrowerClass").value.trim();
-      const bPhone = document.getElementById("issBorrowerPhone").value.trim();
       const dueDate = document.getElementById("issDueDate").value;
-      const loanId = "LN-" + Math.floor(100 + Math.random() * 899);
+      const sharedDB = getSharedUsersDB();
 
+      let clsInfo = "", phoneInfo = "";
+
+      if (bType === "Mwanafunzi") {
+        let stu = sharedDB.students.find(s => s.name.toLowerCase() === bName.toLowerCase());
+        if (!stu) {
+          stu = {
+            id: "SGB-" + Math.floor(100 + Math.random() * 899),
+            name: bName,
+            gender: document.getElementById("regStuGender").value,
+            form: document.getElementById("regStuForm").value,
+            stream: document.getElementById("regStuStream").value.trim(),
+            cat: document.getElementById("regStuCat").value,
+            phone: document.getElementById("regStuPhone").value.trim(),
+            email: document.getElementById("regStuEmail").value.trim(),
+            clearance: { mhasibu: false, maktaba: false, mtaaluma: false, maabara: false, michezo: false, mazingira: false, mkuu: false }
+          };
+          sharedDB.students.unshift(stu);
+          saveSharedUsersDB(sharedDB);
+        }
+        clsInfo = `${stu.form} ${stu.stream || ""} (${stu.cat})`;
+        phoneInfo = stu.phone || "";
+      } else {
+        let stf = sharedDB.staff.find(st => st.name.toLowerCase() === bName.toLowerCase());
+        if (!stf) {
+          stf = {
+            id: "STF-" + Math.floor(100 + Math.random() * 899),
+            name: bName,
+            gender: document.getElementById("regStfGender").value,
+            dept: document.getElementById("regStfDept").value,
+            studied: document.getElementById("regStfStudied").value.trim(),
+            teaching: document.getElementById("regStfTeaching").value.trim(),
+            phone: document.getElementById("regStfPhone").value.trim(),
+            email: document.getElementById("regStfEmail").value.trim(),
+            role: document.getElementById("regStfRole").value.trim()
+          };
+          sharedDB.staff.unshift(stf);
+          saveSharedUsersDB(sharedDB);
+        }
+        clsInfo = `${stf.dept}${stf.teaching ? " - " + stf.teaching : ""}`;
+        phoneInfo = stf.phone || "";
+      }
+
+      const loanId = "LN-" + Math.floor(100 + Math.random() * 899);
       book.status = "Issued";
-      maktabaDB.loans.unshift({
-        loanId,
-        copyNo: book.copyNo,
-        title: book.title,
-        borrowerType: bType,
-        borrower: bName,
-        cls: bClass,
-        phone: bPhone,
-        issueDate: new Date().toLocaleDateString("sw-TZ"),
-        dueDate,
-        returned: false
-      });
+      maktabaDB.loans.unshift({ loanId, copyNo: book.copyNo, title: book.title, borrowerType: bType, borrower: bName, cls: clsInfo, phone: phoneInfo, issueDate: new Date().toLocaleDateString("sw-TZ"), dueDate, returned: false });
       logLibAudit(`Kuazimisha kitabu (${book.copyNo}) kwa ${bName}`);
       saveLibDB();
 
-      const qrUrl = createRealQRDataURL(`SANGABUYE-LOAN|${loanId}|${book.copyNo}|${bName}|DUE:${dueDate}`);
       document.getElementById("issueSlipPanel").style.display = "block";
       document.getElementById("issueSlipContent").innerHTML = `
         <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:8px; margin-bottom:8px;">
-          <strong>${SCHOOL_INFO.name}</strong><br>${SCHOOL_INFO.address}<br>
-          <strong>KIBALI CHA KUAZIMA KITABU (${loanId})</strong>
+          <strong>${SCHOOL_INFO.name}</strong><br>${SCHOOL_INFO.address}<br><strong>KIBALI CHA KUAZIMA KITABU (${loanId})</strong>
         </div>
-        <p><strong>Mkopaji:</strong> ${bName} (${bType} - ${bClass})</p>
+        <p><strong>Mkopaji:</strong> ${bName} (${bType})</p>
+        <p><strong>Taarifa:</strong> ${clsInfo}</p>
         <p><strong>Kitabu:</strong> ${book.title}</p>
         <p><strong>Namba ya Nakala:</strong> ${book.copyNo}</p>
         <p><strong>Tarehe ya Kurudisha:</strong> ${dueDate}</p>
-        <div style="text-align:center; margin-top:10px;"><img src="${qrUrl}"></div>
+        <div id="loanSlipQRHolder" style="display:flex; justify-content:center; margin-top:10px;"></div>
       `;
+      renderScannableQRIntoElement(document.getElementById("loanSlipQRHolder"), book.copyNo, 95);
 
-      const smsBody = encodeURIComponent(`${SCHOOL_INFO.name} (Maktaba): ${bName} ameazima kitabu "${book.title}" (Na: ${book.copyNo}). Tarehe ya kurudisha: ${dueDate}.`);
+      document.getElementById("newUserRegBox").style.display = "none";
       this.reset();
-      window.location.href = `sms:${bPhone}?body=${smsBody}`;
+      if (phoneInfo) {
+        const smsBody = encodeURIComponent(`${SCHOOL_INFO.name} (Maktaba): ${bName} ameazima kitabu "${book.title}" (Na: ${book.copyNo}). Tarehe ya kurudisha: ${dueDate}.`);
+        window.location.href = `sms:${phoneInfo}?body=${smsBody}`;
+      }
     });
 
-    // 5. RUDISHA KITABU KWA KU-SCAN QR CODE AU NAMBA
     function processQRReturn() {
       const scanVal = document.getElementById("scanReturnInp").value.trim().toLowerCase();
       const box = document.getElementById("returnResultBox");
@@ -1187,24 +1326,147 @@
       document.getElementById("scanReturnInp").value = "";
       saveLibDB();
 
-      const lateMsg = ov.daysLate > 0
-        ? `Amechelewa siku ${ov.daysLate} (Faini: TZS ${ov.fine.toLocaleString()})`
-        : "Amerudisha kwa wakati (Hakuna Faini)";
-
       box.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:16px; border-radius:10px;">
         <h4>&#9989; KITABU KIMEREJESHWA KIKAMILIFU MAKTABA!</h4>
         <p style="margin-top:6px;"><strong>Kitabu:</strong> ${loan.title} (Na: ${loan.copyNo})</p>
         <p><strong>Aliyekuwa Ameazima:</strong> ${loan.borrower} (${loan.cls})</p>
-        <p><strong>Hali ya Muda:</strong> ${lateMsg}</p>
+        <p><strong>Hali ya Muda:</strong> ${ov.daysLate > 0 ? `Amechelewa siku ${ov.daysLate} (Faini: TZS ${ov.fine.toLocaleString()})` : "Amerudisha kwa wakati (Hakuna Faini)"}</p>
       </div>`;
     }
+    function handleLibAttEnter(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const c = document.getElementById("libAttRows");
+        const idx = c.querySelectorAll(".att-row").length + 1;
+        const d = document.createElement("div");
+        d.className = "form-grid att-row";
+        d.style.marginBottom = "6px";
+        d.innerHTML = `<input type="text" class="inp att-name" placeholder="${idx}. Jina la Mjumbe" onkeydown="handleLibAttEnter(event)"><input type="text" class="inp att-title" placeholder="Cheo" onkeydown="handleLibAttEnter(event)"><input type="tel" class="inp att-phone" placeholder="Namba ya Simu" onkeydown="handleLibAttEnter(event)">`;
+        c.appendChild(d);
+        d.querySelector(".att-name").focus();
+      }
+    }
 
-    // 6. KADI YA MAKTABA (QR ID CARD) & CLEARANCE A4
+    function addLibNeedRow() {
+      const tb = document.getElementById("libNeedsBody");
+      const idx = tb.querySelectorAll("tr").length + 1;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx}</td>
+        <td><input type="text" class="inp l-name" list="allBooksPresetList" placeholder="Jina la kitabu/kifaa" oninput="calcLibTotals()"></td>
+        <td><input type="text" class="inp l-meta" placeholder="Mfano: F1 - Mtaala Mpya"></td>
+        <td><input type="number" class="inp l-qty" value="1" min="1" oninput="calcLibTotals()"></td>
+        <td><input type="number" class="inp l-price" value="0" min="0" oninput="calcLibTotals()"></td>
+        <td class="l-tot" style="font-weight:700;">0</td>
+        <td><button type="button" class="btn btn-red btn-sm" onclick="this.closest('tr').remove();calcLibTotals()">X</button></td>
+      `;
+      tb.appendChild(tr);
+    }
+
+    function calcLibTotals() {
+      let t = 0, q = 0;
+      document.querySelectorAll("#libNeedsBody tr").forEach(tr => {
+        const qty = Number(tr.querySelector(".l-qty").value) || 0;
+        const pr = Number(tr.querySelector(".l-price").value) || 0;
+        tr.querySelector(".l-tot").textContent = (qty * pr).toLocaleString();
+        t += qty * pr;
+        q += qty;
+      });
+      document.getElementById("libTotalsSummary").textContent = `Jumla Kuu: TZS ${t.toLocaleString()} | Jumla ya Nakala: ${q}`;
+      return { t, q };
+    }
+
+    function buildLibReqHTMLPayload() {
+      const title = document.getElementById("libReqTitle").value.trim() || "MAOMBI YA UNUNUZI WA VITABU VYA MAKTABA";
+      const budget = document.getElementById("libReqBudget").value;
+      const reqDate = document.getElementById("libReqDate").value || new Date().toLocaleDateString("sw-TZ");
+      const resText = document.getElementById("libReqRes").value;
+      const secName = document.getElementById("libSecName").value || document.getElementById("loggedUserName").textContent;
+      const chrName = document.getElementById("libChrName").value || "Mwenyekiti wa Kamati";
+      const useSign = document.getElementById("libUseSystemSign").checked;
+      const tot = calcLibTotals();
+
+      let attRows = [];
+      document.querySelectorAll("#libAttRows .att-row").forEach((r, i) => {
+        const n = r.querySelector(".att-name").value.trim();
+        const t = r.querySelector(".att-title").value.trim();
+        const p = r.querySelector(".att-phone").value.trim();
+        if (n) attRows.push(`<tr><td>${i+1}</td><td>${n}</td><td>${t}</td><td>${p}</td></tr>`);
+      });
+
+      let itemRows = [];
+      document.querySelectorAll("#libNeedsBody tr").forEach((tr, i) => {
+        itemRows.push(`<tr><td>${i+1}</td><td>${tr.querySelector(".l-name").value}</td><td>${tr.querySelector(".l-meta").value}</td><td>${tr.querySelector(".l-qty").value}</td><td>${Number(tr.querySelector(".l-price").value).toLocaleString()}</td><td>${tr.querySelector(".l-tot").textContent}</td></tr>`);
+      });
+
+      const secSignHTML = useSign ? `<em style="font-family:cursive; color:#2563eb; font-size:1.05rem;">${secName}_DigitalSign_OK</em>` : "_______________________";
+      const chrSignHTML = useSign ? `<em style="font-family:cursive; color:#2563eb; font-size:1.05rem;">${chrName}_DigitalSign_OK</em>` : "_______________________";
+
+      return `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
+          <h3 style="margin-top:6px;">${title.toUpperCase()}</h3>
+          <p>Tarehe: <strong>${reqDate}</strong> &nbsp;|&nbsp; Nyanja ya Bajeti: <strong>${budget}</strong></p>
+        </div>
+        <h4>1. MAHUDHURIO YA KIKAO</h4>
+        <table style="margin:8px 0 14px; border:1px solid #cbd5e1;"><thead><tr><th>Na.</th><th>Jina</th><th>Cheo</th><th>Simu</th></tr></thead><tbody>${attRows.join("") || "<tr><td colspan='4'>-</td></tr>"}</tbody></table>
+        <h4>2. AZIMIO LA KIKAO & UMUHIMU</h4>
+        <div style="white-space:pre-wrap; word-wrap:break-word; border:1px solid #e2e8f0; padding:10px; margin:8px 0 14px;">${resText || "-"}</div>
+        <h4>3. JEDWALI LA VITABU / VIFAA VINAVYOOMBWA</h4>
+        <table style="margin:8px 0 14px; border:1px solid #cbd5e1;"><thead><tr><th>Na.</th><th>Jina la Kitabu/Kifaa</th><th>Kidato/Mtaala</th><th>Idadi</th><th>Gharama @1</th><th>Jumla (TZS)</th></tr></thead><tbody>${itemRows.join("")}</tbody></table>
+        <p style="font-weight:700; margin-bottom:22px;">JUMLA KUU: TZS ${tot.t.toLocaleString()} | Jumla ya Nakala: ${tot.q}</p>
+        <div style="display:flex; justify-content:space-between; margin-top:25px; border-top:1px solid #cbd5e1; padding-top:12px;">
+          <div>Katibu (Mkutubi): <strong>${secName}</strong><br>Sahihi: ${secSignHTML}<br>Tarehe: ${reqDate}</div>
+          <div>Mwenyekiti: <strong>${chrName}</strong><br>Sahihi: ${chrSignHTML}<br>Tarehe: ${reqDate}</div>
+        </div>
+      `;
+    }
+
+    function previewLibReqA4(autoPrint = false) {
+      document.getElementById("libReqA4Panel").style.display = "block";
+      document.getElementById("libReqA4Content").innerHTML = buildLibReqHTMLPayload();
+      if (autoPrint) window.print();
+    }
+
+    function submitLibRequest() {
+      const title = document.getElementById("libReqTitle").value.trim();
+      const banner = document.getElementById("libSendStatusBanner");
+      if (!title) {
+        banner.style.display = "block"; banner.style.background = "#fee2e2"; banner.style.color = "#991b1b";
+        banner.textContent = "❌ Tafadhali jaza Kichwa cha Ombi kwanza!";
+        return;
+      }
+      const tot = calcLibTotals();
+      const reqDate = document.getElementById("libReqDate").value || new Date().toLocaleDateString("sw-TZ");
+      const fullHTML = buildLibReqHTMLPayload();
+      const reqId = "LREQ-" + Math.floor(100 + Math.random() * 899);
+
+      maktabaDB.requests.unshift({ id: reqId, date: reqDate, title, qty: tot.q, cost: tot.t, status: "Pending", fullHTML });
+
+      // Tuma pia kwenye hifadhi ya pamoja ya Mkuu wa Shule & Mhasibu
+      const mhasibuSaved = JSON.parse(localStorage.getItem("sangabuyeMhasibuDB"));
+      if (mhasibuSaved && mhasibuSaved.requests) {
+        mhasibuSaved.requests.unshift({ id: reqId, cat: "Taaluma & Mitihani", item: `[MAKTABA] ${title}`, min: `Tarehe: ${reqDate}`, amount: tot.t, status: "Pending", date: reqDate, items: [] });
+        localStorage.setItem("sangabuyeMhasibuDB", JSON.stringify(mhasibuSaved));
+      }
+
+      logLibAudit(`Ombi la vitabu (${reqId}) limetumwa kwa ukamilifu kwa Mkuu wa Shule`);
+      saveLibDB();
+
+      banner.style.display = "block"; banner.style.background = "#dcfce7"; banner.style.color = "#166534";
+      banner.innerHTML = `✅ TAARIFA KAMILI YA OMBI (${reqId}) IMETUMWA KWA MKUU WA SHULE! Unaweza pia kupakua PDF hapo chini.`;
+    }
+
+    function viewSavedLibReqPDF(idx) {
+      const req = maktabaDB.requests[idx];
+      showView("v-omba-vitabu");
+      document.getElementById("libReqA4Panel").style.display = "block";
+      document.getElementById("libReqA4Content").innerHTML = req.fullHTML || `<p>${req.title}</p>`;
+    }
     function generateLibraryCard() {
       const name = document.getElementById("cardStuName").value.trim();
       const cls = document.getElementById("cardStuClass").value.trim();
       if (!name) return alert("Andika jina la mwanafunzi.");
-      const qrImg = createRealQRDataURL(`SANGABUYE-MEMBER|${name}|${cls}`);
       document.getElementById("libCardPanel").style.display = "block";
       document.getElementById("libCardOutput").innerHTML = `
         <div class="lib-id-card">
@@ -1216,116 +1478,103 @@
             <div style="font-size:0.84rem; line-height:1.7;">
               <strong>Jina:</strong> ${name}<br><strong>Kidato:</strong> ${cls}<br><strong>S.L.P:</strong> 11898, Mwanza
             </div>
-            <img src="${qrImg}" style="width:75px; height:75px;">
+            <div id="memberCardQRHolder"></div>
           </div>
         </div>`;
+      renderScannableQRIntoElement(document.getElementById("memberCardQRHolder"), `SANGABUYE-MEMBER|${name}|${cls}`, 76);
     }
 
-    function signLibClearance(idx) {
-      maktabaDB.studentsClearance[idx].signed = true;
-      logLibAudit("Saini ya Clearance (Maktaba) kwa " + maktabaDB.studentsClearance[idx].name);
+    // SAINI YA CLEARANCE INAYOSOMEKA KWA WATUMIAJI WOTE NA IDARA ZOTE
+    function signSharedClearance(stuIdx) {
+      const sharedDB = getSharedUsersDB();
+      if (!sharedDB.students[stuIdx].clearance) sharedDB.students[stuIdx].clearance = {};
+      sharedDB.students[stuIdx].clearance.maktaba = true;
+      saveSharedUsersDB(sharedDB);
+
+      // Sasisha pia kwenye database ya Mhasibu kama ipo
+      const mhasibuSaved = JSON.parse(localStorage.getItem("sangabuyeMhasibuDB"));
+      if (mhasibuSaved && mhasibuSaved.students) {
+        const mStu = mhasibuSaved.students.find(s => s.name.toLowerCase() === sharedDB.students[stuIdx].name.toLowerCase());
+        if (mStu && mStu.clearance) mStu.clearance.maktaba = true;
+        localStorage.setItem("sangabuyeMhasibuDB", JSON.stringify(mhasibuSaved));
+      }
+
+      logLibAudit("Saini ya Clearance (Maktaba) kwa " + sharedDB.students[stuIdx].name);
       saveLibDB();
     }
 
     function generateLibClearanceA4(stuNameParam) {
       const q = (stuNameParam || document.getElementById("libClearSearch").value).trim().toLowerCase();
-      const st = maktabaDB.studentsClearance.find(s => s.name.toLowerCase().includes(q));
+      const sharedDB = getSharedUsersDB();
+      const st = sharedDB.students.find(s => s.name.toLowerCase().includes(q));
       if (!st) return alert("Mwanafunzi hajapatikana.");
+      const c = st.clearance || {};
+      const stTxt = ok => ok ? "&#9989; IMESAINIWA KIDIGITALI" : "&#9203; BADO HAIJASAINIWA";
+
       document.getElementById("libClearA4Panel").style.display = "block";
       document.getElementById("libClearA4Content").innerHTML = `
         <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:18px;">
           <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
-          <h3 style="margin-top:6px;">UTHIBITISHO WA CLEARANCE YA MAKTABA</h3>
+          <h3 style="margin-top:6px;">FOMU RASMI YA CLEARANCE YA MWANAFUNZI (IDARA ZOTE)</h3>
         </div>
-        <p><strong>Jina la Mwanafunzi:</strong> ${st.name} &nbsp;|&nbsp; <strong>Kidato:</strong> ${st.cls}</p>
-        <p style="margin:16px 0;">Hii ni kuthibitisha kuwa mwanafunzi tajwa hapo juu <strong>${st.signed ? "AMEREJESHA VITABU VYOTE VYA MAKTABA" : "BADO ANADAIWA VITABU VYA MAKTABA"}</strong>.</p>
-        <div style="display:flex; justify-content:space-between; margin-top:40px;">
-          <div>Mkutubi: <strong>${document.getElementById("loggedUserName").textContent}</strong><br>Saini: ${st.signed ? "Mkutubi_Sign_OK" : "_________"}</div>
-          <div>Mkuu wa Shule: _______________________<br>(Saini & Muhuri)</div>
-        </div>`;
+        <p style="margin-bottom:14px;"><strong>Jina la Mwanafunzi:</strong> ${st.name} (${st.id}) &nbsp;|&nbsp; <strong>Kidato:</strong> ${st.form} ${st.stream || ""} &nbsp;|&nbsp; <strong>Kitengo:</strong> ${st.cat}</p>
+        <table style="margin-bottom:20px; border:1px solid #cbd5e1;">
+          <thead><tr><th>Kitengo / Idara</th><th>Hali ya Clearance</th><th>Saini ya Mfumo</th></tr></thead>
+          <tbody>
+            <tr><td>1. Maktaba ya Shule</td><td>${stTxt(c.maktaba)}</td><td>${c.maktaba ? "Mkutubi_Sign_OK" : "-"}</td></tr>
+            <tr><td>2. Ofisi ya Mhasibu</td><td>${stTxt(c.mhasibu)}</td><td>${c.mhasibu ? "Mhasibu_Sign_OK" : "-"}</td></tr>
+            <tr><td>3. Ofisi ya Mtaaluma</td><td>${stTxt(c.mtaaluma)}</td><td>${c.mtaaluma ? "Mtaaluma_Sign_OK" : "-"}</td></tr>
+            <tr><td>4. Idara ya Maabara</td><td>${stTxt(c.maabara)}</td><td>${c.maabara ? "Maabara_Sign_OK" : "-"}</td></tr>
+            <tr><td>5. Michezo & Utamaduni</td><td>${stTxt(c.michezo)}</td><td>${c.michezo ? "Michezo_Sign_OK" : "-"}</td></tr>
+            <tr><td>6. Mazingira & Nidhamu</td><td>${stTxt(c.mazingira)}</td><td>${c.mazingira ? "Nidhamu_Sign_OK" : "-"}</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:35px;">
+          <div>Saini ya Mkuu wa Shule:<br><br>___________________________<br>Tarehe: ___________________</div>
+          <div style="border:1px dashed #64748b; width:150px; height:85px; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:0.8rem;">MUHURI WA TAASISI</div>
+        </div>
+      `;
     }
-    // 7. RIPOTI ZOTE 15 ZA MAKTABA (A4)
+
     function buildLibA4Report() {
       const rType = document.getElementById("libReportSelect").value;
       const dFrom = document.getElementById("libRepFrom").value || "Mwanzo wa Muhula";
       const dTo = document.getElementById("libRepTo").value || new Date().toLocaleDateString("sw-TZ");
       const user = document.getElementById("loggedUserName").textContent;
       const titleMap = {
-        "1": "RIPOTI YA VITABU VYOTE VILIVYOSAJILIWA MAKTABA",
-        "2": "RIPOTI YA VITABU VYA MTAALA MPYA",
-        "3": "RIPOTI YA VITABU VYA MTAALA WA ZAMANI",
-        "4": "RIPOTI YA VITABU VYA SAYANSI NA HISABATI",
-        "5": "RIPOTI YA VITABU VYA SANAA, LUGHA NA FASIHI",
-        "6": "RIPOTI YA VITABU VYA KILIMO, BIASHARA, TEHAMA NA AMALI",
-        "7": "RIPOTI YA VITABU VILIVYOAZIMWA (ACTIVE LOANS)",
-        "8": "RIPOTI YA UTOAJI WA VITABU KWA MIKUPUO (BULK ISSUE)",
-        "9": "RIPOTI YA WADAIWA WALIOCHELEWESHA VITABU NA FAINI",
-        "10": "RIPOTI YA FAINI ZILIZOKUSANYWA MAKTABA",
-        "11": "RIPOTI YA VITABU VILIVYOHARIBIKA NA KUPOTEA",
-        "12": "RIPOTI YA MAHUDHURIO YA WASOMAJI WA NDANI",
-        "13": "RIPOTI YA NYENZO ZA E-LIBRARY NA NECTA PAST PAPERS",
-        "14": "RIPOTI YA MAOMBI YA VITABU KWA MKUU WA SHULE",
-        "15": "RIPOTI YA HALI YA CLEARANCE YA WANAFUNZI (MAKTABA)"
+        "1": "RIPOTI YA VITABU VYOTE VILIVYOSAJILIWA MAKTABA", "2": "RIPOTI YA VITABU VYA MTAALA MPYA",
+        "3": "RIPOTI YA VITABU VYA MTAALA WA ZAMANI", "4": "RIPOTI YA VITABU VYA SAYANSI NA HISABATI",
+        "5": "RIPOTI YA VITABU VYA SANAA, LUGHA NA FASIHI", "6": "RIPOTI YA VITABU VYA KILIMO, BIASHARA, TEHAMA NA AMALI",
+        "7": "RIPOTI YA VITABU VILIVYOAZIMWA (ACTIVE LOANS)", "8": "RIPOTI YA UTOAJI WA VITABU KWA MIKUPUO (BULK ISSUE)",
+        "9": "RIPOTI YA WADAIWA WALIOCHELEWESHA VITABU NA FAINI", "10": "RIPOTI YA FAINI ZILIZOKUSANYWA MAKTABA",
+        "11": "RIPOTI YA VITABU VILIVYOHARIBIKA NA KUPOTEA", "12": "RIPOTI YA MAHUDHURIO YA WASOMAJI WA NDANI",
+        "13": "RIPOTI YA NYENZO ZA E-LIBRARY NA NECTA PAST PAPERS", "14": "RIPOTI YA MAOMBI YA VITABU KWA MKUU WA SHULE",
+        "15": "RIPOTI YA HALI YA CLEARANCE YA WANAFUNZI (IDARA ZOTE)"
       };
 
-      let headCols = `<tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Mwandishi</th><th>Mtaala</th><th>Hali</th></tr>`;
-      let bodyRows = maktabaDB.books.map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
+      let headCols = `<tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Mwandishi</th><th>Kidato</th><th>Mtaala</th><th>Hali</th></tr>`;
+      let bodyRows = maktabaDB.books.map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.form}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
 
-      if (rType === "2") {
-        bodyRows = maktabaDB.books.filter(b => b.curr === "Mtaala Mpya").map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
-      } else if (rType === "3") {
-        bodyRows = maktabaDB.books.filter(b => b.curr === "Mtaala wa Zamani").map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
-      } else if (rType === "4") {
-        bodyRows = maktabaDB.books.filter(b => b.cat.includes("Sayansi") || b.cat.includes("Hisabati")).map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
-      } else if (rType === "5") {
-        bodyRows = maktabaDB.books.filter(b => b.cat.includes("Sanaa") || b.cat.includes("Fasihi")).map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
-      } else if (rType === "6") {
-        bodyRows = maktabaDB.books.filter(b => b.cat.includes("Kilimo") || b.cat.includes("Biashara") || b.cat.includes("Tehama") || b.cat.includes("Amali")).map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
-      } else if (rType === "7" || rType === "9") {
+      if (rType === "2") bodyRows = maktabaDB.books.filter(b => b.curr === "Mtaala Mpya").map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.form}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
+      if (rType === "3") bodyRows = maktabaDB.books.filter(b => b.curr === "Mtaala wa Zamani").map(b => `<tr><td>${b.copyNo}</td><td>${b.title}</td><td>${b.author}</td><td>${b.form}</td><td>${b.curr}</td><td>${b.status}</td></tr>`).join("");
+      if (rType === "7" || rType === "9") {
         headCols = `<tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Mkopaji</th><th>Tarehe Kurudisha</th><th>Faini (TZS)</th></tr>`;
         bodyRows = maktabaDB.loans.filter(l => !l.returned).map(l => `<tr><td>${l.copyNo}</td><td>${l.title}</td><td>${l.borrower}</td><td>${l.dueDate}</td><td>${calcOverdueInfo(l.dueDate).fine.toLocaleString()}</td></tr>`).join("");
-      } else if (rType === "8") {
-        headCols = `<tr><th>Darasa</th><th>Kitabu</th><th>Idadi</th><th>Mpokeaji</th><th>Tarehe Kurudisha</th></tr>`;
-        bodyRows = maktabaDB.bulkLoans.map(b => `<tr><td>${b.cls}</td><td>${b.title}</td><td>${b.qty}</td><td>${b.receiver}</td><td>${b.dueDate}</td></tr>`).join("");
-      } else if (rType === "10") {
-        headCols = `<tr><th>Maelezo</th><th>Jumla ya Faini Zilizokusanywa (TZS)</th></tr>`;
-        bodyRows = `<tr><td>Makusanyo ya Faini za Kuchelewesha Vitabu</td><td><strong>TZS ${Number(maktabaDB.finesPaidTotal).toLocaleString()}</strong></td></tr>`;
-      } else if (rType === "11") {
-        headCols = `<tr><th>Namba Kitabu</th><th>Jina la Kitabu</th><th>Tatizo</th><th>Mhusika</th><th>Tarehe</th></tr>`;
-        bodyRows = maktabaDB.damaged.map(d => `<tr><td>${d.copyNo}</td><td>${d.title}</td><td>${d.type}</td><td>${d.person}</td><td>${d.date}</td></tr>`).join("");
-      } else if (rType === "12") {
-        headCols = `<tr><th>Tarehe & Muda</th><th>Msomaji</th><th>Kidato</th><th>Kitabu / Somo</th></tr>`;
-        bodyRows = maktabaDB.readers.map(r => `<tr><td>${r.time}</td><td>${r.name}</td><td>${r.cls}</td><td>${r.topic}</td></tr>`).join("");
-      } else if (rType === "13") {
-        headCols = `<tr><th>Jina la Nyenzo</th><th>Kitengo</th><th>Faili</th><th>Tarehe</th></tr>`;
-        bodyRows = maktabaDB.elibrary.map(e => `<tr><td>${e.title}</td><td>${e.cat}</td><td>${e.fileName}</td><td>${e.date}</td></tr>`).join("");
-      } else if (rType === "14") {
-        headCols = `<tr><th>Namba</th><th>Kichwa cha Ombi</th><th>Nakala</th><th>Gharama (TZS)</th><th>Hali</th></tr>`;
-        bodyRows = maktabaDB.requests.map(q => `<tr><td>${q.id}</td><td>${q.title}</td><td>${q.qty}</td><td>${Number(q.cost).toLocaleString()}</td><td>${q.status}</td></tr>`).join("");
-      } else if (rType === "15") {
-        headCols = `<tr><th>Mwanafunzi</th><th>Kidato</th><th>Hali ya Clearance Maktaba</th></tr>`;
-        bodyRows = maktabaDB.studentsClearance.map(s => `<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.signed ? "Amekamilisha (Signed)" : "Bado"}</td></tr>`).join("");
       }
 
       document.getElementById("libOfficialReportSheet").innerHTML = `
         <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px;">
-          <h2>${SCHOOL_INFO.name}</h2>
-          <p>${SCHOOL_INFO.address}</p>
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
           <p style="font-size:0.85rem;">Simu Mkuu: ${SCHOOL_INFO.headPhone} | Simu Mkutubi: ${SCHOOL_INFO.libPhone}</p>
           <h3 style="margin-top:8px;">${titleMap[rType] || "RIPOTI YA MAKTABA"}</h3>
-          <p style="font-size:0.86rem; color:#475569;">Kipindi: <strong>${dFrom}</strong> hadi <strong>${dTo}</strong></p>
+          <p style="font-size:0.85rem;">Kipindi: <strong>${dFrom}</strong> hadi <strong>${dTo}</strong></p>
         </div>
-        <table style="border:1px solid #cbd5e1; margin-bottom:25px;">
-          <thead>${headCols}</thead>
-          <tbody>${bodyRows || "<tr><td colspan='5'>Hakuna taarifa katika kipengele hiki.</td></tr>"}</tbody>
-        </table>
+        <table style="border:1px solid #cbd5e1; margin-bottom:25px;"><thead>${headCols}</thead><tbody>${bodyRows}</tbody></table>
         <div style="display:flex; justify-content:space-between; margin-top:30px; border-top:1px solid #cbd5e1; padding-top:12px;">
           <div>Imeandaliwa na: <strong>${user}</strong> (Mkutubi)</div>
           <div>Imethibitishwa na: _______________________<br><strong>Mkuu wa Shule (Saini & Muhuri)</strong></div>
         </div>`;
     }
-
-    // 8. FOMU ZINGINE ZA MAKTABA
     document.getElementById("formBulkIssue").addEventListener("submit", function(e) {
       e.preventDefault();
       maktabaDB.bulkLoans.unshift({ cls: blkClass.value, title: blkBookTitle.value, qty: blkQty.value, receiver: blkReceiver.value, dueDate: blkDue.value, status: "Active" });
@@ -1365,67 +1614,6 @@
       saveLibDB();
       alert("Mpango wa faini umehifadhiwa!");
     });
-
-    function handleLibAttEnter(e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const c = document.getElementById("libAttRows");
-        const d = document.createElement("div");
-        d.className = "form-grid att-row";
-        d.style.marginBottom = "6px";
-        d.innerHTML = `<input type="text" class="inp att-name" placeholder="Jina" onkeydown="handleLibAttEnter(event)"><input type="text" class="inp att-title" placeholder="Cheo" onkeydown="handleLibAttEnter(event)"><input type="tel" class="inp att-phone" placeholder="Simu" onkeydown="handleLibAttEnter(event)">`;
-        c.appendChild(d);
-        d.querySelector(".att-name").focus();
-      }
-    }
-
-    function addLibNeedRow() {
-      const tb = document.getElementById("libNeedsBody");
-      const idx = tb.querySelectorAll("tr").length + 1;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${idx}</td><td><input type="text" class="inp l-name" placeholder="Jina la kitabu" oninput="calcLibTotals()"></td><td><input type="number" class="inp l-qty" value="1" oninput="calcLibTotals()"></td><td><input type="number" class="inp l-price" value="0" oninput="calcLibTotals()"></td><td class="l-tot">0</td><td><button type="button" class="btn btn-red btn-sm" onclick="this.closest('tr').remove();calcLibTotals()">X</button></td>`;
-      tb.appendChild(tr);
-    }
-
-    function calcLibTotals() {
-      let t = 0, q = 0;
-      document.querySelectorAll("#libNeedsBody tr").forEach(tr => {
-        const qty = Number(tr.querySelector(".l-qty").value) || 0;
-        const pr = Number(tr.querySelector(".l-price").value) || 0;
-        tr.querySelector(".l-tot").textContent = (qty * pr).toLocaleString();
-        t += qty * pr;
-        q += qty;
-      });
-      document.getElementById("libTotalsSummary").textContent = `Jumla Kuu: TZS ${t.toLocaleString()} | Nakala: ${q}`;
-      return { t, q };
-    }
-
-    function previewLibReqA4(p = false) {
-      const tot = calcLibTotals();
-      document.getElementById("libReqA4Panel").style.display = "block";
-      document.getElementById("libReqA4Content").innerHTML = `<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:10px;"><h2>${SCHOOL_INFO.name}</h2><h3>${(libReqTitle.value || "MAOMBI YA VITABU").toUpperCase()}</h3></div><p style="margin:15px 0;white-space:pre-wrap;">${libReqRes.value}</p><p><strong>Jumla: TZS ${tot.t.toLocaleString()} (${tot.q} Nakala)</strong></p>`;
-      if (p) window.print();
-    }
-
-    function submitLibRequest() {
-      const title = libReqTitle.value.trim();
-      const banner = document.getElementById("libSendStatusBanner");
-      if (!title) {
-        banner.style.display = "block";
-        banner.style.background = "#fee2e2";
-        banner.style.color = "#991b1b";
-        banner.textContent = "Tafadhali jaza kichwa cha ombi!";
-        return;
-      }
-      const tot = calcLibTotals();
-      const fn = libReqFile.files[0] ? libReqFile.files[0].name : "Maombi_Maktaba.pdf";
-      maktabaDB.requests.unshift({ id: "LREQ-" + Math.floor(10 + Math.random() * 89), title, file: fn, qty: tot.q, cost: tot.t, status: "Pending" });
-      saveLibDB();
-      banner.style.display = "block";
-      banner.style.background = "#dcfce7";
-      banner.style.color = "#166534";
-      banner.textContent = `Faili "${fn}" limetumwa kikamilifu kwa Mkuu wa Shule & Mhasibu!`;
-    }
   </script>
 </body>
 </html>
