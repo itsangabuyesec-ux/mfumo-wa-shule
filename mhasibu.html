@@ -1372,5 +1372,57 @@
 <!-- Fungu la 17B: Kufunga Lebo Kuu za Faili la HTML -->
     </main> <!-- Inafunga eneo kuu la maudhui (main-content) -->
   </div> <!-- Inafunga kontena kuu la mfumo (app-container / wrapper) -->
+  <!-- Marekebisho ya Moja kwa Moja ya Kufungua Dashibodi na Rangi Tulivu -->
+<style>
+  /* Rangi tulivu zisizoumia macho bila kubadilisha mpangilio wako */
+  body {
+    background-color: #f1f5f9 !important;
+    color: #1e293b !important;
+  }
+  .card, .box, .panel, .table-container, .form-container {
+    background-color: #ffffff !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Tafuta fomu au kitufe chochote cha kuingia (Login)
+    const loginForm = document.querySelector("form[id*='login' i], form[class*='login' i], #loginForm");
+    const loginBtn = document.querySelector("button[id*='login' i], button[class*='login' i], #btnLogin");
+
+    function funguaDashibodi(e) {
+      if (e) e.preventDefault();
+
+      // Ficha kisanduku cha Login
+      const sehemuYaLogin = document.querySelector("#login-section, #loginSection, .login-container, .login-box, #login");
+      if (sehemuYaLogin) {
+        sehemuYaLogin.style.display = "none";
+      }
+
+      // Onyesha Dashibodi na Menyu kuu
+      const dashibodi = document.querySelector("#dashboard, #dashboard-section, .dashboard-container, .app-container, #main-app, main");
+      if (dashibodi) {
+        dashibodi.style.display = "block";
+        dashibodi.style.visibility = "visible";
+      }
+
+      // Onyesha sehemu ya kwanza ya maudhui ndani ya Dashibodi
+      const sehemuYaKwanza = document.querySelector(".content-section, .tab-content, #dashboard-mapato");
+      if (sehemuYaKwanza) {
+        sehemuYaKwanza.style.display = "block";
+      }
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", funguaDashibodi);
+    }
+    if (loginBtn) {
+      loginBtn.addEventListener("click", funguaDashibodi);
+    }
+  });
+</script>
+
 </body>
 </html>
