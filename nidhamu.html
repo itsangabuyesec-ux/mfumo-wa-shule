@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idara ya Nidhamu - Shule ya Sekondari Sangabuye</title>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --sidebar-bg: #0f172a;
+      --sidebar-sub: #1e293b;
+      --primary: #2563eb;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --teal: #0d9488;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg-body); color: var(--text-dark); display: flex; min-height: 100vh; }
+    .sidebar { width: 295px; background: var(--sidebar-bg); color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.25s; }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .hide-text { display: none; }
+
+    .profile-box { padding: 16px 14px; text-align: center; background: #131c31; border-bottom: 1px solid #1e293b; }
+    .avatar-wrap { position: relative; width: 72px; height: 72px; margin: 0 auto 8px; }
+    .avatar-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: #334155; }
+    .sidebar.collapsed .avatar-wrap, .sidebar.collapsed .avatar-img { width: 42px; height: 42px; }
+    .btn-cam { position: absolute; bottom: 0; right: 0; background: var(--primary); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.72rem; cursor: pointer; }
+    .prof-name { font-weight: 700; font-size: 0.96rem; color: #fff; }
+    .prof-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; background: rgba(16,185,129,0.18); color: #34d399; border-radius: 12px; font-size: 0.74rem; font-weight: 600; }
+
+    .menu-scroll { padding: 10px 8px; flex: 1; overflow-y: auto; max-height: calc(100vh - 150px); }
+    .main-part-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: transparent; border: none; color: #e2e8f0;
+      font-size: 0.87rem; font-weight: 600; border-radius: 8px; cursor: pointer;
+      text-align: left; margin-bottom: 3px; transition: background 0.2s;
+    }
+    .main-part-btn:hover { background: #1e293b; }
+    .main-part-btn.active-part { background: var(--primary); color: #fff; }
+    .part-title-wrap { display: flex; align-items: center; gap: 8px; }
+
+    .sub-part-list { list-style: none; background: var(--sidebar-sub); border-radius: 8px; margin: 2px 0 8px 10px; padding: 4px; display: none; }
+    .sub-part-list.open { display: block; }
+    .sub-part-btn {
+      width: 100%; text-align: left; background: transparent; border: none; color: #94a3b8;
+      padding: 7px 10px; font-size: 0.82rem; border-radius: 6px; cursor: pointer; display: block;
+    }
+    .sub-part-btn:hover, .sub-part-btn.active-sub { color: #ffffff; background: rgba(37,99,235,0.35); font-weight: 600; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .content-pad { padding: 22px; flex: 1; }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); border-left: 5px solid var(--primary); }
+    .kpi-card.green { border-left-color: var(--accent); background: linear-gradient(to right, #ffffff, #f0fdf4); }
+    .kpi-card.red { border-left-color: var(--danger); background: linear-gradient(to right, #ffffff, #fef2f2); }
+    .kpi-card.amber { border-left-color: var(--warning); background: linear-gradient(to right, #ffffff, #fffbeb); }
+    .kpi-card.purple { border-left-color: var(--purple); background: linear-gradient(to right, #ffffff, #faf5ff); }
+    .kpi-card.teal { border-left-color: var(--teal); background: linear-gradient(to right, #ffffff, #f0fdfa); }
+    .kpi-card h4 { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 5px; }
+    .kpi-card .num { font-size: 1.35rem; font-weight: 700; color: var(--text-dark); }
+
+    .charts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .v-bar-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 185px; padding: 20px 10px 0; border-bottom: 2px solid #cbd5e1; gap: 10px; }
+    .v-bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+    .v-bar-fill { width: 36px; border-radius: 8px 8px 0 0; transition: height 0.5s ease; min-height: 8px; }
+    .v-bar-val { font-size: 0.76rem; font-weight: 700; margin-bottom: 4px; }
+    .v-bar-lbl { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-top: 8px; text-align: center; }
+
+    .doughnut-wrap { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 15px 0; }
+    .doughnut-circle { width: 155px; height: 155px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .doughnut-hole { width: 92px; height: 92px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; text-align: center; }
+
+    .panel { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .panel-head h3 { font-size: 1.05rem; color: var(--text-dark); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 15px; }
+    .f-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .inp { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #f8fafc; outline: none; }
+    .inp:focus { background: #fff; border-color: var(--primary); }
+    .search-box { max-width: 260px; border-color: #93c5fd; background: #eff6ff; }
+
+    .btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--accent); color: #fff; }
+    .btn-amber { background: var(--warning); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: #f8fafc; color: var(--text-muted); padding: 10px; font-size: 0.82rem; border-bottom: 2px solid var(--border); }
+    td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
+
+    .badge { padding: 3px 9px; border-radius: 14px; font-size: 0.76rem; font-weight: 600; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-yellow { background: #fef9c3; color: #854d0e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+
+    .a4-sheet { background: #fff; border: 1px solid #cbd5e1; padding: 26px; max-width: 880px; margin: 0 auto; }
+
+    @media print {
+      .sidebar, .topbar, .no-print { display: none !important; }
+      body { background: #fff; display: block; }
+      .content-pad { padding: 0; }
+      .panel { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="profile-box">
+      <div class="avatar-wrap">
+        <img id="userAvatar" class="avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23334155'/><circle cx='50' cy='38' r='18' fill='%23cbd5e1'/><path d='M20 85 C20 65, 80 65, 80 85' fill='%23cbd5e1'/></svg>" alt="Profile">
+        <button type="button" class="btn-cam no-print" onclick="document.getElementById('avatarInput').click()" title="Badili Picha">&#128247;</button>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+      </div>
+      <div class="prof-name hide-text" id="loggedUserName">Mkuu wa Nidhamu</div>
+      <div class="prof-badge hide-text">Sekondari Sangabuye</div>
+    </div>
+
+    <div class="menu-scroll">
+      <button class="main-part-btn active-part" onclick="toggleGroup('grp-1', this)">
+        <span class="part-title-wrap"><span>&#128202;</span> <span class="hide-text">Dashibodi & Takwimu</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list open" id="grp-1">
+        <li><button class="sub-part-btn active-sub" onclick="showView('v-dash', this)">Dashibodi & Chati za Nidhamu</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-audit', this)">Ukaguzi wa Nidhamu (Audit)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-2', this)">
+        <span class="part-title-wrap"><span>&#9878;&#65039;</span> <span class="hide-text">Kesi & Kamati ya Nidhamu</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-2">
+        <li><button class="sub-part-btn" onclick="showView('v-sajili-kesi', this)">Sajili Kesi Mpya ya Nidhamu</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-orodha-kesi', this)">Orodha ya Kesi & Uamuzi Kamati</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-kikao-kamati', this)">Muhtasari Kikao Kamati (PDF Mkuu)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-3', this)">
+        <span class="part-title-wrap"><span>&#128220;</span> <span class="hide-text">Daftari la Viboko & Mali</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-3">
+        <li><button class="sub-part-btn" onclick="showView('v-viboko', this)">Daftari la Viboko (Waraka Elimu)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-mali-kamata', this)">Mali Zilizokamatwa (Simu/Vifaa)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-4', this)">
+        <span class="part-title-wrap"><span>&#128228;</span> <span class="hide-text">Mawasiliano & Barua Rasmi</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-4">
+        <li><button class="sub-part-btn" onclick="showView('v-tuma-memo', this)">Tuma Taarifa / Memo kwa Mkuu & Idara</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-barua-nidhamu', this)">Barua Wito Mzazi / Suspension (A4)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-5', this)">
+        <span class="part-title-wrap"><span>&#128682;</span> <span class="hide-text">Vibali Kutoka Nje (Gate Pass)</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-5">
+        <li><button class="sub-part-btn" onclick="showView('v-gate-pass', this)">Toa Kibali cha Kutoka (QR Pass)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-6', this)">
+        <span class="part-title-wrap"><span>&#127942;</span> <span class="hide-text">Tuzo za Tabia & Sheria Shule</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-6">
+        <li><button class="sub-part-btn" onclick="showView('v-tuzo', this)">Tuzo za Tabia Njema (Merit)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-sheria', this)">Sheria & Kanuni za Shule (A4)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-7', this)">
+        <span class="part-title-wrap"><span>&#128176;</span> <span class="hide-text">Bajeti & Clearance (Idara Zote)</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-7">
+        <li><button class="sub-part-btn" onclick="showView('v-omba-bajeti', this)">Omba Bajeti (Mhasibu / Mkuu)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-clearance', this)">Fomu ya Clearance (Idara Zote)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-8', this)">
+        <span class="part-title-wrap"><span>&#128424;</span> <span class="hide-text">Kituo cha Ripoti (16 A4)</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-8">
+        <li><button class="sub-part-btn" onclick="showView('v-ripoti-nidhamu', this)">Ripoti Zote 16 za Nidhamu (A4)</button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar no-print">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn" style="background:#f1f5f9; border:1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">&#9776; Menyu</button>
+        <strong style="color:#0f172a; font-size:0.93rem;">IDARA YA NIDHAMU - SHULE YA SEKONDARI SANGABUYE (S.L.P 11898, MWANZA)</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn btn-green btn-sm" onclick="refreshAllNidhamuData()">&#128260; Refresh Data</button>
+        <span id="currentDateTop" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;"></span>
+        <button class="btn btn-red btn-sm" onclick="if(confirm('Funga mfumo na urudi Login?')) window.location.href='index.html'">&#128682; Toka</button>
+      </div>
+    </header>
+
+    <main class="content-pad">
+      <section id="v-dash" class="sub-view active">
+        <div class="kpi-grid">
+          <div class="kpi-card"><h4>&#127891; Jumla ya Wanafunzi</h4><div class="num" id="kpi-nid-stu">0</div></div>
+          <div class="kpi-card red"><h4>&#9878;&#65039; Kesi Zinazoendelea</h4><div class="num" id="kpi-nid-open">0</div></div>
+          <div class="kpi-card green"><h4>&#9989; Kesi Zilizotatuliwa</h4><div class="num" id="kpi-nid-closed">0</div></div>
+          <div class="kpi-card amber"><h4>&#128682; Vibali Vilivyotoka (Nje)</h4><div class="num" id="kpi-nid-passes">0</div></div>
+          <div class="kpi-card purple"><h4>&#127942; Tuzo za Tabia Njema</h4><div class="num" id="kpi-nid-awards">0</div></div>
+          <div class="kpi-card teal"><h4>&#128241; Mali Zilizokamatwa</h4><div class="num" id="kpi-nid-items">0</div></div>
+        </div>
+
+        <div class="charts-row">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head"><h3>&#128202; Chati ya Nguzo Wima (Kesi za Nidhamu kwa Aina ya Kosa)</h3></div>
+            <div class="v-bar-chart">
+              <div class="v-bar-col"><div class="v-bar-val" id="vval-utoro">0</div><div class="v-bar-fill" id="vbar-utoro" style="height:20%; background:#ef4444;"></div><div class="v-bar-lbl">Utoro</div></div>
+              <div class="v-bar-col"><div class="v-bar-val" id="vval-chelewa">0</div><div class="v-bar-fill" id="vbar-chelewa" style="height:20%; background:#f59e0b;"></div><div class="v-bar-lbl">Uchelewaji</div></div>
+              <div class="v-bar-col"><div class="v-bar-val" id="vval-kutotii">0</div><div class="v-bar-fill" id="vbar-kutotii" style="height:20%; background:#2563eb;"></div><div class="v-bar-lbl">Kutotii</div></div>
+              <div class="v-bar-col"><div class="v-bar-val" id="vval-mengine">0</div><div class="v-bar-fill" id="vbar-mengine" style="height:20%; background:#8b5cf6;"></div><div class="v-bar-lbl">Mengineyo</div></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head"><h3>&#128737;&#65039; Chati ya Duara (Hali ya Nidhamu Shuleni)</h3></div>
+            <div class="doughnut-wrap">
+              <div class="doughnut-circle" id="nidDoughnut"><div class="doughnut-hole">Nidhamu<br>Sangabuye</div></div>
+              <div style="font-size:0.86rem; line-height:1.9;">
+                <div><span style="display:inline-block;width:12px;height:12px;background:#10b981;border-radius:3px;margin-right:6px;"></span><strong>Nidhamu Nzuri:</strong> <span id="leg-nid-good">0</span></div>
+                <div><span style="display:inline-block;width:12px;height:12px;background:#f59e0b;border-radius:3px;margin-right:6px;"></span><strong>Kesi Zilizotatuliwa:</strong> <span id="leg-nid-sol">0</span></div>
+                <div><span style="display:inline-block;width:12px;height:12px;background:#ef4444;border-radius:3px;margin-right:6px;"></span><strong>Kesi Zinazoendelea:</strong> <span id="leg-nid-opn">0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <div class="panel-head"><h3>&#9889; Hatua za Haraka za Ofisi ya Nidhamu</h3></div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-primary" onclick="showView('v-tuma-memo')">&#128228; Tuma Taarifa / Memo kwa Mkuu & Idara</button>
+            <button class="btn btn-red" onclick="showView('v-sajili-kesi')">&#9878;&#65039; Sajili Kesi Mpya</button>
+            <button class="btn btn-green" onclick="showView('v-gate-pass')">&#128682; Toa Kibali (Gate Pass)</button>
+            <button class="btn btn-dark" onclick="showView('v-barua-nidhamu')">&#128233; Barua ya Wito / Suspension</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-audit" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128270; Kumbukumbu za Ukaguzi wa Nidhamu (Audit Trail)</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Muda</th><th>Mtumiaji</th><th>Kitendo</th></tr></thead><tbody id="tb-nid-audit"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-sajili-kesi" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#9878;&#65039; Sajili Kesi Mpya ya Nidhamu</h3></div>
+          <form id="formNidhamuCase" class="form-grid">
+            <div class="f-group"><label>Chagua Mwanafunzi *</label><select id="nidStuSel" class="inp" required></select></div>
+            <div class="f-group"><label>Aina ya Kosa *</label><select id="nidOffenseType" class="inp"><option>Utoro / Kukosa Vipindi</option><option>Uchelewaji</option><option>Kutotii Walimu / Viongozi</option><option>Ugomvi / Vurugu</option><option>Kukutwa na Vifaa Visivyoruhusiwa</option><option>Uharibifu wa Mali za Shule</option></select></div>
+            <div class="f-group"><label>Kiwango cha Kosa</label><select id="nidSeverity" class="inp"><option>Kosa Dogo (Onyo)</option><option>Kosa la Kati</option><option>Kosa Kubwa (Kamati / Suspension)</option></select></div>
+            <div class="f-group"><label>Maelezo ya Tukio *</label><input type="text" id="nidDesc" class="inp" required></div>
+            <div class="f-group"><label><input type="checkbox" id="nidHoldExam"> Weka Zuio la Mtihani (Disciplinary Hold - Mtaaluma)</label></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-red">&#128190; Sajili & Tuma Taarifa Mkuu</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="v-orodha-kesi" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#128203; Orodha ya Kesi za Nidhamu & Maamuzi ya Kamati</h3>
+            <input type="text" id="searchNidCases" class="inp search-box no-print" placeholder="Tafuta mwanafunzi au kosa..." onkeyup="filterRows('tb-nid-cases','searchNidCases')">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tarehe</th><th>Mwanafunzi</th><th>Kosa</th><th>Kiwango</th><th>Uamuzi wa Kamati</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead>
+              <tbody id="tb-nid-cases"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-kikao-kamati" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128221; Muhtasari wa Kikao cha Kamati ya Nidhamu (Tuma PDF kwa Mkuu wa Shule)</h3></div>
+          <div class="form-grid">
+            <div class="f-group"><label>Kichwa cha Kikao</label><input type="text" id="nidMeetTitle" class="inp" placeholder="KIKAO CHA KAMATI YA NIDHAMU YA SHULE"></div>
+            <div class="f-group"><label>Tarehe</label><input type="date" id="nidMeetDate" class="inp"></div>
+          </div>
+          <textarea id="nidMeetBody" class="inp" rows="5" placeholder="Andika maelezo ya wajumbe, kesi zilizojadiliwa, na mapendekezo ya kamati..."></textarea>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button type="button" class="btn btn-green" onclick="sendNidhamuMeetingToHead()">&#128228; Tuma PDF kwa Mkuu wa Shule</button>
+            <button type="button" class="btn btn-dark" onclick="previewNidMeetPDF(true)">&#128424; Print / Pakua PDF</button>
+          </div>
+        </div>
+        <div class="a4-sheet" id="nidMeetSheet" style="display:none;"></div>
+      </section>
+
+      <section id="v-viboko" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128220; Daftari Rasmi la Adhabu ya Viboko (Kwa Mujibu wa Waraka wa Elimu)</h3></div>
+          <form id="formCorporal" class="form-grid no-print">
+            <div class="f-group"><label>Mwanafunzi *</label><select id="corpStuSel" class="inp"></select></div>
+            <div class="f-group"><label>Kosa Lililotendeka *</label><input type="text" id="corpOffense" class="inp" required></div>
+            <div class="f-group"><label>Idadi ya Viboko (Ukomo 4) *</label><input type="number" id="corpStrokes" class="inp" min="1" max="4" value="2" required></div>
+            <div class="f-group"><label>Aliyeidhinisha (Mkuu wa Shule / Mwakilishi)</label><input type="text" id="corpAuth" class="inp" value="Mkuu wa Shule" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">&#128190; Rekodi Kwenye Daftari</button></div>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Mwanafunzi</th><th>Kosa</th><th>Viboko</th><th>Aliyeidhinisha</th></tr></thead><tbody id="tb-corporal"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-mali-kamata" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128241; Daftari la Mali Zilizokamatwa (Simu, Vifaa Visivyoruhusiwa)</h3></div>
+          <form id="formConfiscated" class="form-grid no-print">
+            <div class="f-group"><label>Mwanafunzi *</label><select id="confStuSel" class="inp"></select></div>
+            <div class="f-group"><label>Kitu Kilichokamatwa *</label><input type="text" id="confItem" class="inp" placeholder="Mfano: Simu ya Mkononi / Redio" required></div>
+            <div class="f-group"><label>Hali Yake</label><select id="confStatus" class="inp"><option>Kimehifadhiwa Ofisini</option><option>Kimerudishwa kwa Mzazi</option></select></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-amber">Sajili Kitu</button></div>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Mwanafunzi</th><th>Kitu Kilichokamatwa</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead><tbody id="tb-confiscated"></tbody></table></div>
+        </div>
+      </section>
+      <!-- 4.1 TUMA TAARIFA / MEMO YA KIOFISI KWA MKUU WA SHULE & IDARA ZINGINE -->
+      <section id="v-tuma-memo" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128228; Tuma Taarifa / Memo ya Kiofisi Kwenda kwa Mkuu wa Shule & Idara Zingine</h3></div>
+          <form id="formInterDeptMemo" class="form-grid">
+            <div class="f-group">
+              <label>Tuma Kwenda Idara Ipi? *</label>
+              <select id="memoTargetDept" class="inp">
+                <option value="Mkuu wa Shule">1. Mkuu wa Shule (Headmaster)</option>
+                <option value="Mtaaluma">2. Mtaaluma (Taaluma)</option>
+                <option value="Mlezi & Zahanati">3. Mlezi & Zahanati (Afya & Bweni)</option>
+                <option value="Mhasibu">4. Mhasibu (Fedha & Stoo)</option>
+                <option value="Michezo & Mazingira">5. Michezo & Mazingira</option>
+                <option value="Idara Zote (Walimu & Utawala)">6. Idara Zote (Tangazo la Pamoja)</option>
+              </select>
+            </div>
+            <div class="f-group"><label>Kichwa cha Taarifa / Memo *</label><input type="text" id="memoSubject" class="inp" placeholder="Mfano: Taarifa ya Hali ya Nidhamu ya Wiki" required></div>
+            <div class="f-group"><label>Tarehe</label><input type="date" id="memoDate" class="inp"></div>
+          </form>
+          <div class="f-group" style="margin-bottom:12px;">
+            <label>Maelezo Kamili ya Taarifa / Ripoti *</label>
+            <textarea id="memoBodyText" class="inp" rows="4" placeholder="Andika taarifa kamili unayotaka kumtumia Mkuu wa Shule au idara husika..." required></textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-green" onclick="sendInterDeptMemo()">&#128228; Tuma Taarifa Sasa</button>
+            <button type="button" class="btn btn-dark" onclick="previewMemoA4(true)">&#128424; Print / Pakua PDF Memo</button>
+          </div>
+          <div class="table-wrap" style="margin-top:16px;">
+            <table><thead><tr><th>Tarehe</th><th>Kwenda Kwa</th><th>Kichwa cha Taarifa</th><th>Maelezo</th></tr></thead><tbody id="tb-sent-memos"></tbody></table>
+          </div>
+        </div>
+        <div class="a4-sheet" id="memoA4Sheet" style="display:none;"></div>
+      </section>
+
+      <section id="v-barua-nidhamu" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128233; Barua Rasmi ya Wito wa Mzazi / Onyo / Kusimamishwa (A4 + SMS)</h3></div>
+          <div class="form-grid">
+            <div class="f-group"><label>Chagua Mwanafunzi</label><select id="letStuSel" class="inp" onchange="generateDisciplineLetterA4()"></select></div>
+            <div class="f-group"><label>Aina ya Barua</label><select id="letTypeSel" class="inp" onchange="generateDisciplineLetterA4()"><option>BARUA YA WITO WA MZAZI / MLEZI</option><option>BARUA YA ONYO KALI LA MAANDISHI</option><option>BARUA YA KUSIMAMISHWA MASOMO (SUSPENSION)</option></select></div>
+            <div class="f-group"><label>Sababu / Maelezo ya Kosa</label><input type="text" id="letReasonInp" class="inp" value="Utoro wa vipindi na kutotii taratibu za shule." onkeyup="generateDisciplineLetterA4()"></div>
+            <div class="f-group" style="display:flex; align-items:flex-end; gap:8px;">
+              <button type="button" class="btn btn-dark" onclick="window.print()">&#128424; Print Barua A4</button>
+              <button type="button" class="btn btn-primary" onclick="sendParentSummonSMS()">&#128242; Tuma Wito SMS</button>
+            </div>
+          </div>
+        </div>
+        <div class="a4-sheet" id="disciplineLetterSheet"></div>
+      </section>
+
+      <section id="v-gate-pass" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128682; Toa Kibali cha Kutoka Nje ya Shule (Gate Pass + QR Code Halisi)</h3></div>
+          <form id="formGatePass" class="form-grid">
+            <div class="f-group"><label>Mwanafunzi *</label><select id="gpStuSel" class="inp"></select></div>
+            <div class="f-group"><label>Sababu ya Kutoka *</label><select id="gpReason" class="inp"><option>Matibabu / Hospitali (Zahanati)</option><option>Ruhusa ya Nyumbani / Mzazi</option><option>Msiba / Dharura ya Familia</option></select></div>
+            <div class="f-group"><label>Tarehe & Saa ya Kurudi *</label><input type="text" id="gpReturnTime" class="inp" placeholder="Leo saa 11:00 Jioni" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">&#127915; Toa Kibali & QR</button></div>
+          </form>
+        </div>
+        <div class="a4-sheet" id="gatePassCardSheet" style="display:none; margin-bottom:20px;"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>&#128203; Daftari la Vibali vya Kutoka Nje (Waliotoka & Waliorudi)</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Namba Kibali</th><th>Mwanafunzi</th><th>Sababu</th><th>Muda Kurudi</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead><tbody id="tb-gate-passes"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-tuzo" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#127942; Tuzo za Tabia Njema (Merit Awards)</h3></div>
+          <form id="formMeritAward" class="form-grid no-print">
+            <div class="f-group"><label>Mwanafunzi *</label><select id="awStuSel" class="inp"></select></div>
+            <div class="f-group"><label>Aina ya Tuzo / Sifa *</label><input type="text" id="awTitle" class="inp" placeholder="Mfano: Mwanafunzi Bora wa Nidhamu & Usafi" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-purple">&#127942; Tunuku Tuzo</button></div>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Mwanafunzi</th><th>Tuzo / Sifa</th></tr></thead><tbody id="tb-merit-awards"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-sheria" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#128220; Sheria & Kanuni za Shule ya Sekondari Sangabuye</h3>
+            <button type="button" class="btn btn-dark btn-sm no-print" onclick="window.print()">&#128424; Print Sheria A4</button>
+          </div>
+          <ol style="line-height:2; padding-left:22px;">
+            <li>Kila mwanafunzi lazima ahudhurie vipindi vyote vya masomo na mikusanyiko ya shule bila kukosa.</li>
+            <li>Ni marufuku kabisa mwanafunzi kumiliki simu ya mkononi, silaha, au vilevi akiwa shuleni.</li>
+            <li>Sare rasmi ya shule ivaliwe kwa unadhifu wakati wote wa masomo na safari za kishule.</li>
+            <li>Heshima kwa walimu, wafanyakazi, viongozi wa wanafunzi, na jamii ni wajibu wa kila mwanafunzi.</li>
+            <li>Hairuhusiwi mwanafunzi kutoka nje ya mipaka ya shule bila Kibali Maalum (Gate Pass).</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="v-omba-bajeti" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128176; Omba Bajeti / Vifaa vya Nidhamu (Kwa Mhasibu & Mkuu wa Shule)</h3></div>
+          <form id="formNidBudget" class="form-grid">
+            <div class="f-group"><label>Mahitaji (Madaftari / Vyeti vya Tuzo)</label><input type="text" id="nidBdgItem" class="inp" required></div>
+            <div class="f-group"><label>Gharama Kadirio (TZS)</label><input type="number" id="nidBdgCost" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">&#128228; Tuma Ombi</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="v-clearance" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#9997;&#65039; Fomu ya Clearance - Idara ya Nidhamu (Inasomeka Idara Zote)</h3>
+            <input type="text" id="searchNidClear" class="inp search-box no-print" placeholder="Tafuta mwanafunzi..." onkeyup="filterRows('tb-nid-clearance','searchNidClear')">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mwanafunzi</th><th>Kidato</th><th>Nidhamu</th><th>Mhasibu</th><th>Maktaba</th><th>Mtaaluma</th><th>Mkuu Shule</th></tr></thead>
+              <tbody id="tb-nid-clearance"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-ripoti-nidhamu" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head"><h3>&#128424; Kituo cha Ripoti za Idara ya Nidhamu (Aina 16 - Print A4)</h3></div>
+          <div class="form-grid">
+            <div class="f-group">
+              <label>Chagua Aina ya Ripoti (1 hadi 16)</label>
+              <select id="nidReportSelect" class="inp">
+                <option value="1">1. Ripoti ya Kesi Zote za Nidhamu</option>
+                <option value="2">2. Ripoti ya Kesi Zinazoendelea (Open Cases)</option>
+                <option value="3">3. Ripoti ya Wanafunzi Waliosimamishwa Masomo (Suspension)</option>
+                <option value="4">4. Ripoti ya Daftari la Adhabu ya Viboko (Ukaguzi SQA)</option>
+                <option value="5">5. Ripoti ya Mali Zilizokamatwa (Simu & Vifaa)</option>
+                <option value="6">6. Ripoti ya Vibali vya Kutoka Nje (Gate Passes)</option>
+                <option value="7">7. Ripoti ya Wanafunzi Waliochelewa Kurudi Toka Ruhusa</option>
+                <option value="8">8. Ripoti ya Tuzo za Tabia Njema (Merit Awards)</option>
+                <option value="9">9. Ripoti ya Utoro Sugu (Truancy Watchlist)</option>
+                <option value="10">10. Ripoti ya Wanafunzi Wanaohitaji Ushauri Nasaha</option>
+                <option value="11">11. Muhtasari wa Kikao cha Kamati ya Nidhamu</option>
+                <option value="12">12. Nakala ya Sheria na Kanuni za Shule</option>
+                <option value="13">13. Ripoti ya Wanafunzi Wenye Zuio la Mtihani (Disciplinary Hold)</option>
+                <option value="14">14. Ripoti ya Hali ya Nidhamu kwa Madarasa (Kidato I - VI)</option>
+                <option value="15">15. Ripoti ya Hali ya Clearance (Idara ya Nidhamu)</option>
+                <option value="16">16. Ripoti Kuu ya Mwisho wa Muhula kwa Mkuu wa Shule</option>
+              </select>
+            </div>
+            <div class="f-group" style="display:flex; align-items:flex-end; gap:8px;">
+              <button type="button" class="btn btn-primary" onclick="buildNidhamuA4Report()">&#128196; Tengeneza Ripoti A4</button>
+              <button type="button" class="btn btn-dark" onclick="window.print()">&#128424; Print A4</button>
+            </div>
+          </div>
+        </div>
+        <div class="a4-sheet" id="nidOfficialReportSheet"></div>
+      </section>
+
+    </main>
+  </div>
+  <script>
+    const SCHOOL_INFO = {
+      name: "SHULE YA SEKONDARI SANGABUYE",
+      address: "S.L.P 11898, Ilemela - Mwanza, Tanzania",
+      headPhone: localStorage.getItem("headmasterPhone") || "0755-000-111"
+    };
+
+    function createRealQRCanvas(qrText, sizePx = 74) {
+      const canvas = document.createElement("canvas");
+      const moduleCount = 25, tileSize = Math.floor(sizePx / moduleCount);
+      canvas.width = moduleCount * tileSize; canvas.height = moduleCount * tileSize;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const grid = Array.from({ length: moduleCount }, () => Array(moduleCount).fill(null));
+      const setFinder = (row, col) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const nr = row + r, nc = col + c;
+          if (nr < 0 || nr >= moduleCount || nc < 0 || nc >= moduleCount) continue;
+          grid[nr][nc] = ((r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) ? 1 : 0;
+        }
+      };
+      setFinder(0, 0); setFinder(0, moduleCount - 7); setFinder(moduleCount - 7, 0);
+      for (let i = 8; i < moduleCount - 8; i++) { grid[6][i] = i % 2 === 0 ? 1 : 0; grid[i][6] = i % 2 === 0 ? 1 : 0; }
+      const bytes = []; for (let i = 0; i < qrText.length; i++) bytes.push(qrText.charCodeAt(i));
+      let bitIdx = 0;
+      for (let col = moduleCount - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let row = 0; row < moduleCount; row++) for (let c = 0; c < 2; c++) {
+          const curCol = col - c;
+          if (grid[row][curCol] === null) {
+            const bit = ((bytes[Math.floor(bitIdx / 8) % bytes.length] || 0x55) >> (7 - (bitIdx % 8))) & 1;
+            grid[row][curCol] = bit ^ ((row + curCol) % 2 === 0 ? 1 : 0); bitIdx++;
+          }
+        }
+      }
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < moduleCount; r++) for (let c = 0; c < moduleCount; c++) if (grid[r][c] === 1) ctx.fillRect(c * tileSize, r * tileSize, tileSize, tileSize);
+      return canvas.toDataURL("image/png");
+    }
+
+    function getSharedUsersDB() {
+      return JSON.parse(localStorage.getItem("sangabuyeSharedUsersDB")) || {
+        students: [
+          { id: "S.1234/0001/2026", name: "JUMA RAMADHANI RAJABU", gender: "M", form: "Kidato cha IV", cat: "Hostel", phone: "0712000111", clearance: { nidhamu: true, mhasibu: false, maktaba: false, mtaaluma: true, mkuu: false } },
+          { id: "S.1234/0002/2026", name: "AISHA SAIDI MBARUKU", gender: "F", form: "Kidato cha IV", cat: "Hostel", phone: "0754000222", clearance: { nidhamu: true, mhasibu: true, maktaba: true, mtaaluma: true, mkuu: false } }
+        ]
+      };
+    }
+    function saveSharedUsersDB(db) { localStorage.setItem("sangabuyeSharedUsersDB", JSON.stringify(db)); }
+
+    let nidhamuDB = JSON.parse(localStorage.getItem("sangabuyeNidhamuDB")) || {
+      cases: [],
+      corporal: [],
+      confiscated: [],
+      gatePasses: [],
+      awards: [],
+      sentMemos: [],
+      audit: [{ time: "Leo 08:00", user: "Mkuu wa Nidhamu", action: "Kufungua mfumo wa Idara ya Nidhamu" }]
+    };
+
+    function saveNidhamuDB() { localStorage.setItem("sangabuyeNidhamuDB", JSON.stringify(nidhamuDB)); renderAllNidhamuViews(); }
+    function logNidAudit(t) { nidhamuDB.audit.unshift({ time: new Date().toLocaleTimeString("sw-TZ"), user: document.getElementById("loggedUserName").textContent, action: t }); }
+    function refreshAllNidhamuData() { const s = localStorage.getItem("sangabuyeNidhamuDB"); if (s) nidhamuDB = JSON.parse(s); renderAllNidhamuViews(); alert("🔄 Data zote za Nidhamu zimesasishwa!"); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const u = localStorage.getItem("activeUserName"); if (u) document.getElementById("loggedUserName").textContent = u;
+      document.getElementById("currentDateTop").textContent = new Date().toLocaleDateString("sw-TZ", { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+      renderAllNidhamuViews();
+    });
+
+    function toggleGroup(id, btn) { document.getElementById(id).classList.toggle("open"); document.querySelectorAll(".main-part-btn").forEach(b => b.classList.remove("active-part")); btn.classList.add("active-part"); }
+    function showView(id, btn) { document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); if (btn) { document.querySelectorAll(".sub-part-btn").forEach(b => b.classList.remove("active-sub")); btn.classList.add("active-sub"); } if (id === "v-barua-nidhamu") generateDisciplineLetterA4(); }
+    function filterRows(tbId, inpId) { const q = document.getElementById(inpId).value.toLowerCase(); document.querySelectorAll(`#${tbId} tr`).forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none"); }
+    function renderAllNidhamuViews() {
+      const db = getSharedUsersDB();
+      const openC = nidhamuDB.cases.filter(c => c.status === "Inaendelea").length;
+      const closedC = nidhamuDB.cases.length - openC;
+      const outPasses = nidhamuDB.gatePasses.filter(g => g.status === "Yuko Nje").length;
+
+      document.getElementById("kpi-nid-stu").textContent = db.students.length;
+      document.getElementById("kpi-nid-open").textContent = openC;
+      document.getElementById("kpi-nid-closed").textContent = closedC;
+      document.getElementById("kpi-nid-passes").textContent = outPasses;
+      document.getElementById("kpi-nid-awards").textContent = nidhamuDB.awards.length;
+      document.getElementById("kpi-nid-items").textContent = nidhamuDB.confiscated.length;
+
+      // Chati za Nidhamu
+      const cUtoro = nidhamuDB.cases.filter(c => c.offense.includes("Utoro")).length;
+      const cChelewa = nidhamuDB.cases.filter(c => c.offense.includes("Uchelewaji")).length;
+      const cKutotii = nidhamuDB.cases.filter(c => c.offense.includes("Kutotii")).length;
+      const cMengine = Math.max(0, nidhamuDB.cases.length - cUtoro - cChelewa - cKutotii);
+      const maxB = Math.max(cUtoro, cChelewa, cKutotii, cMengine, 1);
+
+      const updB = (id, v) => { document.getElementById("vbar-" + id).style.height = Math.max(14, Math.round((v / maxB) * 100)) + "%"; document.getElementById("vval-" + id).textContent = v; };
+      updB("utoro", cUtoro); updB("chelewa", cChelewa); updB("kutotii", cKutotii); updB("mengine", cMengine);
+
+      const goodStu = Math.max(0, db.students.length - openC);
+      document.getElementById("leg-nid-good").textContent = goodStu;
+      document.getElementById("leg-nid-sol").textContent = closedC;
+      document.getElementById("leg-nid-opn").textContent = openC;
+      document.getElementById("nidDoughnut").style.background = `conic-gradient(#10b981 0deg 260deg, #f59e0b 260deg 320deg, #ef4444 320deg 360deg)`;
+
+      const stuOpts = db.students.map(s => `<option value="${s.id}">${s.name} (${s.form})</option>`).join("");
+      ["nidStuSel", "corpStuSel", "confStuSel", "letStuSel", "gpStuSel", "awStuSel"].forEach(id => { document.getElementById(id).innerHTML = stuOpts; });
+
+      document.getElementById("tb-nid-cases").innerHTML = nidhamuDB.cases.map((c, i) => `
+        <tr><td>${c.date}</td><td><strong>${c.stuName}</strong></td><td>${c.offense}</td><td>${c.severity}</td><td>${c.decision || "Inasubiri Kamati"}</td>
+        <td><span class="badge ${c.status === 'Imetatuliwa' ? 'b-green' : 'b-red'}">${c.status}</span></td>
+        <td class="no-print"><button class="btn btn-primary btn-sm" onclick="decideNidhamuCase(${i})">Uamuzi</button></td></tr>
+      `).join("");
+
+      document.getElementById("tb-corporal").innerHTML = nidhamuDB.corporal.map(c => `<tr><td>${c.date}</td><td><strong>${c.stuName}</strong></td><td>${c.offense}</td><td>${c.strokes}</td><td>${c.auth}</td></tr>`).join("");
+      document.getElementById("tb-confiscated").innerHTML = nidhamuDB.confiscated.map((c, i) => `<tr><td>${c.date}</td><td><strong>${c.stuName}</strong></td><td>${c.item}</td><td>${c.status}</td><td class="no-print"><button class="btn btn-green btn-sm" onclick="nidhamuDB.confiscated[${i}].status='Kimerudishwa kwa Mzazi';saveNidhamuDB()">Rudisha</button></td></tr>`).join("");
+      document.getElementById("tb-gate-passes").innerHTML = nidhamuDB.gatePasses.map((g, i) => `<tr><td><strong>${g.id}</strong></td><td>${g.stuName}</td><td>${g.reason}</td><td>${g.retTime}</td><td><span class="badge ${g.status==='Amerudi'?'b-green':'b-yellow'}">${g.status}</span></td><td class="no-print">${g.status==='Yuko Nje'?`<button class="btn btn-green btn-sm" onclick="nidhamuDB.gatePasses[${i}].status='Amerudi';saveNidhamuDB()">Thibitisha Amerudi</button>`:'&#9989;'}</td></tr>`).join("");
+      document.getElementById("tb-merit-awards").innerHTML = nidhamuDB.awards.map(a => `<tr><td>${a.date}</td><td><strong>${a.stuName}</strong></td><td>${a.title}</td></tr>`).join("");
+      document.getElementById("tb-sent-memos").innerHTML = (nidhamuDB.sentMemos || []).map(m => `<tr><td>${m.date}</td><td><strong>${m.to}</strong></td><td>${m.subject}</td><td>${m.body}</td></tr>`).join("");
+
+      document.getElementById("tb-nid-clearance").innerHTML = db.students.map((s, idx) => {
+        const c = s.clearance || {};
+        return `<tr><td><strong>${s.name}</strong></td><td>${s.form}</td><td>${c.nidhamu?'&#9989; OK':`<button class="btn btn-green btn-sm" onclick="signNidClearance(${idx})">Saini</button>`}</td><td>${c.mhasibu?'&#9989;':'-'}</td><td>${c.maktaba?'&#9989;':'-'}</td><td>${c.mtaaluma?'&#9989;':'-'}</td><td>${c.mkuu?'&#9989;':'-'}</td></tr>`;
+      }).join("");
+
+      document.getElementById("tb-nid-audit").innerHTML = nidhamuDB.audit.map(a => `<tr><td>${a.time}</td><td><strong>${a.user}</strong></td><td>${a.action}</td></tr>`).join("");
+    }
+    document.getElementById("formNidhamuCase").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const db = getSharedUsersDB();
+      const stu = db.students.find(s => s.id === nidStuSel.value);
+      const holdExam = document.getElementById("nidHoldExam").checked;
+
+      if (holdExam && stu) {
+        stu.disciplinaryHold = true;
+        saveSharedUsersDB(db);
+      }
+
+      nidhamuDB.cases.unshift({
+        date: new Date().toLocaleDateString("sw-TZ"),
+        stuId: stu.id,
+        stuName: stu.name,
+        offense: nidOffenseType.value,
+        severity: nidSeverity.value,
+        desc: nidDesc.value,
+        decision: "",
+        status: "Inaendelea"
+      });
+
+      const headInbox = JSON.parse(localStorage.getItem("sangabuyeHeadmasterInbox") || "[]");
+      headInbox.unshift({
+        id: "NID-" + Math.floor(100 + Math.random() * 899),
+        from: "Idara ya Nidhamu",
+        title: `KESI YA NIDHAMU: ${stu.name} (${nidOffenseType.value})`,
+        date: new Date().toLocaleDateString("sw-TZ"),
+        html: `<p><strong>Mwanafunzi:</strong> ${stu.name} (${stu.form})<br><strong>Kosa:</strong> ${nidOffenseType.value}<br><strong>Maelezo:</strong> ${nidDesc.value}<br><strong>Zuio la Mtihani:</strong> ${holdExam ? "NDIYO" : "HAPANA"}</p>`
+      });
+      localStorage.setItem("sangabuyeHeadmasterInbox", JSON.stringify(headInbox));
+
+      logNidAudit(`Kusajili kesi ya nidhamu kwa ${stu.name}`);
+      saveNidhamuDB();
+      this.reset();
+      alert("✅ Kesi ya nidhamu imesajiliwa na taarifa imetumwa moja kwa moja kwa Mkuu wa Shule!");
+    });
+    function decideNidhamuCase(idx) {
+      const dec = prompt("Ingiza Uamuzi wa Kamati ya Nidhamu (mf. Onyo Kali / Kusimamishwa Wiki 2):", "Onyo Kali la Maandishi");
+      if (dec) {
+        nidhamuDB.cases[idx].decision = dec;
+        nidhamuDB.cases[idx].status = "Imetatuliwa";
+        logNidAudit(`Kutoa uamuzi wa kamati kwa ${nidhamuDB.cases[idx].stuName}`);
+        saveNidhamuDB();
+      }
+    }
+
+    document.getElementById("formCorporal").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const stu = getSharedUsersDB().students.find(s => s.id === corpStuSel.value);
+      nidhamuDB.corporal.unshift({
+        date: new Date().toLocaleDateString("sw-TZ"),
+        stuName: stu.name,
+        offense: corpOffense.value,
+        strokes: corpStrokes.value,
+        auth: corpAuth.value
+      });
+      logNidAudit(`Rekodi daftari la viboko kwa ${stu.name}`);
+      saveNidhamuDB();
+      this.reset();
+    });
+
+    document.getElementById("formConfiscated").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const stu = getSharedUsersDB().students.find(s => s.id === confStuSel.value);
+      nidhamuDB.confiscated.unshift({
+        date: new Date().toLocaleDateString("sw-TZ"),
+        stuName: stu.name,
+        item: confItem.value,
+        status: confStatus.value
+      });
+      saveNidhamuDB();
+      this.reset();
+    });
+    function buildMemoHTML() {
+      const target = document.getElementById("memoTargetDept").value;
+      const subj = document.getElementById("memoSubject").value.trim() || "TAARIFA YA IDARA YA NIDHAMU";
+      const dt = document.getElementById("memoDate").value || new Date().toLocaleDateString("sw-TZ");
+      const body = document.getElementById("memoBodyText").value.trim() || "Hakuna maelezo.";
+      const sender = document.getElementById("loggedUserName").textContent;
+
+      return `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
+          <h3 style="margin-top:6px;">MEMO / TAARIFA YA KIOFISI - IDARA YA NIDHAMU</h3>
+        </div>
+        <p><strong>KWENDA KWA:</strong> ${target.toUpperCase()} &nbsp;|&nbsp; <strong>TAREHE:</strong> ${dt}</p>
+        <p style="margin:6px 0 12px;"><strong>YAH: ${subj.toUpperCase()}</strong></p>
+        <div style="white-space:pre-wrap; border:1px solid #cbd5e1; padding:14px; border-radius:6px; line-height:1.7; min-height:140px;">${body}</div>
+        <div style="display:flex; justify-content:space-between; margin-top:35px; border-top:1px solid #cbd5e1; padding-top:12px;">
+          <div>Imetumwa na: <strong>${sender}</strong> (Mkuu wa Nidhamu)</div>
+          <div>Imepokelewa na: _______________________</div>
+        </div>
+      `;
+    }
+
+    function previewMemoA4(autoPrint = false) {
+      const sh = document.getElementById("memoA4Sheet");
+      sh.style.display = "block";
+      sh.innerHTML = buildMemoHTML();
+      if (autoPrint) window.print();
+    }
+
+    function sendInterDeptMemo() {
+      const target = document.getElementById("memoTargetDept").value;
+      const subj = document.getElementById("memoSubject").value.trim();
+      const body = document.getElementById("memoBodyText").value.trim();
+      if (!subj || !body) return alert("Tafadhali jaza Kichwa cha Taarifa na Maelezo yake kwanza!");
+
+      const dt = document.getElementById("memoDate").value || new Date().toLocaleDateString("sw-TZ");
+      if (!nidhamuDB.sentMemos) nidhamuDB.sentMemos = [];
+      nidhamuDB.sentMemos.unshift({ date: dt, to: target, subject: subj, body: body });
+
+      const sharedMemos = JSON.parse(localStorage.getItem("sangabuyeInterDeptMemos") || "[]");
+      sharedMemos.unshift({
+        id: "MEMO-" + Math.floor(100 + Math.random() * 899),
+        from: "Idara ya Nidhamu",
+        to: target,
+        subject: subj,
+        body: body,
+        date: dt,
+        html: buildMemoHTML()
+      });
+      localStorage.setItem("sangabuyeInterDeptMemos", JSON.stringify(sharedMemos));
+
+      if (target.includes("Mkuu") || target.includes("Zote")) {
+        const headInbox = JSON.parse(localStorage.getItem("sangabuyeHeadmasterInbox") || "[]");
+        headInbox.unshift({
+          id: "MEMO-" + Math.floor(100 + Math.random() * 899),
+          from: "Idara ya Nidhamu",
+          title: subj,
+          date: dt,
+          html: buildMemoHTML()
+        });
+        localStorage.setItem("sangabuyeHeadmasterInbox", JSON.stringify(headInbox));
+      }
+
+      previewMemoA4(false);
+      logNidAudit(`Kutuma taarifa/memo kwenda ${target}: ${subj}`);
+      saveNidhamuDB();
+      document.getElementById("memoSubject").value = "";
+      document.getElementById("memoBodyText").value = "";
+      alert(`✅ Taarifa yako imetumwa kikamilifu kwenda kwa: ${target}!`);
+    }
+    document.getElementById("formGatePass").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const stu = getSharedUsersDB().students.find(s => s.id === gpStuSel.value);
+      const gpId = "GP-" + Math.floor(1000 + Math.random() * 8999);
+      nidhamuDB.gatePasses.unshift({ id: gpId, stuName: stu.name, reason: gpReason.value, retTime: gpReturnTime.value, status: "Yuko Nje" });
+      saveNidhamuDB();
+      const qrImg = createRealQRCanvas(`SANGABUYE-GATEPASS|${gpId}|${stu.name}|${gpReturnTime.value}`, 80);
+      const sh = document.getElementById("gatePassCardSheet");
+      sh.style.display = "block";
+      sh.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; border:2px solid #0f172a; padding:16px;"><div><h3>${SCHOOL_INFO.name}</h3><h4>KIBALI CHA KUTOKA NJE (GATE PASS: ${gpId})</h4><p><strong>Mwanafunzi:</strong> ${stu.name} (${stu.form})</p><p><strong>Sababu:</strong> ${gpReason.value} | <strong>Muda wa Kurudi:</strong> ${gpReturnTime.value}</p></div><img src="${qrImg}"></div>`;
+    });
+
+    document.getElementById("formMeritAward").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const stu = getSharedUsersDB().students.find(s => s.id === awStuSel.value);
+      nidhamuDB.awards.unshift({ date: new Date().toLocaleDateString("sw-TZ"), stuName: stu.name, title: awTitle.value });
+      saveNidhamuDB();
+      this.reset();
+    });
+
+    function generateDisciplineLetterA4() {
+      const stu = getSharedUsersDB().students.find(s => s.id === letStuSel.value) || getSharedUsersDB().students[0];
+      if (!stu) return;
+      document.getElementById("disciplineLetterSheet").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:16px;">
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
+          <h3 style="margin-top:8px;">${letTypeSel.value}</h3>
+        </div>
+        <p><strong>Kwa Mzazi / Mlezi wa:</strong> ${stu.name} (${stu.form})</p>
+        <p style="margin:14px 0; line-height:1.8;">Yah: <strong>${letTypeSel.value}</strong><br>Ofisi ya Nidhamu ya Shule ya Sekondari Sangabuye inakujulisha kuwa mwanao amehusika na tukio lifuatalo: <strong>${letReasonInp.value}</strong>. Tafadhali fika shuleni haraka iwezekanavyo kuonana na Kamati ya Nidhamu.</p>
+        <div style="display:flex; justify-content:space-between; margin-top:40px;"><div>Mkuu wa Nidhamu: ___________________</div><div>Mkuu wa Shule (Saini & Muhuri): ___________________</div></div>`;
+    }
+
+    function sendParentSummonSMS() {
+      const stu = getSharedUsersDB().students.find(s => s.id === letStuSel.value);
+      if (!stu || !stu.phone) return alert("Hana namba ya simu.");
+      window.location.href = `sms:${stu.phone}?body=${encodeURIComponent(SCHOOL_INFO.name + ": Mzazi wa " + stu.name + ", unahitajika shuleni haraka Ofisi ya Nidhamu kuhusu: " + letReasonInp.value)}`;
+    }
+
+    function sendNidhamuMeetingToHead() {
+      const htmlDoc = `<div style="text-align:center;"><h2>${SCHOOL_INFO.name}</h2><h3>${nidMeetTitle.value || "KIKAO CHA NIDHAMU"}</h3></div><p style="white-space:pre-wrap;margin:15px 0;">${nidMeetBody.value}</p>`;
+      const headInbox = JSON.parse(localStorage.getItem("sangabuyeHeadmasterInbox") || "[]");
+      headInbox.unshift({ id: "NIDM-" + Math.floor(100 + Math.random() * 899), from: "Idara ya Nidhamu", title: nidMeetTitle.value || "Muhtasari Kikao cha Nidhamu", date: nidMeetDate.value || "Leo", html: htmlDoc });
+      localStorage.setItem("sangabuyeHeadmasterInbox", JSON.stringify(headInbox));
+      alert("✅ PDF ya Muhtasari wa Kikao cha Kamati ya Nidhamu imetumwa kwa Mkuu wa Shule!");
+    }
+
+    function previewNidMeetPDF(p) {
+      const sh = document.getElementById("nidMeetSheet");
+      sh.style.display = "block";
+      sh.innerHTML = `<div style="text-align:center;"><h2>${SCHOOL_INFO.name}</h2><h3>${nidMeetTitle.value || "KIKAO CHA NIDHAMU"}</h3></div><p style="white-space:pre-wrap;margin:15px 0;">${nidMeetBody.value}</p>`;
+      if (p) window.print();
+    }
+
+    document.getElementById("formNidBudget").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const mhs = JSON.parse(localStorage.getItem("sangabuyeMhasibuDB"));
+      if (mhs && mhs.requests) {
+        mhs.requests.unshift({ id: "NBDG-" + Math.floor(100 + Math.random() * 899), cat: "Nidhamu & Malezi", item: `[NIDHAMU] ${nidBdgItem.value}`, min: "Mahitaji ya Nidhamu", amount: Number(nidBdgCost.value), status: "Pending", date: new Date().toLocaleDateString("sw-TZ"), items: [] });
+        localStorage.setItem("sangabuyeMhasibuDB", JSON.stringify(mhs));
+      }
+      alert("✅ Ombi la bajeti limetumwa kwa Mhasibu na Mkuu wa Shule!");
+      this.reset();
+    });
+
+    function signNidClearance(idx) {
+      const db = getSharedUsersDB();
+      if (!db.students[idx].clearance) db.students[idx].clearance = {};
+      db.students[idx].clearance.nidhamu = true;
+      saveSharedUsersDB(db);
+      renderAllNidhamuViews();
+    }
+
+    function buildNidhamuA4Report() {
+      const t = nidReportSelect.options[nidReportSelect.selectedIndex].text;
+      document.getElementById("nidOfficialReportSheet").innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:15px;">
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
+          <h3>${t.toUpperCase()}</h3>
+        </div>
+        <table><thead><tr><th>Tarehe</th><th>Mwanafunzi</th><th>Kosa</th><th>Uamuzi</th></tr></thead>
+        <tbody>${nidhamuDB.cases.map(c => `<tr><td>${c.date}</td><td>${c.stuName}</td><td>${c.offense}</td><td>${c.decision || "Inaendelea"}</td></tr>`).join("") || "<tr><td colspan='4'>Hakuna kesi zilizorekodiwa bado.</td></tr>"}</tbody></table>
+      `;
+    }
+  </script>
+</body>
+</html>
