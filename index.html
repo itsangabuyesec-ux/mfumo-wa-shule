@@ -8,7 +8,7 @@
     :root { --primary: #1e3a8a; --dark: #0f172a; --green: #10b981; --warn: #f59e0b; --bg: #0f172a; }
     * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; padding: 0; }
     body { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #1e293b; min-height: 100vh; padding: 20px; }
-    .container { max-width: 1050px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
     .header { text-align: center; color: white; padding: 25px 15px; }
     .header h1 { font-size: 26px; margin-bottom: 5px; letter-spacing: 0.5px; }
     .header h2 { font-size: 15px; color: #93c5fd; margin-bottom: 6px; font-weight: 600; }
@@ -39,13 +39,14 @@
       <h1>SHULE YA SEKONDARI SANGABUYE</h1>
       <h2>S.L.P 11898, Ilemela - Mwanza | Mfumo Mkuu wa Usimamizi wa Shule</h2>
       <p>Chagua Idara Yako au Ingiza Namba Yako ya Usajili (PC, Simu & MIT App Inventor)</p>
-      <div class="status-pill" id="sys-status">● Firebase & App Inventor Zimeunganishwa</div>
+      <div class="status-pill" id="sys-status">● Firebase & App Inventor Zimeunganishwa (Idara 11)</div>
     </div>
 
     <div class="quick-login">
       <h3>🔐 Ingia Moja kwa Moja kwa Kutumia ID Yako</h3>
+      <div id="broadcast-msg" style="display:none; background:#fef9c3; color:#854d0e; padding:8px; border-radius:8px; font-size:12px; text-align:center; margin-bottom:10px; font-weight:bold;"></div>
       <div class="login-row">
-        <input type="text" id="fast-id" placeholder="Weka ID (mf. MHS001, MKT001)" onkeydown="if(event.key==='Enter') ingiaKwaID()">
+        <input type="text" id="fast-id" placeholder="Weka ID (mf. MHS001, NID001, ZAH001)" onkeydown="if(event.key==='Enter') ingiaKwaID()">
         <input type="password" id="fast-pin" placeholder="Weka PIN (mf. 1234)" onkeydown="if(event.key==='Enter') ingiaKwaID()">
         <button class="btn-go" onclick="ingiaKwaID()">INGIA</button>
       </div>
@@ -65,7 +66,7 @@
       <div class="role-card ready" onclick="funguaModuli('mtaaluma.html', true, 'Mtaaluma')">
         <div class="role-icon">📚</div>
         <div class="role-title">Mtaaluma (Taaluma)</div>
-        <div class="role-desc">Matokeo, Madaraja NECTA, Ripoti za A4 & Chati</div>
+        <div class="role-desc">Matokeo NECTA, Broadsheet, ISAL/CALL & Ripoti 20</div>
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
 
@@ -73,7 +74,7 @@
       <div class="role-card ready" onclick="funguaModuli('mkuu.html', true, 'Mkuu wa Shule')">
         <div class="role-icon">🏛️</div>
         <div class="role-title">Mkuu wa Shule</div>
-        <div class="role-desc">Muhtasari Mkuu, Idhini ya Clearance & Utawala</div>
+        <div class="role-desc">Muhtasari Mkuu, Idhini ya Bajeti, Clearance & Utawala</div>
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
 
@@ -84,15 +85,40 @@
         <div class="role-desc">Vitabu vya TIE, Excel Bulk, Stika za QR & Clearance</div>
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
+
       <!-- 5. MWALIMU -->
       <div class="role-card ready" onclick="funguaModuli('mwalimu.html', true, 'Mwalimu')">
         <div class="role-icon">👩‍🏫</div>
         <div class="role-title">Mwalimu wa Somo / Darasa</div>
-        <div class="role-desc">Kuingiza Alama, Mahudhurio & Kazi za Wanafunzi</div>
+        <div class="role-desc">Kuingiza Alama, Mahudhurio & Kupandisha Nyenzo</div>
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
 
-      <!-- 6. MWANAFUNZI -->
+      <!-- 6. IDARA YA NIDHAMU -->
+      <div class="role-card ready" onclick="funguaModuli('nidhamu.html', true, 'Idara ya Nidhamu')">
+        <div class="role-icon">⚖️</div>
+        <div class="role-title">Idara ya Nidhamu</div>
+        <div class="role-desc">Kesi za Nidhamu, Tabia, Wito wa Wazazi & Clearance</div>
+        <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
+      </div>
+
+      <!-- 7. MLEZI & ZAHANATI -->
+      <div class="role-card ready" onclick="funguaModuli('zahanati.html', true, 'Mlezi & Zahanati')">
+        <div class="role-icon">🏥</div>
+        <div class="role-title">Mlezi & Zahanati</div>
+        <div class="role-desc">Daftari la Wagonjwa, Bweni, Ushauri & Clearance</div>
+        <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
+      </div>
+
+      <!-- 8. MICHEZO & MAZINGIRA -->
+      <div class="role-card ready" onclick="funguaModuli('michezo.html', true, 'Michezo & Mazingira')">
+        <div class="role-icon">⚽</div>
+        <div class="role-title">Michezo & Mazingira</div>
+        <div class="role-desc">Timu za Shule, Vifaa vya Michezo, Usafi & Clearance</div>
+        <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
+      </div>
+
+      <!-- 9. MWANAFUNZI -->
       <div class="role-card ready" onclick="funguaModuli('mwanafunzi.html', true, 'Mwanafunzi')">
         <div class="role-icon">🎓</div>
         <div class="role-title">Mwanafunzi</div>
@@ -100,7 +126,7 @@
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
 
-      <!-- 7. MZAZI -->
+      <!-- 10. MZAZI -->
       <div class="role-card ready" onclick="funguaModuli('mzazi.html', true, 'Mzazi / Mlezi')">
         <div class="role-icon">👨‍👩‍👧</div>
         <div class="role-title">Mzazi / Mlezi</div>
@@ -108,28 +134,48 @@
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
 
-      <!-- 8. MSIMAMIZI WA IT -->
+      <!-- 11. MSIMAMIZI WA IT -->
       <div class="role-card ready" onclick="funguaModuli('it.html', true, 'Msimamizi wa IT')">
         <div class="role-icon">⚙️</div>
         <div class="role-title">Msimamizi wa IT</div>
-        <div class="role-desc">Usimamizi wa Akaunti, PIN, Usalama & Firebase</div>
+        <div class="role-desc">Usimamizi wa Akaunti 11, PIN, Usalama & Firebase</div>
         <span class="tag tag-ready">✅ TAYARI KUTUMIKA</span>
       </div>
     </div>
   </div>
   <script>
-    // Ramani ya Moduli Zote (Zote 8 zimeunganishwa kikamilifu)
+    // Ramani ya Moduli Zote 11 (Zimeunganishwa kikamilifu)
     const MODULI = {
       MHS: { file: "mhasibu.html", ready: true, jina: "Mhasibu" },
       MTA: { file: "mtaaluma.html", ready: true, jina: "Mtaaluma" },
       MKU: { file: "mkuu.html", ready: true, jina: "Mkuu wa Shule" },
       MKT: { file: "maktaba.html", ready: true, jina: "Maktaba" },
       MWL: { file: "mwalimu.html", ready: true, jina: "Mwalimu" },
+      NID: { file: "nidhamu.html", ready: true, jina: "Idara ya Nidhamu" },
+      ZAH: { file: "zahanati.html", ready: true, jina: "Mlezi & Zahanati" },
+      MCH: { file: "michezo.html", ready: true, jina: "Michezo & Mazingira" },
       S00: { file: "mwanafunzi.html", ready: true, jina: "Mwanafunzi" },
+      SGB: { file: "mwanafunzi.html", ready: true, jina: "Mwanafunzi" },
       MZZ: { file: "mzazi.html", ready: true, jina: "Mzazi" },
-      ADM: { file: "it.html", ready: true, jina: "Msimamizi wa IT" }
+      ADM: { file: "it.html", ready: true, jina: "Msimamizi wa IT" },
+      IT0: { file: "it.html", ready: true, jina: "Msimamizi wa IT" }
     };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const bcast = localStorage.getItem("sangabuyeSystemBroadcast");
+      if (bcast) {
+        const b = document.getElementById("broadcast-msg");
+        b.style.display = "block";
+        b.textContent = "📢 TANGAZO LA IT: " + bcast;
+      }
+    });
+
     function funguaModuli(faili, ikoTayari, jinaIdara) {
+      const isMaint = localStorage.getItem("sangabuyeMaintenanceMode") === "true";
+      if (isMaint && faili !== "it.html") {
+        alert("🚧 Mfumo upo kwenye matengenezo (Maintenance Mode). Wasiliana na Msimamizi wa IT.");
+        return;
+      }
       if (ikoTayari) {
         localStorage.setItem("activeUserName", jinaIdara);
         if (window.AppInventor && window.AppInventor.setWebViewString) {
@@ -140,41 +186,50 @@
         alert("⏳ Dashibodi ya " + jinaIdara + " (" + faili + ") bado inaandaliwa.");
       }
     }
+
     function ingiaKwaID() {
-      const uid = document.getElementById('fast-id').value.trim().toUpperCase();
-      const pin = document.getElementById('fast-pin').value.trim();
-      const msg = document.getElementById('login-msg');
+      const uid = document.getElementById("fast-id").value.trim().toUpperCase();
+      const pin = document.getElementById("fast-pin").value.trim();
+      const msg = document.getElementById("login-msg");
 
       if (!uid || !pin) {
-        msg.innerText = "Tafadhali jaza ID yako na PIN!";
+        msg.textContent = "⚠️ Tafadhali weka ID yako na PIN kwanza!";
         return;
       }
 
-      const prefix = uid.substring(0, 3);
-      const target = MODULI[prefix];
-
-      if (!target) {
-        msg.innerText = "ID haijatambuliwa! Tumia mfano: MHS001, MKT001, MTA001, MKU001, MWL001, S00001, MZZ001, ADM001";
+      const isMaint = localStorage.getItem("sangabuyeMaintenanceMode") === "true";
+      if (isMaint && uid !== "IT001" && uid !== "ADM001") {
+        msg.textContent = "🚧 Mfumo upo kwenye matengenezo (Maintenance Mode).";
         return;
       }
 
-      localStorage.setItem("activeUserID", uid);
-      localStorage.setItem("activeUserName", target.jina + " (" + uid + ")");
-
-      if (window.AppInventor && window.AppInventor.setWebViewString) {
-        window.AppInventor.setWebViewString(uid);
-      }
-      window.location.href = target.file + "?uid=" + encodeURIComponent(uid);
-    }
-    // Pokea ID moja kwa moja kutoka MIT App Inventor ikitumwa
-    window.addEventListener("DOMContentLoaded", () => {
-      if (window.AppInventor && window.AppInventor.getWebViewString) {
-        const appData = window.AppInventor.getWebViewString();
-        if (appData && appData.length >= 4) {
-          document.getElementById('fast-id').value = appData.trim().toUpperCase();
+      // 1. Kwanza kagua akaunti zilizosajiliwa na Msimamizi wa IT
+      const itAccounts = JSON.parse(localStorage.getItem("sangabuyeSystemAccounts") || "[]");
+      const foundAcc = itAccounts.find(a => a.id === uid);
+      if (foundAcc) {
+        if (foundAcc.status === "Suspended") {
+          msg.textContent = "🚫 Akaunti yako imezuiwa na Msimamizi wa IT.";
+          return;
         }
+        if (foundAcc.pin !== pin) {
+          msg.textContent = "❌ PIN uliyoweka si sahihi!";
+          return;
+        }
+        localStorage.setItem("activeUserId", foundAcc.id);
+        funguaModuli(foundAcc.page, true, foundAcc.name);
+        return;
       }
-    });
+
+      // 2. Kama haipo kwenye orodha ya IT bado, tumia kiambishi cha ID (MHS, MKT, NID, ZAH, MCH, n.k.)
+      const prefix = uid.substring(0, 3);
+      const mod = MODULI[prefix];
+      if (mod && pin.length >= 4) {
+        localStorage.setItem("activeUserId", uid);
+        funguaModuli(mod.file, mod.ready, mod.jina + " (" + uid + ")");
+      } else {
+        msg.textContent = "❌ ID au PIN haijatambuliwa! Hakikisha ID inaanza na MHS, MTA, MKU, MKT, MWL, NID, ZAH, MCH, SGB, MZZ au IT.";
+      }
+    }
   </script>
 </body>
 </html>
