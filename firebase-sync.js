@@ -24,29 +24,37 @@
 
   let isPullingFromCloud = false;
   let lastCloudSnapshot = "";
+  const originalSetItem = localStorage.setItem.bind(localStorage);
 
   // 1. Tuma kipengele kimoja kwenda Firebase Cloud
   async function pushKeyToCloud(key, value) {
     try {
-      await fetch(`${FIREBASE_DB_URL}/${key}.json`, {
+      const res = await fetch(`${FIREBASE_DB_URL}/${key}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(value)
       });
-      updateCloudBadge(true);
+      if (!res.ok) {
+        updateCloudBadge(false, `Kosa la Firebase (${res.status}): Angalia Rules ziwe true`);
+        return;
+      }
+      updateCloudBadge(true, "Imeunganishwa na Firebase Cloud");
     } catch (err) {
-      updateCloudBadge(false);
+      updateCloudBadge(false, "Hakuna Intaneti au Kivinjari Kimezuia");
     }
   }
 
   // 2. Vuta taarifa zote mpya kutoka Firebase Cloud
   async function pullAllFromCloud() {
     try {
-      const response = await fetch(`${FIREBASE_DB_URL}.json`);
-      if (!response.ok) throw new Error("Mtandao haupatikani");
-      const cloudData = await response.json();
+      const response = await fetch(`${FIREBASE_DB_URL}/.json?t=${Date.now()}`);
+      if (!response.ok) {
+        updateCloudBadge(false, `Kosa la Firebase (${response.status}): Angalia Rules ziwe true`);
+        return;
+      }
 
-      updateCloudBadge(true);
+      const cloudData = await response.json();
+      updateCloudBadge(true, "Imeunganishwa na Firebase Cloud");
 
       // Kama Firebase ni tupu mara ya kwanza, pandisha data za sasa za kifaa
       if (!cloudData) {
@@ -91,12 +99,11 @@
         });
       }
     } catch (error) {
-      updateCloudBadge(false);
+      updateCloudBadge(false, "Hakuna Intaneti au Kivinjari Kimezuia");
     }
   }
 
   // 3. Nasa kila mabadiliko ya localStorage na uyatume Firebase papo hapo
-  const originalSetItem = localStorage.setItem.bind(localStorage);
   localStorage.setItem = function (key, value) {
     originalSetItem(key, value);
     if (!isPullingFromCloud && SYNC_KEYS.includes(key)) {
@@ -105,16 +112,17 @@
   };
 
   // 4. Onyesha alama ya hali ya mtandao juu ya ukurasa (Topbar)
-  function updateCloudBadge(isOnline) {
+  function updateCloudBadge(isOnline, reasonText = "") {
     const topbarRight = document.querySelector(".topbar div:last-child");
     if (!topbarRight) return;
     let badge = document.getElementById("cloudSyncBadge");
     if (!badge) {
       badge = document.createElement("span");
       badge.id = "cloudSyncBadge";
-      badge.style.cssText = "padding:4px 10px; border-radius:12px; font-size:0.76rem; font-weight:700;";
+      badge.style.cssText = "padding:4px 10px; border-radius:12px; font-size:0.76rem; font-weight:700; cursor:help;";
       topbarRight.insertBefore(badge, topbarRight.firstChild);
     }
+    badge.title = reasonText;
     if (isOnline) {
       badge.style.background = "#dcfce7";
       badge.style.color = "#166534";
@@ -128,7 +136,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     pullAllFromCloud();
-    // Kagua mabadiliko mapya mtandaoni kila baada ya sekunde 4
     setInterval(pullAllFromCloud, 4000);
   });
 })();
