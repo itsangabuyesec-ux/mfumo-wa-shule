@@ -569,6 +569,30 @@
         }
       }, 400);
     }
+    // Bandika kwenye <script> ya index.html ili wanafunzi wapya waingie moja kwa moja kwenye mhasibu.html
+function syncStudentsToAccounts(studentListFromMain) {
+  let accDB = JSON.parse(localStorage.getItem('NYAMANORO_ACCOUNTS_DB_V2'));
+  if (!accDB || !Array.isArray(studentListFromMain)) return;
+
+  studentListFromMain.forEach(st => {
+    const exists = accDB.students.some(x => x.name.toLowerCase() === st.name.toLowerCase());
+    if (!exists) {
+      accDB.students.push({
+        id: 'NYM-2026-' + String(accDB.students.length + 1).padStart(3, '0'),
+        name: st.name,
+        cls: st.cls || 'Form I',
+        cat: (st.category || 'KUTWA').toUpperCase(),
+        phone: st.parentPhone || '0700000000',
+        feePaid: 0,
+        waiver: 0,
+        foodPaid: 0,
+        reamPaid: 0
+      });
+    }
+  });
+  localStorage.setItem('NYAMANORO_ACCOUNTS_DB_V2', JSON.stringify(accDB));
+}
+
   </script>
   <script src="lang.js"></script>
   <script src="firebase-sync.js"></script>
