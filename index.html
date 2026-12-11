@@ -26,7 +26,7 @@
       color: var(--text-dark);
     }
     .top-nav {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       backdrop-filter: blur(8px);
       padding: 12px 24px;
       display: flex;
@@ -43,99 +43,77 @@
       background: linear-gradient(135deg, #f59e0b, #fbbf24);
       color: #0f172a; font-weight: 800; font-size: 1.1rem;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 10px rgba(245,158,11,0.4);
     }
     .brand-title h1 { font-size: 1.05rem; letter-spacing: 0.4px; }
     .brand-title p { font-size: 0.78rem; color: #cbd5e1; }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .nav-pill {
       background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
       padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
-    .nav-pill:hover { background: rgba(255,255,255,0.25); }
 
-    .hero-container {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 24px 16px;
-    }
-
+    .hero-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
     .auth-wrapper {
-      width: 100%; max-width: 960px; background: #fff; border-radius: 18px;
+      width: 100%; max-width: 980px; background: #fff; border-radius: 18px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.35); overflow: hidden;
-      display: grid; grid-template-columns: 1.05fr 1.25fr;
+      display: grid; grid-template-columns: 1fr 1.3fr;
     }
 
     .info-side {
       background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 100%);
       color: #f8fafc; padding: 34px 28px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .info-side h2 { font-size: 1.45rem; line-height: 1.35; margin-bottom: 12px; color: #fbbf24; }
-    .info-side p { font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; margin-bottom: 18px; }
+    .info-side h2 { font-size: 1.42rem; line-height: 1.35; margin-bottom: 12px; color: #fbbf24; }
+    .info-side p { font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; margin-bottom: 16px; }
 
-    .dept-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-    .d-tag {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
-      padding: 4px 9px; border-radius: 12px; font-size: 0.74rem; color: #e2e8f0;
-    }
+    .dept-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .d-tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); padding: 4px 9px; border-radius: 12px; font-size: 0.74rem; color: #e2e8f0; }
 
     .notice-box {
-      background: rgba(16, 185, 129, 0.14); border-left: 4px solid #10b981;
-      padding: 12px; border-radius: 8px; font-size: 0.82rem; color: #d1fae5; line-height: 1.5;
+      background: rgba(245, 158, 11, 0.16); border-left: 4px solid #f59e0b;
+      padding: 12px; border-radius: 8px; font-size: 0.82rem; color: #fef3c7; line-height: 1.5;
     }
 
-    .form-side { padding: 32px 28px; background: #ffffff; }
-    .tabs-bar {
-      display: flex; gap: 6px; background: #f1f5f9; padding: 5px; border-radius: 10px; margin-bottom: 22px;
-    }
+    .form-side { padding: 28px; background: #ffffff; }
+    .tabs-bar { display: flex; gap: 6px; background: #f1f5f9; padding: 5px; border-radius: 10px; margin-bottom: 18px; }
     .tab-btn {
-      flex: 1; padding: 9px 10px; border: none; background: transparent;
-      border-radius: 8px; font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
-      cursor: pointer; transition: all 0.2s;
+      flex: 1; padding: 9px 8px; border: none; background: transparent;
+      border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: var(--text-muted); cursor: pointer;
     }
     .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
     .auth-panel { display: none; }
     .auth-panel.active { display: block; }
 
-    .f-group { margin-bottom: 14px; }
-    .f-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
-    .inp {
-      width: 100%; padding: 10px 13px; border: 1.5px solid #cbd5e1; border-radius: 9px;
-      font-size: 0.94rem; background: #f8fafc; outline: none; transition: border-color 0.2s;
-    }
+    .f-group { margin-bottom: 12px; }
+    .f-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .inp { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 0.92rem; background: #f8fafc; outline: none; }
     .inp:focus { background: #fff; border-color: var(--primary-light); }
 
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pwd-wrap { position: relative; }
-    .eye-btn {
-      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; cursor: pointer; font-size: 1rem; color: var(--text-muted);
-    }
+    .eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1rem; color: var(--text-muted); }
 
     .btn-submit {
-      width: 100%; padding: 12px; border: none; border-radius: 9px;
-      background: var(--primary); color: #fff; font-size: 0.96rem; font-weight: 700;
-      cursor: pointer; margin-top: 6px; transition: background 0.2s;
+      width: 100%; padding: 11px; border: none; border-radius: 9px;
+      background: var(--primary); color: #fff; font-size: 0.94rem; font-weight: 700; cursor: pointer; margin-top: 6px;
     }
-    .btn-submit:hover { background: var(--primary-light); }
     .btn-green { background: var(--accent); }
-    .btn-green:hover { background: #059669; }
+    .btn-amber { background: var(--warning); color: #0f172a; }
 
-    .helper-row {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 12px; font-size: 0.83rem;
-    }
+    .helper-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.83rem; }
     .link-btn { background: none; border: none; color: var(--primary-light); font-weight: 600; cursor: pointer; text-decoration: underline; }
 
-    .footer-bar {
-      text-align: center; padding: 14px; color: #cbd5e1; font-size: 0.8rem;
-      background: rgba(15, 23, 42, 0.75);
+    .otp-banner {
+      background: #eff6ff; border: 1.5px dashed #2563eb; padding: 10px; border-radius: 8px;
+      margin-bottom: 12px; font-size: 0.83rem; color: #1e3a8a; display: none;
     }
+
+    .footer-bar { text-align: center; padding: 14px; color: #cbd5e1; font-size: 0.8rem; background: rgba(15, 23, 42, 0.8); }
 
     @media (max-width: 820px) {
       .auth-wrapper { grid-template-columns: 1fr; }
-      .info-side { padding: 22px 20px; }
-      .form-side { padding: 24px 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -148,9 +126,9 @@
         <p>S.L.P 11898, Ilemela - Mwanza | Mfumo Unganishi wa Usimamizi wa Shule</p>
       </div>
     </div>
-    <div class="nav-actions">
-      <span id="cloudStatusBadge" class="nav-pill" style="background:rgba(16,185,129,0.25); border-color:#10b981;">&#128274; Mfumo Salama</span>
-      <button type="button" class="nav-pill" onclick="openHelpModal()">&#10067; Msaada wa Kuingia</button>
+    <div style="display:flex; gap:8px;">
+      <span class="nav-pill" style="background:rgba(16,185,129,0.25); border-color:#10b981;">&#128274; SMS OTP & IT Protected</span>
+      <button type="button" class="nav-pill" onclick="openHelpModal()">&#10067; Mwongozo</button>
     </div>
   </header>
 
@@ -158,39 +136,33 @@
     <div class="auth-wrapper">
       <div class="info-side">
         <div>
-          <h2>Karibu Kwenye Mfumo wa Kidijitali wa Shule</h2>
+          <h2>Lango Kuu la Kidijitali (Idara Zote 12)</h2>
           <p>
-            Mfumo huu unaunganisha ofisi na idara zote <strong>12</strong> za Shule ya Sekondari Sangabuye kwa wakati mmoja ili kurahisisha mawasiliano, taaluma, fedha, na malezi ya wanafunzi.
+            Akaunti zote za watumishi, walimu, wanafunzi na wazazi zinasimamiwa na <strong>Ofisi ya Msimamizi wa IT</strong>. Ukijisajili mwenyewe, akaunti yako itasubiri <strong>Idhini (Approval) ya IT</strong> kabla ya kufunguka.
           </p>
 
           <div class="dept-badges">
-            <span class="d-tag">Mkuu wa Shule</span>
-            <span class="d-tag">Makamu wa Mkuu</span>
-            <span class="d-tag">Mtaaluma</span>
-            <span class="d-tag">Mhasibu</span>
-            <span class="d-tag">Maktaba</span>
-            <span class="d-tag">Walimu</span>
-            <span class="d-tag">Nidhamu</span>
-            <span class="d-tag">Mlezi & Zahanati</span>
-            <span class="d-tag">Michezo & Mazingira</span>
-            <span class="d-tag">Mwanafunzi</span>
-            <span class="d-tag">Mzazi / Mlezi</span>
-            <span class="d-tag">Msimamizi wa IT</span>
+            <span class="d-tag">Mkuu wa Shule</span><span class="d-tag">Makamu wa Mkuu</span>
+            <span class="d-tag">Mtaaluma</span><span class="d-tag">Mhasibu</span>
+            <span class="d-tag">Maktaba</span><span class="d-tag">Walimu</span>
+            <span class="d-tag">Nidhamu</span><span class="d-tag">Mlezi & Zahanati</span>
+            <span class="d-tag">Michezo</span><span class="d-tag">Mwanafunzi</span>
+            <span class="d-tag">Mzazi</span><span class="d-tag">Msimamizi wa IT</span>
           </div>
         </div>
 
-        <div class="notice-box" id="liveSchoolNotice">
-          <strong>&#128226; Taarifa ya Shule:</strong> Tumia <strong>Namba yako ya Utambulisho (ID)</strong> na <strong>Nenosiri lako binafsi</strong> kuingia kwenye paneli yako. Wazazi na Wanafunzi wapya wanaweza kujisajili hapa moja kwa moja.
+        <div class="notice-box">
+          <strong>&#128241; Usalama wa SMS OTP:</strong> Hakikisha namba yako ya simu imesajiliwa kwa usahihi na <strong>Ofisi ya IT</strong>. Ukisahau nenosiri, utatumiwa <strong>Kodi ya Siri (OTP)</strong> kwenye namba hiyo ya simu pekee.
         </div>
       </div>
       <div class="form-side">
         <div class="tabs-bar">
           <button type="button" class="tab-btn active" onclick="switchAuthTab('tab-login', this)">&#128274; Ingia Mfumo</button>
-          <button type="button" class="tab-btn" onclick="switchAuthTab('tab-reg-student', this)">&#127891; Sajili Mwanafunzi</button>
-          <button type="button" class="tab-btn" onclick="switchAuthTab('tab-reg-parent', this)">&#128106; Sajili Mzazi</button>
+          <button type="button" class="tab-btn" onclick="switchAuthTab('tab-self-reg', this)">&#128221; Omba Akaunti (Jisajili)</button>
+          <button type="button" class="tab-btn" onclick="switchAuthTab('tab-otp-reset', this)">&#128241; Sahau Nenosiri (OTP)</button>
         </div>
 
-        <!-- 1. PANELI YA LOGIN -->
+        <!-- 1. PANELI YA KUINGIA -->
         <div id="tab-login" class="auth-panel active">
           <form id="loginForm">
             <div class="f-group">
@@ -212,8 +184,8 @@
             </div>
 
             <div class="f-group">
-              <label>Namba ya Utambulisho (ID / Namba ya Usajili / Simu) *</label>
-              <input type="text" id="loginUserId" class="inp" placeholder="Ingiza ID yako ya usajili..." required>
+              <label>Namba ya Utambulisho (ID / Usajili / Simu) *</label>
+              <input type="text" id="loginUserId" class="inp" placeholder="Ingiza ID yako iliyoidhinishwa..." required>
             </div>
 
             <div class="f-group">
@@ -230,89 +202,91 @@
               <label style="display:flex; align-items:center; gap:5px; color:var(--text-muted); cursor:pointer;">
                 <input type="checkbox" id="rememberMe" checked> Nikumbuke
               </label>
-              <button type="button" class="link-btn" onclick="switchAuthTab('tab-reset', null)">Umesahau Nenosiri?</button>
+              <button type="button" class="link-btn" onclick="switchAuthTab('tab-otp-reset', document.querySelectorAll('.tab-btn')[2])">Umesahau Nenosiri? (Pata OTP)</button>
             </div>
           </form>
         </div>
 
-        <!-- 2. PANELI YA USAJILI WA MWANAFUNZI -->
-        <div id="tab-reg-student" class="auth-panel">
-          <form id="regStudentForm">
-            <div class="f-group">
-              <label>Jina Kamili la Mwanafunzi *</label>
-              <input type="text" id="regStuName" class="inp" placeholder="Mfano: Juma Bakari Ally" required>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <!-- 2. PANELI YA KUJISAJILI MWENYEWE (INASUBIRI IDHINI YA IT) -->
+        <div id="tab-self-reg" class="auth-panel">
+          <form id="selfRegisterForm">
+            <div class="grid-2">
               <div class="f-group">
-                <label>Namba ya Usajili (ID) *</label>
-                <input type="text" id="regStuId" class="inp" placeholder="Mfano: SGB-2026-015" required>
-              </div>
-              <div class="f-group">
-                <label>Kidato (Form) *</label>
-                <select id="regStuForm" class="inp">
-                  <option>Kidato cha I</option>
-                  <option>Kidato cha II</option>
-                  <option>Kidato cha III</option>
-                  <option>Kidato cha IV</option>
-                  <option>Kidato cha V</option>
-                  <option>Kidato cha VI</option>
+                <label>Nafasi Unayoomba *</label>
+                <select id="regRole" class="inp" onchange="toggleExtraRegFields()" required>
+                  <option value="Mwanafunzi">Mwanafunzi</option>
+                  <option value="Mzazi">Mzazi / Mlezi</option>
+                  <option value="Mwalimu">Mwalimu</option>
+                  <option value="Mtaaluma">Ofisi ya Mtaaluma</option>
+                  <option value="Mhasibu">Ofisi ya Mhasibu</option>
+                  <option value="Maktaba">Idara ya Maktaba</option>
+                  <option value="Makamu wa Mkuu">Makamu wa Mkuu</option>
+                  <option value="Nidhamu">Idara ya Nidhamu</option>
+                  <option value="Zahanati">Mlezi & Zahanati</option>
+                  <option value="Michezo">Michezo & Mazingira</option>
                 </select>
               </div>
+              <div class="f-group">
+                <label>Namba ya ID / Usajili *</label>
+                <input type="text" id="regId" class="inp" placeholder="Mfano: SGB-2026-020 au TCH-05" required>
+              </div>
             </div>
-            <div class="f-group">
-              <label>Namba ya Simu ya Mzazi / Mlezi *</label>
-              <input type="tel" id="regStuPhone" class="inp" placeholder="Mfano: 0754000000" required>
-            </div>
-            <div class="f-group">
-              <label>Tengeneza Nenosiri (Password) *</label>
-              <input type="password" id="regStuPwd" class="inp" placeholder="Weka nenosiri utakalokumbuka" required>
-            </div>
-            <button type="submit" class="btn-submit btn-green">&#9989; Kamilisha Usajili wa Mwanafunzi</button>
-          </form>
-        </div>
 
-        <!-- 3. PANELI YA USAJILI WA MZAZI -->
-        <div id="tab-reg-parent" class="auth-panel">
-          <form id="regParentForm">
             <div class="f-group">
-              <label>Jina Kamili la Mzazi / Mlezi *</label>
-              <input type="text" id="regParName" class="inp" placeholder="Mfano: Bi. Asha Mohamed" required>
+              <label>Jina Kamili *</label>
+              <input type="text" id="regName" class="inp" placeholder="Andika majina yako matatu..." required>
             </div>
+
+            <div class="grid-2">
+              <div class="f-group">
+                <label>Namba ya Simu (Kwa ajili ya SMS OTP) *</label>
+                <input type="tel" id="regPhone" class="inp" placeholder="Mfano: 0754123456" required>
+              </div>
+              <div class="f-group" id="extraFieldBox">
+                <label id="extraFieldLabel">Kidato (Form) *</label>
+                <input type="text" id="regExtra" class="inp" placeholder="Mfano: Kidato cha IV">
+              </div>
+            </div>
+
             <div class="f-group">
-              <label>Namba ya Simu ya Mzazi (Itatumika kama ID) *</label>
-              <input type="tel" id="regParPhone" class="inp" placeholder="Mfano: 0713000000" required>
+              <label>Tengeneza Nenosiri Lako *</label>
+              <input type="password" id="regPwd" class="inp" placeholder="Weka nenosiri utakalotumia" required>
             </div>
-            <div class="f-group">
-              <label>Namba ya Usajili (ID) ya Mwanao Shuleni *</label>
-              <input type="text" id="regParChildId" class="inp" placeholder="Mfano: SGB-2026-015" required>
-            </div>
-            <div class="f-group">
-              <label>Tengeneza Nenosiri (Password) *</label>
-              <input type="password" id="regParPwd" class="inp" placeholder="Weka nenosiri lako" required>
-            </div>
-            <button type="submit" class="btn-submit btn-green">&#9989; Kamilisha Usajili wa Mzazi</button>
+
+            <button type="submit" class="btn-submit btn-green">&#128228; Tuma Usajili Kwa IT Kwa Idhini (Approve)</button>
           </form>
         </div>
-        <!-- 4. PANELI YA KUBADILI NENOSIRI -->
-        <div id="tab-reset" class="auth-panel">
-          <h3 style="margin-bottom:10px; color:var(--primary);">&#128273; Weka Upya Nenosiri (Password Reset)</h3>
-          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
-            Ingiza Namba yako ya Utambulisho (ID au Simu) na uweke nenosiri jipya, au wasiliana na <strong>Msimamizi wa IT wa Shule</strong> kwa msaada wa haraka.
+        <!-- 3. PANELI YA KUSAHAU NENOSIRI KWA SMS OTP -->
+        <div id="tab-otp-reset" class="auth-panel">
+          <h3 style="margin-bottom:8px; color:var(--primary); font-size:1rem;">&#128241; Rejesha Nenosiri Kupitia SMS OTP</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+            Ingiza <strong>ID yako</strong> na <strong>Namba ya Simu iliyosajiliwa na IT</strong> ili kutumiwa kodi ya siri (OTP) ya tarakimu 6.
           </p>
-          <form id="resetPwdForm">
+
+          <div id="otpStep1">
             <div class="f-group">
-              <label>Namba ya Utambulisho (ID / Simu) *</label>
-              <input type="text" id="rstUserId" class="inp" required>
+              <label>Namba ya Utambulisho (ID) *</label>
+              <input type="text" id="otpUserId" class="inp" placeholder="Ingiza ID yako...">
             </div>
             <div class="f-group">
-              <label>Nenosiri Jipya *</label>
-              <input type="password" id="rstNewPwd" class="inp" required>
+              <label>Namba ya Simu Iliyosajiliwa na IT *</label>
+              <input type="tel" id="otpPhone" class="inp" placeholder="Mfano: 0754123456">
             </div>
-            <button type="submit" class="btn-submit">&#128190; Hifadhi Nenosiri Jipya</button>
-            <div style="margin-top:10px; text-align:center;">
-              <button type="button" class="link-btn" onclick="switchAuthTab('tab-login', document.querySelector('.tab-btn'))">&larr; Rudi Kwenye Login</button>
+            <button type="button" class="btn-submit btn-amber" onclick="sendSmsOtpCode()">&#128172; Tuma Kodi ya OTP Kwenye Simu (SMS)</button>
+          </div>
+
+          <div id="otpStep2" style="display:none; margin-top:12px;">
+            <div class="otp-banner" id="otpSentBanner" style="display:block;"></div>
+            <div class="f-group">
+              <label>Ingiza Kodi ya OTP (Tarakimu 6) Uliyopokea *</label>
+              <input type="text" id="otpCodeInput" class="inp" maxlength="6" placeholder="Mfano: 482910">
             </div>
-          </form>
+            <div class="f-group">
+              <label>Weka Nenosiri Jipya *</label>
+              <input type="password" id="otpNewPassword" class="inp" placeholder="Ingiza nenosiri jipya...">
+            </div>
+            <button type="button" class="btn-submit btn-green" onclick="verifyOtpAndChangePwd()">&#9989; Thibitisha OTP & Hifadhi Nenosiri</button>
+          </div>
         </div>
 
       </div>
@@ -350,12 +324,19 @@
         } catch (e) {}
       }
 
-      if (!db.staff.some(s => String(s.id).trim().toUpperCase() === "MKU001")) {
-        db.staff.unshift({ id: "MKU001", name: "MKUU WA SHULE", role: "Mkuu wa Shule", pwd: "123456" });
-      }
-      if (!db.staff.some(s => String(s.id).trim().toUpperCase() === "IT001")) {
-        db.staff.unshift({ id: "IT001", name: "MSIMAMIZI WA IT", role: "Msimamizi wa IT", pwd: "123456" });
-      }
+      const ensureAdmin = (id, name, role, phone) => {
+        const found = db.staff.find(s => String(s.id).trim().toUpperCase() === id);
+        if (!found) {
+          db.staff.unshift({ id, name, role, phone, pwd: "123456", status: "Active" });
+        } else {
+          if (!found.pwd) found.pwd = "123456";
+          if (!found.status) found.status = "Active";
+          if (!found.phone) found.phone = phone;
+        }
+      };
+
+      ensureAdmin("MKU001", "MKUU WA SHULE", "Mkuu wa Shule", "0700000001");
+      ensureAdmin("IT001", "MSIMAMIZI WA IT", "Msimamizi wa IT", "0700000002");
       return db;
     }
 
@@ -364,9 +345,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const db = getSharedUsersDB();
-      saveSharedUsersDB(db);
-
+      saveSharedUsersDB(getSharedUsersDB());
       const savedId = localStorage.getItem("rememberedUserId");
       const savedRole = localStorage.getItem("rememberedUserRole");
       if (savedId) document.getElementById("loginUserId").value = savedId;
@@ -387,12 +366,20 @@
       el.type = el.type === "password" ? "text" : "password";
     }
 
+    function toggleExtraRegFields() {
+      const r = document.getElementById("regRole").value;
+      const lbl = document.getElementById("extraFieldLabel");
+      const inp = document.getElementById("regExtra");
+      if (r === "Mwanafunzi") { lbl.textContent = "Kidato (Form) *"; inp.placeholder = "Mfano: Kidato cha IV"; }
+      else if (r === "Mzazi") { lbl.textContent = "ID ya Mwanao Shuleni *"; inp.placeholder = "Mfano: SGB-2026-015"; }
+      else { lbl.textContent = "Somo / Kitengo *"; inp.placeholder = "Mfano: Hisabati / Fedha"; }
+    }
+
     function openHelpModal() {
       alert(
-        "MWONGOZO WA KUINGIA (SHULE YA SEKONDARI SANGABUYE):\n\n" +
-        "1. Watumishi wa Shule: Chagua idara yako, weka Namba yako ya Utambulisho (ID) na Nenosiri ulilopewa na Ofisi ya IT.\n" +
-        "2. Wanafunzi & Wazazi: Kama bado hujasajiliwa, bofya 'Sajili Mwanafunzi' au 'Sajili Mzazi' hapo juu ili kufungua akaunti yako.\n" +
-        "3. Umesahau Nenosiri: Bofya 'Umesahau Nenosiri?' au fika Ofisi ya Msimamizi wa IT shuleni."
+        "MWONGOZO WA USALAMA WA MFUMO (SANGABUYE):\n\n" +
+        "1. Akaunti zote zinasajiliwa na Msimamizi wa IT. Ukijisajili mwenyewe, akaunti yako haitafunguka mpaka IT aibofye 'Approve'.\n" +
+        "2. Ukisahau nenosiri, chagua 'Sahau Nenosiri (OTP)' na utatumiwa kodi ya tarakimu 6 kwenye namba yako ya simu iliyosajiliwa na IT."
       );
     }
     document.getElementById("loginForm").addEventListener("submit", function(e) {
@@ -409,95 +396,152 @@
       } else if (role === "Mzazi") {
         matchedUser = db.parents.find(p => (String(p.phone).trim().toUpperCase() === uid || String(p.id).trim().toUpperCase() === uid) && String(p.pwd || "123456").trim() === pwd);
       } else {
-        matchedUser = db.staff.find(st => String(st.id).trim().toUpperCase() === uid && String(st.pwd || "123456").trim() === pwd);
+        matchedUser = db.staff.find(st => String(st.id).trim().toUpperCase() === uid && st.role === role && String(st.pwd || "123456").trim() === pwd);
       }
 
       if (!matchedUser) {
-        alert("❌ Namba ya Utambulisho (ID), Nafasi, au Nenosiri si sahihi! Tafadhali hakiki taarifa zako au wasiliana na Msimamizi wa IT.");
+        alert("❌ Namba ya Utambulisho (ID), Nafasi, au Nenosiri si sahihi!");
+        return;
+      }
+
+      const st = matchedUser.status || "Active";
+      if (st === "Pending") {
+        alert("⏳ Akaunti yako bado INASUBIRI IDHINI YA MSIMAMIZI WA IT (Pending Approval).\n\nTafadhali wasiliana na Ofisi ya IT shuleni ili ikubaliwe.");
+        return;
+      }
+      if (st === "Blocked" || st === "Locked") {
+        alert("⛔ Akaunti hii IMEZUIWA (Blocked) na Msimamizi wa IT. Fika Ofisi ya IT kwa maelezo zaidi.");
         return;
       }
 
       if (document.getElementById("rememberMe").checked) {
         localStorage.setItem("rememberedUserId", uid);
         localStorage.setItem("rememberedUserRole", role);
-      } else {
-        localStorage.removeItem("rememberedUserId");
-        localStorage.removeItem("rememberedUserRole");
       }
 
       localStorage.setItem("activeUserId", matchedUser.id || uid);
       localStorage.setItem("activeUserName", matchedUser.name);
       localStorage.setItem("activeUserRole", role);
+      localStorage.setItem("sangabuyeSessionToken", "AUTH-" + Date.now());
       if (matchedUser.childId) localStorage.setItem("activeParentChildId", matchedUser.childId);
 
-      const targetPage = ROLE_PAGES[role] || "index.html";
-      window.location.href = targetPage;
+      window.location.href = ROLE_PAGES[role] || "index.html";
     });
-    document.getElementById("regStudentForm").addEventListener("submit", function(e) {
+    document.getElementById("selfRegisterForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const name = document.getElementById("regStuName").value.trim().toUpperCase();
-      const id = document.getElementById("regStuId").value.trim().toUpperCase();
-      const form = document.getElementById("regStuForm").value;
-      const phone = document.getElementById("regStuPhone").value.trim();
-      const pwd = document.getElementById("regStuPwd").value.trim();
+      const role = document.getElementById("regRole").value;
+      const id = document.getElementById("regId").value.trim().toUpperCase();
+      const name = document.getElementById("regName").value.trim().toUpperCase();
+      const phone = document.getElementById("regPhone").value.trim();
+      const extra = document.getElementById("regExtra").value.trim();
+      const pwd = document.getElementById("regPwd").value.trim();
 
       const db = getSharedUsersDB();
-      if (db.students.some(s => String(s.id).trim().toUpperCase() === id)) {
-        alert("⚠️ Namba hii ya Usajili tayari imesajiliwa!");
+      const exists = [...db.staff, ...db.students, ...db.parents].some(u => String(u.id).trim().toUpperCase() === id);
+      if (exists) {
+        alert("⚠️ Namba hii ya Utambulisho (ID) tayari ipo kwenye mfumo!");
         return;
       }
 
-      db.students.push({
-        id, name, form, parentPhone: phone, pwd,
-        clearance: { mhasibu: false, maktaba: false, mtaaluma: false, nidhamu: false, zahanati: false, michezo: false, makamu: false, mkuu: false }
-      });
-      saveSharedUsersDB(db);
-
-      alert(`✅ Hongera ${name}! Usajili umekamilika. Tumia ID: ${id} na Nenosiri uliloweka kuingia.`);
-      this.reset();
-      document.getElementById("loginRole").value = "Mwanafunzi";
-      document.getElementById("loginUserId").value = id;
-      switchAuthTab("tab-login", document.querySelector(".tab-btn"));
-    });
-
-    document.getElementById("regParentForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const name = document.getElementById("regParName").value.trim().toUpperCase();
-      const phone = document.getElementById("regParPhone").value.trim();
-      const childId = document.getElementById("regParChildId").value.trim().toUpperCase();
-      const pwd = document.getElementById("regParPwd").value.trim();
-
-      const db = getSharedUsersDB();
-      db.parents.push({ id: phone, name, phone, childId, pwd });
-      saveSharedUsersDB(db);
-
-      alert(`✅ Hongera ${name}! Akaunti ya Mzazi imefunguliwa. Tumia Simu: ${phone} na Nenosiri uliloweka kuingia.`);
-      this.reset();
-      document.getElementById("loginRole").value = "Mzazi";
-      document.getElementById("loginUserId").value = phone;
-      switchAuthTab("tab-login", document.querySelector(".tab-btn"));
-    });
-    document.getElementById("resetPwdForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const uid = document.getElementById("rstUserId").value.trim().toUpperCase();
-      const newPwd = document.getElementById("rstNewPwd").value.trim();
-      const db = getSharedUsersDB();
-      let updated = false;
-
-      db.staff.forEach(s => { if (String(s.id).trim().toUpperCase() === uid) { s.pwd = newPwd; updated = true; } });
-      db.students.forEach(s => { if (String(s.id).trim().toUpperCase() === uid) { s.pwd = newPwd; updated = true; } });
-      db.parents.forEach(p => { if (String(p.phone).trim().toUpperCase() === uid || String(p.id).trim().toUpperCase() === uid) { p.pwd = newPwd; updated = true; } });
-
-      if (!updated) {
-        alert("❌ Namba ya Utambulisho haijapatikana. Wasiliana na Msimamizi wa IT.");
-        return;
+      if (role === "Mwanafunzi") {
+        db.students.push({
+          id, name, form: extra || "Kidato cha I", parentPhone: phone, phone, pwd, status: "Pending",
+          clearance: { mhasibu: false, maktaba: false, mtaaluma: false, nidhamu: false, zahanati: false, michezo: false, makamu: false, mkuu: false }
+        });
+      } else if (role === "Mzazi") {
+        db.parents.push({ id: phone, name, phone, childId: extra.toUpperCase(), pwd, status: "Pending" });
+      } else {
+        db.staff.push({ id, name, role, phone, subject: extra, pwd, status: "Pending" });
       }
 
       saveSharedUsersDB(db);
-      alert("✅ Nenosiri lako limebadilishwa kikamilifu! Sasa unaweza kuingia.");
+      alert(`⏳ Maombi ya akaunti ya ${name} (${role}) yametumwa kwa MSIMAMIZI WA IT.\n\nHutaweza kuingia mpaka IT aidhinishe (Approve) usajili wako.`);
       this.reset();
       switchAuthTab("tab-login", document.querySelector(".tab-btn"));
     });
+    let generatedOtpSession = null;
+
+    function sendSmsOtpCode() {
+      const uid = document.getElementById("otpUserId").value.trim().toUpperCase();
+      const phone = document.getElementById("otpPhone").value.trim();
+      if (!uid || !phone) return alert("⚠️ Tafadhali jaza ID yako na Namba ya Simu iliyosajiliwa.");
+
+      const db = getSharedUsersDB();
+      const allUsers = [
+        ...db.staff.map(u => ({ ...u, group: "staff" })),
+        ...db.students.map(u => ({ ...u, group: "students" })),
+        ...db.parents.map(u => ({ ...u, group: "parents" }))
+      ];
+
+      const target = allUsers.find(u =>
+        (String(u.id).trim().toUpperCase() === uid || String(u.phone).trim().toUpperCase() === uid) &&
+        (String(u.phone || "").trim() === phone || String(u.parentPhone || "").trim() === phone)
+      );
+
+      if (!target) {
+        alert("❌ ID na Namba ya Simu havilingani na rekodi zilizosajiliwa na Msimamizi wa IT! Tafadhali wasiliana na IT.");
+        return;
+      }
+
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      generatedOtpSession = { uid: target.id, phone, code: otpCode, expires: Date.now() + 5 * 60 * 1000 };
+
+      // Hifadhi kumbukumbu ya OTP kwa IT ili aone kama mtandao wa SMS uko offline
+      const otpLogs = JSON.parse(localStorage.getItem("sangabuyeOtpLogs") || "[]");
+      otpLogs.unshift({ time: new Date().toLocaleTimeString("sw-TZ"), userId: target.id, name: target.name, phone, code: otpCode });
+      localStorage.setItem("sangabuyeOtpLogs", JSON.stringify(otpLogs.slice(0, 30)));
+
+      // Ikiwa umeunganisha SMS API (mfano Beem Africa / NextSMS), itatuma hapa moja kwa moja
+      const smsGatewayUrl = localStorage.getItem("sangabuyeSmsGatewayUrl");
+      if (smsGatewayUrl) {
+        fetch(smsGatewayUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ to: phone, message: `SANGABUYE SEC: Kodi yako ya siri (OTP) ya kubadili nenosiri ni ${otpCode}. Usimpe mtu mwingine.` })
+        }).catch(() => {});
+      }
+
+      const maskedPhone = phone.slice(0, 4) + "****" + phone.slice(-2);
+      document.getElementById("otpStep1").style.display = "none";
+      document.getElementById("otpStep2").style.display = "block";
+      document.getElementById("otpSentBanner").innerHTML =
+        `&#128241; <strong>SMS OTP Imetumwa!</strong> Tumetuma kodi ya tarakimu 6 kwenda namba <strong>${maskedPhone}</strong>.<br>` +
+        `<small style="color:#475569;">(Kama SMS Gateway bado haijaunganishwa na mtandao wa simu, wasiliana na IT au angalia ujumbe wa simu yako).</small>`;
+    }
+
+    function verifyOtpAndChangePwd() {
+      const enteredCode = document.getElementById("otpCodeInput").value.trim();
+      const newPwd = document.getElementById("otpNewPassword").value.trim();
+
+      if (!generatedOtpSession || Date.now() > generatedOtpSession.expires) {
+        alert("⌛ Muda wa OTP umeisha! Tafadhali omba kodi mpya.");
+        return;
+      }
+      if (enteredCode !== generatedOtpSession.code) {
+        alert("❌ Kodi ya OTP uliyoingiza si sahihi! Angalia SMS kwenye simu yako.");
+        return;
+      }
+      if (newPwd.length < 4) {
+        alert("⚠️ Weka nenosiri lenye angalau herufi au tarakimu 4.");
+        return;
+      }
+
+      const db = getSharedUsersDB();
+      const targetId = String(generatedOtpSession.uid).trim().toUpperCase();
+      db.staff.forEach(u => { if (String(u.id).trim().toUpperCase() === targetId) u.pwd = newPwd; });
+      db.students.forEach(u => { if (String(u.id).trim().toUpperCase() === targetId) u.pwd = newPwd; });
+      db.parents.forEach(u => { if (String(u.id).trim().toUpperCase() === targetId) u.pwd = newPwd; });
+
+      saveSharedUsersDB(db);
+      generatedOtpSession = null;
+      alert("✅ Kodi ya OTP imethibitishwa! Nenosiri lako jipya limehifadhiwa. Sasa unaweza kuingia.");
+
+      document.getElementById("otpStep1").style.display = "block";
+      document.getElementById("otpStep2").style.display = "none";
+      document.getElementById("otpCodeInput").value = "";
+      document.getElementById("otpNewPassword").value = "";
+      switchAuthTab("tab-login", document.querySelector(".tab-btn"));
+    }
   </script>
   <script src="lang.js"></script>
   <script src="firebase-sync.js"></script>
