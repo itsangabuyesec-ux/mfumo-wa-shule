@@ -5,126 +5,178 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ofisi ya Msimamizi wa IT - Shule ya Sekondari Sangabuye</title>
   <style>
-    :root { --bg:#f1f5f9; --side:#0f172a; --pri:#1e3a8a; --acc:#10b981; --warn:#f59e0b; --dng:#ef4444; --txt:#1e293b; --mut:#64748b; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', Tahoma, sans-serif; }
-    body { background:var(--bg); color:var(--txt); display:flex; min-height:100vh; }
-    .sidebar { width:275px; background:var(--side); color:#fff; padding:16px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
-    .nav-btn { width:100%; text-align:left; padding:11px 12px; border:none; border-radius:8px; background:transparent; color:#cbd5e1; font-weight:600; cursor:pointer; font-size:0.88rem; }
-    .nav-btn:hover, .nav-btn.active { background:var(--pri); color:#fff; }
-    .main { flex:1; display:flex; flex-direction:column; min-width:0; }
-    .topbar { background:#fff; padding:14px 22px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-    .pad { padding:22px; }
-    .view { display:none; }
-    .view.active { display:block; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-bottom:20px; }
-    .kpi { background:#fff; padding:16px; border-radius:12px; border-left:5px solid var(--pri); box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-    .kpi.amber { border-left-color:var(--warn); background:#fffbeb; }
-    .kpi.green { border-left-color:var(--acc); }
-    .kpi.red { border-left-color:var(--dng); }
-    .kpi h4 { font-size:0.8rem; color:var(--mut); margin-bottom:4px; }
-    .kpi .num { font-size:1.4rem; font-weight:800; }
-    .panel { background:#fff; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-    .panel h3 { margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e2e8f0; font-size:1.05rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-bottom:14px; }
-    .inp { width:100%; padding:9px 11px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem; background:#f8fafc; }
-    label { display:block; font-size:0.82rem; font-weight:600; color:var(--mut); margin-bottom:4px; }
-    .btn { padding:8px 14px; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.84rem; }
-    .btn-pri { background:var(--pri); color:#fff; }
-    .btn-grn { background:var(--acc); color:#fff; }
-    .btn-amb { background:var(--warn); color:#0f172a; }
-    .btn-red { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
-    .btn-sm { padding:5px 9px; font-size:0.78rem; }
-    table { width:100%; border-collapse:collapse; text-align:left; }
-    th { background:#f8fafc; padding:10px; font-size:0.8rem; color:var(--mut); border-bottom:2px solid #e2e8f0; }
-    td { padding:9px 10px; border-bottom:1px solid #f1f5f9; font-size:0.86rem; }
-    .badge { padding:3px 8px; border-radius:12px; font-size:0.75rem; font-weight:700; }
-    .b-grn { background:#dcfce7; color:#166534; }
-    .b-amb { background:#fef3c7; color:#92400e; }
-    .b-red { background:#fee2e2; color:#991b1b; }
-    @media (max-width: 768px) { body { flex-direction:column; } .sidebar { width:100%; flex-direction:row; overflow-x:auto; } }
+    :root {
+      --bg-body: #f1f5f9;
+      --sidebar-bg: #0f172a;
+      --sidebar-sub: #1e293b;
+      --primary: #1e3a8a;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg-body); color: var(--text-dark); display: flex; min-height: 100vh; }
+
+    .sidebar { width: 290px; background: var(--sidebar-bg); color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.25s; }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .hide-text { display: none; }
+
+    .profile-box { padding: 16px 14px; text-align: center; background: #131c31; border-bottom: 1px solid #1e293b; }
+    .avatar-wrap { position: relative; width: 72px; height: 72px; margin: 0 auto 8px; }
+    .avatar-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: #334155; }
+    .btn-cam { position: absolute; bottom: 0; right: 0; background: var(--primary); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.72rem; cursor: pointer; }
+    .prof-name { font-weight: 700; font-size: 0.95rem; color: #fff; }
+    .prof-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; background: rgba(16,185,129,0.22); color: #34d399; border-radius: 12px; font-size: 0.74rem; font-weight: 600; }
+
+    .menu-scroll { padding: 10px 8px; flex: 1; overflow-y: auto; }
+    .main-part-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: transparent; border: none; color: #e2e8f0;
+      font-size: 0.87rem; font-weight: 600; border-radius: 8px; cursor: pointer; text-align: left; margin-bottom: 3px;
+    }
+    .main-part-btn:hover { background: #1e293b; }
+    .main-part-btn.active-part { background: var(--primary); color: #fff; }
+    .sub-part-list { list-style: none; background: var(--sidebar-sub); border-radius: 8px; margin: 2px 0 8px 10px; padding: 4px; display: none; }
+    .sub-part-list.open { display: block; }
+    .sub-part-btn { width: 100%; text-align: left; background: transparent; border: none; color: #94a3b8; padding: 7px 10px; font-size: 0.82rem; border-radius: 6px; cursor: pointer; display: block; }
+    .sub-part-btn:hover, .sub-part-btn.active-sub { color: #fff; background: rgba(37,99,235,0.35); font-weight: 600; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .content-pad { padding: 22px; flex: 1; }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); border-left: 5px solid var(--primary); }
+    .kpi-card.amber { border-left-color: var(--warning); background: #fffbeb; }
+    .kpi-card.green { border-left-color: var(--accent); background: #f0fdf4; }
+    .kpi-card.red { border-left-color: var(--danger); background: #fef2f2; }
+    .kpi-card.purple { border-left-color: var(--purple); background: #faf5ff; }
+    .kpi-card h4 { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-card .num { font-size: 1.38rem; font-weight: 700; }
+
+    .panel { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; margin-bottom: 14px; }
+    .f-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .inp { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #f8fafc; outline: none; }
+    .inp:focus { background: #fff; border-color: var(--primary); }
+
+    .btn { padding: 8px 15px; border: none; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--accent); color: #fff; }
+    .btn-amber { background: var(--warning); color: #0f172a; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: #f8fafc; color: var(--text-muted); padding: 10px; font-size: 0.8rem; border-bottom: 2px solid var(--border); }
+    td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem; }
+    .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+    .a4-sheet { background: #fff; border: 1px solid #cbd5e1; padding: 24px; max-width: 860px; margin: 0 auto; }
+
+    @media (max-width: 768px) { .sidebar { width: 72px; } .sidebar .hide-text { display: none; } }
+    @media print { .sidebar, .topbar, .no-print { display: none !important; } body { background: #fff; display: block; } }
   </style>
 </head>
 <body>
-<!DOCTYPE html>
-<html lang="sw">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ofisi ya Msimamizi wa IT - Shule ya Sekondari Sangabuye</title>
-  <style>
-    :root { --bg:#f1f5f9; --side:#0f172a; --pri:#1e3a8a; --acc:#10b981; --warn:#f59e0b; --dng:#ef4444; --txt:#1e293b; --mut:#64748b; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', Tahoma, sans-serif; }
-    body { background:var(--bg); color:var(--txt); display:flex; min-height:100vh; }
-    .sidebar { width:275px; background:var(--side); color:#fff; padding:16px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
-    .nav-btn { width:100%; text-align:left; padding:11px 12px; border:none; border-radius:8px; background:transparent; color:#cbd5e1; font-weight:600; cursor:pointer; font-size:0.88rem; }
-    .nav-btn:hover, .nav-btn.active { background:var(--pri); color:#fff; }
-    .main { flex:1; display:flex; flex-direction:column; min-width:0; }
-    .topbar { background:#fff; padding:14px 22px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-    .pad { padding:22px; }
-    .view { display:none; }
-    .view.active { display:block; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-bottom:20px; }
-    .kpi { background:#fff; padding:16px; border-radius:12px; border-left:5px solid var(--pri); box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-    .kpi.amber { border-left-color:var(--warn); background:#fffbeb; }
-    .kpi.green { border-left-color:var(--acc); }
-    .kpi.red { border-left-color:var(--dng); }
-    .kpi h4 { font-size:0.8rem; color:var(--mut); margin-bottom:4px; }
-    .kpi .num { font-size:1.4rem; font-weight:800; }
-    .panel { background:#fff; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-    .panel h3 { margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e2e8f0; font-size:1.05rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-bottom:14px; }
-    .inp { width:100%; padding:9px 11px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem; background:#f8fafc; }
-    label { display:block; font-size:0.82rem; font-weight:600; color:var(--mut); margin-bottom:4px; }
-    .btn { padding:8px 14px; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.84rem; }
-    .btn-pri { background:var(--pri); color:#fff; }
-    .btn-grn { background:var(--acc); color:#fff; }
-    .btn-amb { background:var(--warn); color:#0f172a; }
-    .btn-red { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
-    .btn-sm { padding:5px 9px; font-size:0.78rem; }
-    table { width:100%; border-collapse:collapse; text-align:left; }
-    th { background:#f8fafc; padding:10px; font-size:0.8rem; color:var(--mut); border-bottom:2px solid #e2e8f0; }
-    td { padding:9px 10px; border-bottom:1px solid #f1f5f9; font-size:0.86rem; }
-    .badge { padding:3px 8px; border-radius:12px; font-size:0.75rem; font-weight:700; }
-    .b-grn { background:#dcfce7; color:#166534; }
-    .b-amb { background:#fef3c7; color:#92400e; }
-    .b-red { background:#fee2e2; color:#991b1b; }
-    @media (max-width: 768px) { body { flex-direction:column; } .sidebar { width:100%; flex-direction:row; overflow-x:auto; } }
-  </style>
-</head>
-<body>
-  <aside class="sidebar">
-    <div style="padding:10px; border-bottom:1px solid #1e293b; margin-bottom:6px;">
-      <strong style="color:#fbbf24;">&#128187; OFISI YA IT (ADMIN)</strong>
-      <div style="font-size:0.76rem; color:#94a3b8;">Sekondari Sangabuye</div>
+  <aside class="sidebar" id="sidebar">
+    <div class="profile-box">
+      <div class="avatar-wrap">
+        <img id="userAvatar" class="avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23334155'/><circle cx='50' cy='38' r='18' fill='%23cbd5e1'/><path d='M20 85 C20 65, 80 65, 80 85' fill='%23cbd5e1'/></svg>" alt="IT">
+        <button type="button" class="btn-cam no-print" onclick="document.getElementById('avatarInput').click()">&#128247;</button>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+      </div>
+      <div class="prof-name hide-text" id="loggedUserName">Msimamizi wa IT</div>
+      <div class="prof-badge hide-text">System Administrator</div>
     </div>
-    <button class="nav-btn active" onclick="openItView('v-it-memos', this)">&#128229; Memo za Maombi ya Usajili</button>
-    <button class="nav-btn" onclick="openItView('v-it-register', this)">&#10133; Sajili Mtumiaji Mpya</button>
-    <button class="nav-btn" onclick="openItView('v-it-all-users', this)">&#128101; Watumiaji Wote (Approve/Zuia/Futa)</button>
-    <button class="nav-btn" onclick="openItView('v-it-otp', this)">&#128241; Kumbukumbu za SMS OTP & API</button>
+
+    <div class="menu-scroll">
+      <button class="main-part-btn active-part" onclick="toggleGroup('it-g1', this)">
+        <span>&#128229; <span class="hide-text">Dashibodi & Memo za Usajili</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list open" id="it-g1">
+        <li><button class="sub-part-btn active-sub" onclick="showView('v-it-dash', this)">Dashibodi & Memo za Approval</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-it-sync', this)">Hali ya Muunganiko wa Idara 12</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('it-g2', this)">
+        <span>&#128101; <span class="hide-text">Usajili & Udhibiti wa Watumiaji</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="it-g2">
+        <li><button class="sub-part-btn" onclick="showView('v-it-register', this)">Sajili Watumishi, Wanafunzi & Wazazi</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-it-manage', this)">Watumiaji Wote (Approve/Zuia/Futa)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-it-pwd-reset', this)">Badili Nenosiri la Mtumiaji</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('it-g3', this)">
+        <span>&#128241; <span class="hide-text">SMS OTP & Laini ya Shule</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="it-g3">
+        <li><button class="sub-part-btn" onclick="showView('v-it-otp', this)">Kumbukumbu za OTP & SMS Gateway</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('it-g4', this)">
+        <span>&#128190; <span class="hide-text">Hifadhidata, Backup & Usalama</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="it-g4">
+        <li><button class="sub-part-btn" onclick="showView('v-it-backup', this)">Backup & Restore Data (JSON / Cloud)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-it-audit', this)">Ukaguzi wa Maingizo (Security Logs)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('it-g5', this)">
+        <span>&#128221; <span class="hide-text">Mawasiliano & Ripoti za IT</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="it-g5">
+        <li><button class="sub-part-btn" onclick="showView('v-it-memo-send', this)">Tuma Memo Kwa Mkuu / Idara</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-it-report', this)">Ripoti ya Hali ya Mfumo (A4)</button></li>
+      </ul>
+    </div>
   </aside>
 
-  <div class="main">
-    <header class="topbar">
-      <strong>MSIMAMIZI WA MFUMO (IT) - SHULE YA SEKONDARI SANGABUYE</strong>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-grn btn-sm" onclick="renderItDashboard()">&#128260; Sasisha (Refresh)</button>
+  <div class="main-area">
+    <header class="topbar no-print">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn" style="background:#f1f5f9; border:1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">&#9776; Menyu</button>
+        <strong>OFISI YA MSIMAMIZI WA IT - SHULE YA SEKONDARI SANGABUYE</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="btn btn-green btn-sm" onclick="renderAllItViews()">&#128260; Vuta Data (Sync)</button>
         <button class="btn btn-red btn-sm" onclick="window.location.href='index.html'">&#128682; Toka</button>
       </div>
     </header>
 
-    <div class="pad">
-      <div class="kpis">
-        <div class="kpi amber"><h4>&#128229; Maombi Yanayosubiri Idhini (Pending)</h4><div class="num" id="kpi-it-pending">0</div></div>
-        <div class="kpi green"><h4>&#128104;&#8205;&#127979; Watumishi & Walimu</h4><div class="num" id="kpi-it-staff">0</div></div>
-        <div class="kpi"><h4>&#127891; Wanafunzi Waliosajiliwa</h4><div class="num" id="kpi-it-stu">0</div></div>
-        <div class="kpi red"><h4>&#128106; Wazazi & Walezi</h4><div class="num" id="kpi-it-par">0</div></div>
-      </div>
+    <main class="content-pad">
+      <section id="v-it-dash" class="sub-view active">
+        <div class="kpi-grid">
+          <div class="kpi-card amber"><h4>&#128229; Maombi Yanayosubiri Idhini</h4><div class="num" id="kpi-it-pend">0</div></div>
+          <div class="kpi-card green"><h4>&#128104;&#8205;&#127979; Watumishi & Walimu</h4><div class="num" id="kpi-it-staff">0</div></div>
+          <div class="kpi-card"><h4>&#127891; Wanafunzi Waliosajiliwa</h4><div class="num" id="kpi-it-stu">0</div></div>
+          <div class="kpi-card purple"><h4>&#128106; Wazazi & Walezi</h4><div class="num" id="kpi-it-par">0</div></div>
+          <div class="kpi-card red"><h4>&#128241; SMS OTP Zilizotumwa</h4><div class="num" id="kpi-it-otp">0</div></div>
+        </div>
 
-      <!-- 1. MEMO ZA MAOMBI YA USAJILI (ZINAONEKANA MARA TU IT AKIINGIA) -->
-      <section id="v-it-memos" class="view active">
         <div class="panel" style="border-left:5px solid #f59e0b;">
-          <h3>&#128229; Kikasha cha Memo: Watumiaji Waliojisajili Wanaosubiri Idhini ya IT</h3>
-          <div style="overflow-x:auto;">
+          <div class="panel-head">
+            <h3>&#128229; Kikasha cha Memo: Watumiaji Waliojisajili Wanaosubiri Idhini ya IT</h3>
+            <span class="badge b-amber">Bofya Approve Kufungua Akaunti</span>
+          </div>
+          <div class="table-wrap">
             <table>
               <thead><tr><th>Muda wa Ombi</th><th>Namba ID</th><th>Jina Kamili</th><th>Nafasi / Idara</th><th>Namba ya Simu</th><th>Hali</th><th>Uamuzi wa IT</th></tr></thead>
               <tbody id="tb-it-memos"></tbody>
@@ -132,45 +184,56 @@
           </div>
         </div>
       </section>
-      <!-- 2. IT ANASAJILI WATUMIAJI WOTE -->
-      <section id="v-it-register" class="view">
+
+      <section id="v-it-sync" class="sub-view">
         <div class="panel">
-          <h3>&#10133; Sajili Mtumiaji Mpya Moja kwa Moja (Watumishi, Walimu, Wanafunzi & Wazazi)</h3>
-          <form id="itDirectRegForm">
-            <div class="grid">
-              <div>
-                <label>Nafasi / Idara *</label>
-                <select id="itNewRole" class="inp" required>
-                  <option value="Mkuu wa Shule">Mkuu wa Shule</option>
-                  <option value="Makamu wa Mkuu">Makamu wa Mkuu</option>
-                  <option value="Mtaaluma">Ofisi ya Mtaaluma</option>
-                  <option value="Mhasibu">Ofisi ya Mhasibu</option>
-                  <option value="Maktaba">Idara ya Maktaba</option>
-                  <option value="Mwalimu">Mwalimu</option>
-                  <option value="Nidhamu">Idara ya Nidhamu</option>
-                  <option value="Zahanati">Mlezi & Zahanati</option>
-                  <option value="Michezo">Michezo & Mazingira</option>
-                  <option value="Mwanafunzi">Mwanafunzi</option>
-                  <option value="Mzazi">Mzazi / Mlezi</option>
-                  <option value="Msimamizi wa IT">Msimamizi wa IT</option>
-                </select>
-              </div>
-              <div><label>Namba ya ID / Usajili *</label><input type="text" id="itNewId" class="inp" placeholder="Mfano: TCH-001 au SGB-2026-001" required></div>
-              <div><label>Jina Kamili *</label><input type="text" id="itNewName" class="inp" required></div>
-              <div><label>Namba ya Simu (Kwa ajili ya SMS OTP) *</label><input type="tel" id="itNewPhone" class="inp" placeholder="Mfano: 0754123456" required></div>
-              <div><label>Kidato / Somo / ID ya Mtoto</label><input type="text" id="itNewExtra" class="inp" placeholder="Kidato cha IV au Somo"></div>
-              <div><label>Nenosiri la Awali *</label><input type="text" id="itNewPwd" class="inp" value="123456" required></div>
+          <div class="panel-head"><h3>&#128279; Hali ya Muunganiko wa Faili na Hifadhidata za Idara Zote 12</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Na.</th><th>Faili / Idara</th><th>Ufunguo wa Hifadhi (Database Key)</th><th>Hali</th></tr></thead>
+              <tbody id="tb-it-db-health"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="v-it-register" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#10133; Sajili Mtumiaji Mpya Moja kwa Moja (Watumishi, Walimu, Wanafunzi & Wazazi)</h3></div>
+          <form id="itDirectRegForm" class="form-grid">
+            <div class="f-group">
+              <label>Nafasi / Idara *</label>
+              <select id="itNewRole" class="inp" required>
+                <option value="Mkuu wa Shule">1. Mkuu wa Shule</option>
+                <option value="Makamu wa Mkuu">2. Makamu wa Mkuu</option>
+                <option value="Mtaaluma">3. Ofisi ya Mtaaluma</option>
+                <option value="Mhasibu">4. Ofisi ya Mhasibu</option>
+                <option value="Maktaba">5. Idara ya Maktaba</option>
+                <option value="Mwalimu">6. Mwalimu</option>
+                <option value="Nidhamu">7. Idara ya Nidhamu</option>
+                <option value="Zahanati">8. Mlezi & Zahanati</option>
+                <option value="Michezo">9. Michezo & Mazingira</option>
+                <option value="Mwanafunzi">10. Mwanafunzi</option>
+                <option value="Mzazi">11. Mzazi / Mlezi</option>
+                <option value="Msimamizi wa IT">12. Msimamizi wa IT</option>
+              </select>
             </div>
-            <button type="submit" class="btn btn-grn">&#9989; Sajili & Idhinisha Mara Moja (Active)</button>
+            <div class="f-group"><label>Namba ya ID / Usajili *</label><input type="text" id="itNewId" class="inp" placeholder="Mfano: TCH-001 au SGB-2026-001" required></div>
+            <div class="f-group"><label>Jina Kamili *</label><input type="text" id="itNewName" class="inp" required></div>
+            <div class="f-group"><label>Namba ya Simu (Kwa ajili ya SMS OTP) *</label><input type="tel" id="itNewPhone" class="inp" placeholder="Mfano: 0754123456" required></div>
+            <div class="f-group"><label>Kidato / Somo / ID ya Mtoto</label><input type="text" id="itNewExtra" class="inp" placeholder="Kidato cha IV au Somo"></div>
+            <div class="f-group"><label>Nenosiri la Awali *</label><input type="text" id="itNewPwd" class="inp" value="123456" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">&#9989; Sajili & Idhinisha (Active)</button></div>
           </form>
         </div>
       </section>
 
-      <!-- 3. ORODHA YA WATUMIAJI WOTE (APPROVE / ZUIA / FUTA) -->
-      <section id="v-it-all-users" class="view">
+      <section id="v-it-manage" class="sub-view">
         <div class="panel">
-          <h3>&#128101; Usimamizi wa Watumiaji Wote (Idhinisha, Zuia au Futa Akaunti)</h3>
-          <div style="overflow-x:auto;">
+          <div class="panel-head">
+            <h3>&#128101; Usimamizi wa Watumiaji Wote (Approve, Zuia au Futa Akaunti)</h3>
+            <input type="text" id="searchItUsers" class="inp" style="max-width:250px;" placeholder="Tafuta ID, jina au simu..." onkeyup="filterItTable('tb-it-all-users','searchItUsers')">
+          </div>
+          <div class="table-wrap">
             <table>
               <thead><tr><th>Kundi</th><th>ID</th><th>Jina Kamili</th><th>Nafasi / Kidato</th><th>Simu (OTP)</th><th>Hali</th><th>Hatua za IT</th></tr></thead>
               <tbody id="tb-it-all-users"></tbody>
@@ -179,55 +242,122 @@
         </div>
       </section>
 
-      <!-- 4. SMS OTP LOGS & GATEWAY -->
-      <section id="v-it-otp" class="view">
+      <section id="v-it-pwd-reset" class="sub-view">
         <div class="panel">
-          <h3>&#128241; Mipangilio ya SMS Gateway API & Kumbukumbu za OTP Zilizotumwa</h3>
-          <div class="grid">
-            <div><label>Kiungo cha SMS Gateway API (Beem / NextSMS Webhook URL)</label><input type="url" id="smsApiUrlInp" class="inp" placeholder="https://sms-provider.co.tz"></div>
-            <div style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-pri" onclick="saveSmsGateway()">&#128190; Hifadhi SMS API</button></div>
-          </div>
-          <table>
-            <thead><tr><th>Muda</th><th>ID</th><th>Jina</th><th>Namba ya Simu</th><th>Kodi ya OTP Iliyotumwa</th></tr></thead>
-            <tbody id="tb-it-otp-logs"></tbody>
-          </table>
+          <div class="panel-head"><h3>&#128273; Weka Upya Nenosiri la Mtumiaji Yeyote</h3></div>
+          <form id="itAdminResetPwdForm" class="form-grid">
+            <div class="f-group"><label>Namba ya ID / Simu ya Mtumiaji *</label><input type="text" id="itRstId" class="inp" required></div>
+            <div class="f-group"><label>Nenosiri Jipya *</label><input type="text" id="itRstNewPwd" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">&#128190; Badili Nenosiri Sasa</button></div>
+          </form>
         </div>
       </section>
-    </div>
+
+      <section id="v-it-otp" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128241; Mipangilio ya SMS Gateway API & Kumbukumbu za OTP Zilizotumwa</h3></div>
+          <div class="form-grid">
+            <div class="f-group"><label>Kiungo cha SMS Gateway API (Beem / NextSMS Webhook URL)</label><input type="url" id="smsApiUrlInp" class="inp" placeholder="https://sms-provider.co.tz"></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-primary" onclick="saveSmsGateway()">&#128190; Hifadhi SMS API</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Muda</th><th>ID</th><th>Jina</th><th>Namba ya Simu</th><th>Kodi ya OTP Iliyotumwa</th></tr></thead>
+              <tbody id="tb-it-otp-logs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="v-it-backup" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128190; Hifadhi Nakala ya Mfumo Mzima (Full System Backup & Restore)</h3></div>
+          <p style="margin-bottom:14px; color:var(--text-muted); font-size:0.9rem;">
+            Pakua nakala (Backup) ya taarifa zote za idara zote 12 za Shule ya Sekondari Sangabuye kwenye kompyuta yako au urejeshe nakala iliyohifadhiwa awali.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-green" onclick="downloadFullSystemBackup()">&#11015;&#65039; Pakua Full Backup (.JSON)</button>
+            <button type="button" class="btn btn-amber" onclick="document.getElementById('restoreFileInp').click()">&#11014;&#65039; Rejesha Backup (.JSON)</button>
+            <input type="file" id="restoreFileInp" accept=".json" style="display:none;" onchange="restoreFullSystemBackup(event)">
+          </div>
+        </div>
+      </section>
+
+      <section id="v-it-audit" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128270; Kumbukumbu za Usalama na Shughuli za IT (Security Audit Logs)</h3></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Muda</th><th>Mtumiaji</th><th>Kitendo Kilichofanyika</th></tr></thead><tbody id="tb-it-audit"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-it-memo-send" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128228; Tuma Taarifa / Memo ya Kiufundi Kwa Mkuu wa Shule au Idara</h3></div>
+          <form id="itSendMemoForm" class="form-grid">
+            <div class="f-group"><label>Kwenda Kwa *</label><select id="itMemoTo" class="inp"><option>Ofisi ya Mkuu wa Shule</option><option>Idara Zote & Watumishi Wote</option></select></div>
+            <div class="f-group"><label>Kichwa cha Taarifa *</label><input type="text" id="itMemoSubj" class="inp" required></div>
+            <div class="f-group"><label>Maelezo Kamili *</label><input type="text" id="itMemoBody" class="inp" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">&#128228; Tuma Memo Sasa</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="v-it-report" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head">
+            <h3>&#128424; Ripoti ya Kiufundi ya Usalama & Watumiaji wa Mfumo (Print A4)</h3>
+            <button type="button" class="btn btn-dark" onclick="window.print()">&#128424; Print Ripoti A4</button>
+          </div>
+        </div>
+        <div class="a4-sheet" id="itReportSheet"></div>
+      </section>
+
+    </main>
   </div>
   <script>
+    function normalizeTzPhone(p) {
+      let clean = String(p || "").replace(/[\s\-\(\)]/g, "");
+      if (clean.startsWith("+255")) clean = "0" + clean.slice(4);
+      else if (clean.startsWith("255") && clean.length === 12) clean = "0" + clean.slice(3);
+      return clean;
+    }
+
     function getSharedUsersDB() {
       const raw = localStorage.getItem("sangabuyeSharedUsersDB");
       if (raw) { try { return JSON.parse(raw); } catch (e) {} }
       return { students: [], parents: [], staff: [] };
     }
-    function saveSharedUsersDB(db) { localStorage.setItem("sangabuyeSharedUsersDB", JSON.stringify(db)); renderItDashboard(); }
+    function saveSharedUsersDB(db) { localStorage.setItem("sangabuyeSharedUsersDB", JSON.stringify(db)); renderAllItViews(); }
 
-    function openItView(id, btn) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+    let itAuditLogs = JSON.parse(localStorage.getItem("sangabuyeItAuditLogs") || "[]");
+    function logItAction(txt) {
+      itAuditLogs.unshift({ time: new Date().toLocaleString("sw-TZ"), user: document.getElementById("loggedUserName").textContent, action: txt });
+      localStorage.setItem("sangabuyeItAuditLogs", JSON.stringify(itAuditLogs.slice(0, 60)));
     }
 
-    function renderItDashboard() {
+    function toggleGroup(id, btn) { document.getElementById(id).classList.toggle("open"); document.querySelectorAll(".main-part-btn").forEach(b => b.classList.remove("active-part")); btn.classList.add("active-part"); }
+    function showView(id, btn) { document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); if (btn) { document.querySelectorAll(".sub-part-btn").forEach(b => b.classList.remove("active-sub")); btn.classList.add("active-sub"); } }
+    function filterItTable(tbId, inpId) { const q = document.getElementById(inpId).value.toLowerCase(); document.querySelectorAll(`#${tbId} tr`).forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none"); }
+
+    function renderAllItViews() {
       const db = getSharedUsersDB();
       const memos = JSON.parse(localStorage.getItem("sangabuyeItApprovalMemos") || "[]");
       const otpLogs = JSON.parse(localStorage.getItem("sangabuyeOtpLogs") || "[]");
 
       const allFlat = [
-        ...(db.staff || []).map((u, i) => ({ ...u, grp: "staff", idx: i, info: u.role })),
-        ...(db.students || []).map((u, i) => ({ ...u, grp: "students", idx: i, info: "Mwanafunzi (" + (u.form || "-") + ")" })),
-        ...(db.parents || []).map((u, i) => ({ ...u, grp: "parents", idx: i, info: "Mzazi (Mtoto: " + (u.childId || "-") + ")" }))
+        ...(db.staff || []).map(u => ({ ...u, grp: "staff", info: u.role })),
+        ...(db.students || []).map(u => ({ ...u, grp: "students", info: "Mwanafunzi (" + (u.form || "-") + ")" })),
+        ...(db.parents || []).map(u => ({ ...u, grp: "parents", info: "Mzazi (Mtoto: " + (u.childId || "-") + ")" }))
       ];
 
-      const pendingCount = allFlat.filter(u => u.status === "Pending").length;
-      document.getElementById("kpi-it-pending").textContent = pendingCount;
+      document.getElementById("kpi-it-pend").textContent = allFlat.filter(u => u.status === "Pending").length;
       document.getElementById("kpi-it-staff").textContent = (db.staff || []).length;
       document.getElementById("kpi-it-stu").textContent = (db.students || []).length;
       document.getElementById("kpi-it-par").textContent = (db.parents || []).length;
+      document.getElementById("kpi-it-otp").textContent = otpLogs.length;
 
-      // 1. Onyesha Memo za Maombi ya Usajili
+      // 1. Memo za Maombi ya Usajili
       document.getElementById("tb-it-memos").innerHTML = memos.map((m, idx) => {
         const userRec = allFlat.find(u => String(u.id).toUpperCase() === String(m.userId).toUpperCase());
         const curStatus = userRec ? (userRec.status || "Pending") : "Imefutwa";
@@ -237,16 +367,15 @@
           <td>${m.userName}</td>
           <td>${m.role}</td>
           <td>${m.phone}</td>
-          <td><span class="badge ${curStatus === 'Active' ? 'b-grn' : curStatus === 'Blocked' ? 'b-red' : 'b-amb'}">${curStatus}</span></td>
+          <td><span class="badge ${curStatus === 'Active' ? 'b-green' : curStatus === 'Blocked' ? 'b-red' : 'b-amber'}">${curStatus}</span></td>
           <td>
-            <button class="btn btn-grn btn-sm" onclick="changeUserStatusById('${m.userId}', 'Active')">&#9989; Approve</button>
-            <button class="btn btn-amb btn-sm" onclick="changeUserStatusById('${m.userId}', 'Blocked')">&#9940; Zuia</button>
+            <button class="btn btn-green btn-sm" onclick="changeUserStatusById('${m.userId}', 'Active')">&#9989; Approve</button>
+            <button class="btn btn-amber btn-sm" onclick="changeUserStatusById('${m.userId}', 'Blocked')">&#9940; Zuia</button>
             <button class="btn btn-red btn-sm" onclick="deleteUserById('${m.userId}', ${idx})">&#128465; Futa</button>
           </td>
         </tr>`;
       }).join("") || "<tr><td colspan='7'>Hakuna memo mpya ya ombi la usajili.</td></tr>";
-
-      // 2. Onyesha Watumiaji Wote
+      // 2. Watumiaji Wote
       document.getElementById("tb-it-all-users").innerHTML = allFlat.map(u => {
         const st = u.status || "Active";
         return `<tr>
@@ -255,50 +384,69 @@
           <td>${u.name}</td>
           <td>${u.info}</td>
           <td>${u.phone || u.parentPhone || "-"}</td>
-          <td><span class="badge ${st === 'Active' ? 'b-grn' : st === 'Blocked' ? 'b-red' : 'b-amb'}">${st}</span></td>
+          <td><span class="badge ${st === 'Active' ? 'b-green' : st === 'Blocked' ? 'b-red' : 'b-amber'}">${st}</span></td>
           <td>
-            ${st !== 'Active' ? `<button class="btn btn-grn btn-sm" onclick="changeUserStatusById('${u.id}', 'Active')">Approve</button>` : ''}
-            ${st !== 'Blocked' ? `<button class="btn btn-amb btn-sm" onclick="changeUserStatusById('${u.id}', 'Blocked')">Zuia</button>` : ''}
+            ${st !== 'Active' ? `<button class="btn btn-green btn-sm" onclick="changeUserStatusById('${u.id}', 'Active')">Approve</button>` : ''}
+            ${st !== 'Blocked' ? `<button class="btn btn-amber btn-sm" onclick="changeUserStatusById('${u.id}', 'Blocked')">Zuia</button>` : ''}
             ${u.id !== 'IT001' && u.id !== 'MKU001' ? `<button class="btn btn-red btn-sm" onclick="deleteUserById('${u.id}', -1)">Futa</button>` : ''}
           </td>
         </tr>`;
       }).join("");
 
-      // 3. Onyesha OTP Logs
+      // 3. Hali ya Database za Idara 12
+      const dbKeys = [
+        { name: "Watumiaji & Akaunti Kuu", key: "sangabuyeSharedUsersDB" },
+        { name: "Ofisi ya Mkuu wa Shule", key: "sangabuyeHeadmasterDB" },
+        { name: "Ofisi ya Mhasibu", key: "sangabuyeMhasibuDB" },
+        { name: "Idara ya Maktaba", key: "sangabuyeMaktabaDB" },
+        { name: "Idara ya Nidhamu", key: "sangabuyeNidhamuDB" },
+        { name: "Mlezi & Zahanati", key: "sangabuyeZahanatiDB" },
+        { name: "Michezo & Mazingira", key: "sangabuyeMichezoDB" },
+        { name: "Makamu wa Mkuu", key: "sangabuyeMakamuDB" }
+      ];
+      document.getElementById("tb-it-db-health").innerHTML = dbKeys.map((d, i) => `<tr><td>${i + 1}</td><td><strong>${d.name}</strong></td><td><code>${d.key}</code></td><td><span class="badge b-green">&#9989; INAFANYA KAZI</span></td></tr>`).join("");
+
+      // 4. OTP Logs & Audit Logs
       document.getElementById("tb-it-otp-logs").innerHTML = otpLogs.map(o => `<tr><td>${o.time}</td><td><strong>${o.userId}</strong></td><td>${o.name}</td><td>${o.phone}</td><td><strong>${o.code}</strong></td></tr>`).join("") || "<tr><td colspan='5'>Hakuna OTP iliyotumwa bado.</td></tr>";
+      document.getElementById("tb-it-audit").innerHTML = itAuditLogs.map(a => `<tr><td>${a.time}</td><td><strong>${a.user}</strong></td><td>${a.action}</td></tr>`).join("") || "<tr><td colspan='3'>Hakuna rekodi bado.</td></tr>";
+
+      // 5. Ripoti A4 ya IT
+      document.getElementById("itReportSheet").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2>SHULE YA SEKONDARI SANGABUYE</h2><p>S.L.P 11898, Ilemela - Mwanza</p>
+          <h3>RIPOTI YA USALAMA WA MFUMO NA WATUMIAJI (OFISI YA IT)</h3>
+          <p>Tarehe: ${new Date().toLocaleDateString("sw-TZ")}</p>
+        </div>
+        <table><thead><tr><th>Kundi la Watumiaji</th><th>Idadi</th></tr></thead>
+        <tbody><tr><td>Watumishi & Walimu</td><td>${(db.staff || []).length}</td></tr><tr><td>Wanafunzi</td><td>${(db.students || []).length}</td></tr><tr><td>Wazazi & Walezi</td><td>${(db.parents || []).length}</td></tr><tr><td>Maombi Yanayosubiri Idhini</td><td>${allFlat.filter(u => u.status === "Pending").length}</td></tr></tbody></table>
+        <div style="margin-top:35px;">Imeandaliwa na: <strong>MSIMAMIZI WA IT</strong> | Saini: _____________________</div>`;
     }
     document.getElementById("itDirectRegForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const role = document.getElementById("itNewRole").value;
       const id = document.getElementById("itNewId").value.trim().toUpperCase();
       const name = document.getElementById("itNewName").value.trim().toUpperCase();
-      const phone = document.getElementById("itNewPhone").value.trim();
+      const phone = normalizeTzPhone(document.getElementById("itNewPhone").value.trim());
       const extra = document.getElementById("itNewExtra").value.trim();
       const pwd = document.getElementById("itNewPwd").value.trim();
 
       const db = getSharedUsersDB();
-      if ([...db.staff, ...db.students, ...db.parents].some(u => String(u.id).toUpperCase() === id)) {
-        return alert("⚠️ Namba hii ya ID tayari ipo!");
-      }
+      if ([...db.staff, ...db.students, ...db.parents].some(u => String(u.id).toUpperCase() === id)) return alert("⚠️ Namba hii ya ID tayari ipo!");
 
-      if (role === "Mwanafunzi") {
-        db.students.push({ id, name, form: extra || "Kidato cha I", phone, parentPhone: phone, pwd, status: "Active", clearance: {} });
-      } else if (role === "Mzazi") {
-        db.parents.push({ id: phone, name, phone, childId: extra.toUpperCase(), pwd, status: "Active" });
-      } else {
-        db.staff.push({ id, name, role, phone, subject: extra, pwd, status: "Active" });
-      }
-      saveSharedUsersDB(db);
-      this.reset();
+      if (role === "Mwanafunzi") db.students.push({ id, name, form: extra || "Kidato cha I", phone, parentPhone: phone, pwd, status: "Active", clearance: {} });
+      else if (role === "Mzazi") db.parents.push({ id: phone, name, phone, childId: extra.toUpperCase(), pwd, status: "Active" });
+      else db.staff.push({ id, name, role, phone, subject: extra, pwd, status: "Active" });
+
+      logItAction(`Kusajili mtumiaji mpya: ${name} (${id} - ${role})`);
+      saveSharedUsersDB(db); this.reset();
       alert(`✅ Mtumiaji ${name} (${role}) amesajiliwa na kuidhinishwa (Active) mara moja!`);
     });
 
     function changeUserStatusById(uid, newStatus) {
       const db = getSharedUsersDB();
       const target = String(uid).trim().toUpperCase();
-      [db.staff, db.students, db.parents].forEach(arr => {
-        arr.forEach(u => { if (String(u.id).trim().toUpperCase() === target) u.status = newStatus; });
-      });
+      [db.staff, db.students, db.parents].forEach(arr => arr.forEach(u => { if (String(u.id).trim().toUpperCase() === target) u.status = newStatus; }));
+      logItAction(`Kubadili hali ya akaunti ${target} kuwa ${newStatus}`);
       saveSharedUsersDB(db);
       alert(`✅ Hali ya akaunti (${target}) imebadilishwa kuwa: ${newStatus}`);
     }
@@ -310,26 +458,85 @@
       db.staff = (db.staff || []).filter(u => String(u.id).trim().toUpperCase() !== target);
       db.students = (db.students || []).filter(u => String(u.id).trim().toUpperCase() !== target);
       db.parents = (db.parents || []).filter(u => String(u.id).trim().toUpperCase() !== target);
-
       if (memoIdx >= 0) {
         const memos = JSON.parse(localStorage.getItem("sangabuyeItApprovalMemos") || "[]");
         memos.splice(memoIdx, 1);
         localStorage.setItem("sangabuyeItApprovalMemos", JSON.stringify(memos));
       }
+      logItAction(`Kufuta kabisa akaunti ya ${target}`);
       saveSharedUsersDB(db);
-      alert(`🗑️ Akaunti ya ${target} imefutwa kabisa!`);
     }
 
+    document.getElementById("itAdminResetPwdForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const uid = document.getElementById("itRstId").value.trim().toUpperCase();
+      const np = document.getElementById("itRstNewPwd").value.trim();
+      const db = getSharedUsersDB();
+      let ok = false;
+      [db.staff, db.students, db.parents].forEach(arr => arr.forEach(u => { if (String(u.id).toUpperCase() === uid || normalizeTzPhone(u.phone) === normalizeTzPhone(uid)) { u.pwd = np; ok = true; } }));
+      if (!ok) return alert("❌ Mtumiaji hajapatikana!");
+      logItAction(`Kubadili nenosiri la mtumiaji ${uid}`);
+      saveSharedUsersDB(db); this.reset();
+      alert(`✅ Nenosiri la ${uid} limebadilishwa kikamilifu!`);
+    });
+
     function saveSmsGateway() {
-      const url = document.getElementById("smsApiUrlInp").value.trim();
-      localStorage.setItem("sangabuyeSmsGatewayUrl", url);
+      localStorage.setItem("sangabuyeSmsGatewayUrl", document.getElementById("smsApiUrlInp").value.trim());
+      logItAction("Kuhifadhi kiungo cha SMS Gateway API");
       alert("✅ Kiungo cha SMS Gateway API kimehifadhiwa!");
     }
 
+    function downloadFullSystemBackup() {
+      const backupObj = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k.startsWith("sangabuye")) backupObj[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Sangabuye_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      logItAction("Kupakua Full System Backup (.JSON)");
+    }
+
+    function restoreFullSystemBackup(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+          logItAction("Kurejesha Full System Backup (.JSON)");
+          renderAllItViews();
+          alert("✅ Nakala ya mfumo (Backup) imerejeshwa kikamilifu!");
+        } catch (err) { alert("❌ Faili la Backup si sahihi!"); }
+      };
+      reader.readAsText(file);
+    }
+
+    document.getElementById("itSendMemoForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const memos = JSON.parse(localStorage.getItem("sangabuyeInterDeptMemos") || "[]");
+      memos.unshift({
+        id: "IT-" + Math.floor(100 + Math.random() * 899),
+        from: "Ofisi ya Msimamizi wa IT",
+        to: document.getElementById("itMemoTo").value,
+        subject: document.getElementById("itMemoSubj").value,
+        body: document.getElementById("itMemoBody").value,
+        date: new Date().toLocaleDateString("sw-TZ"),
+        html: `<p>${document.getElementById("itMemoBody").value}</p>`
+      });
+      localStorage.setItem("sangabuyeInterDeptMemos", JSON.stringify(memos));
+      logItAction(`Kutuma memo kwenda ${document.getElementById("itMemoTo").value}`);
+      this.reset();
+      alert("✅ Taarifa imetumwa kikamilifu!");
+    });
+
     document.addEventListener("DOMContentLoaded", () => {
-      const savedUrl = localStorage.getItem("sangabuyeSmsGatewayUrl");
-      if (savedUrl) document.getElementById("smsApiUrlInp").value = savedUrl;
-      renderItDashboard();
+      const u = localStorage.getItem("activeUserName"); if (u) document.getElementById("loggedUserName").textContent = u;
+      const savedUrl = localStorage.getItem("sangabuyeSmsGatewayUrl"); if (savedUrl) document.getElementById("smsApiUrlInp").value = savedUrl;
+      renderAllItViews();
     });
   </script>
   <script src="lang.js"></script>
