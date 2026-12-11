@@ -1967,6 +1967,17 @@ function refreshAll() {
 window.addEventListener('DOMContentLoaded', () => {
   refreshAll();
 });
+  // Bandika kabla ya </script> ya mhasibu.html ukihitaji kuhifadhi nakala ya faili la kompyuta
+function exportAccountsBackup() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(DB, null, 2));
+  const dlAnchor = document.createElement('a');
+  dlAnchor.setAttribute("href", dataStr);
+  dlAnchor.setAttribute("download", "Nyamanoro_Accounts_Backup_" + new Date().toISOString().slice(0, 10) + ".json");
+  document.body.appendChild(dlAnchor);
+  dlAnchor.click();
+  dlAnchor.remove();
+}
+
 </script>
 </body>
 </html>
