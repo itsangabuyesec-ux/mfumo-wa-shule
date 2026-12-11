@@ -82,7 +82,7 @@
     .btn-amber { background: var(--warning); color: #0f172a; }
     .helper-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.83rem; }
     .link-btn { background: none; border: none; color: var(--primary-light); font-weight: 600; cursor: pointer; text-decoration: underline; }
-    .otp-banner { background: #eff6ff; border: 1.5px dashed #2563eb; padding: 11px; border-radius: 8px; margin-top: 12px; font-size: 0.84rem; color: #1e3a8a; }
+    .otp-banner { background: #eff6ff; border: 1.5px dashed #2563eb; padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 0.84rem; color: #1e3a8a; line-height: 1.55; }
     .footer-bar { text-align: center; padding: 14px; color: #cbd5e1; font-size: 0.8rem; background: rgba(15, 23, 42, 0.8); }
     @media (max-width: 820px) { .auth-wrapper, .grid-2 { grid-template-columns: 1fr; } }
   </style>
@@ -97,7 +97,7 @@
       </div>
     </div>
     <div style="display:flex; gap:8px;">
-      <span class="nav-pill" style="background:rgba(16,185,129,0.25); border-color:#10b981;">&#128274; SMS OTP & Auto-Role</span>
+      <span class="nav-pill" id="deviceDetectPill" style="background:rgba(16,185,129,0.25); border-color:#10b981;">&#128274; Smart OTP Ready</span>
       <button type="button" class="nav-pill" onclick="openHelpModal()">&#10067; Mwongozo</button>
     </div>
   </header>
@@ -119,15 +119,13 @@
             <span class="d-tag">Mzazi</span><span class="d-tag">Msimamizi wa IT</span>
           </div>
         </div>
-        <div class="notice-box">
-          <strong>&#128241; Umesahau Nenosiri?</strong> Tumia namba yako ya simu iliyosajiliwa kupokea <strong>OTP</strong>, kisha ingia nayo kwenye ukurasa wa Login ili kuweka nenosiri jipya.
-        </div>
+        <div class="notice-box" id="liveSchoolNotice" style="display:none;"></div>
       </div>
       <div class="form-side">
         <div class="tabs-bar">
           <button type="button" class="tab-btn active" onclick="switchAuthTab('tab-login', this)">&#128274; Ingia Mfumo</button>
           <button type="button" class="tab-btn" onclick="switchAuthTab('tab-self-reg', this)">&#128221; Jisajili (Omba Akaunti)</button>
-          <button type="button" class="tab-btn" onclick="switchAuthTab('tab-otp-request', this)">&#128241; Pata OTP (SMS)</button>
+          <button type="button" class="tab-btn" onclick="switchAuthTab('tab-otp-request', this)">&#128241; Pata OTP (SMS/WA)</button>
         </div>
 
         <!-- 1. PANELI YA LOGIN (BILA KUCHAGUA NAFASI) -->
@@ -149,7 +147,7 @@
               <label style="display:flex; align-items:center; gap:5px; color:var(--text-muted); cursor:pointer;">
                 <input type="checkbox" id="rememberMe" checked> Nikumbuke
               </label>
-              <button type="button" class="link-btn" onclick="switchAuthTab('tab-otp-request', document.querySelectorAll('.tab-btn')[2])">Umesahau Nenosiri? Tuma OTP</button>
+              <button type="button" class="link-btn" onclick="switchAuthTab('tab-otp-request', document.querySelectorAll('.tab-btn')[2])">Umesahau Nenosiri? Pata OTP</button>
             </div>
           </form>
 
@@ -220,15 +218,15 @@
         </div>
         <!-- 3. PANELI YA KUTAMBUA NAMBA YA SIMU NA KUTUMA OTP -->
         <div id="tab-otp-request" class="auth-panel">
-          <h3 style="margin-bottom:8px; color:var(--primary); font-size:1rem;">&#128241; Pata Kodi ya OTP Kwenye Simu Yako</h3>
+          <h3 style="margin-bottom:8px; color:var(--primary); font-size:1rem;">&#128241; Pata Kodi ya OTP (Laini ya Simu / WhatsApp)</h3>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-            Ingiza <strong>Namba yako ya Simu iliyosajiliwa kwenye mfumo</strong>. Mfumo utaitambua akaunti yako na kutuma kodi ya <strong>OTP</strong> kwenye simu hiyo.
+            Ingiza <strong>Namba yako ya Simu iliyosajiliwa</strong>. Kwenye <strong>Simu</strong> itatumwa moja kwa moja kupitia laini ya simu (SMS), na kwenye <strong>Kompyuta (PC)</strong> itafunguka WhatsApp papo hapo.
           </p>
           <div class="f-group">
             <label>Namba ya Simu Iliyosajiliwa *</label>
             <input type="tel" id="otpPhoneLookup" class="inp" placeholder="Mfano: 0754123456">
           </div>
-          <button type="button" class="btn-submit btn-amber" onclick="recognizePhoneAndSendOtp()">&#128172; Tambua Namba & Tuma OTP (SMS)</button>
+          <button type="button" class="btn-submit btn-amber" onclick="recognizePhoneAndSendOtp()">&#128172; Tambua Namba & Tuma OTP Sasa</button>
           <div id="otpResultBanner" class="otp-banner" style="display:none;"></div>
         </div>
 
@@ -255,6 +253,15 @@
       "Mzazi": "mzazi.html",
       "Msimamizi wa IT": "it.html"
     };
+    function isMobileDevice() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+
+    function getLast9Digits(p) {
+      const digits = String(p || "").replace(/\D/g, "");
+      return digits.length >= 9 ? digits.slice(-9) : digits;
+    }
+
     function getSharedUsersDB() {
       let db = { students: [], parents: [], staff: [] };
       const raw = localStorage.getItem("sangabuyeSharedUsersDB");
@@ -287,6 +294,29 @@
       saveSharedUsersDB(getSharedUsersDB());
       const savedId = localStorage.getItem("rememberedUserId");
       if (savedId) document.getElementById("loginUserId").value = savedId;
+
+      const devPill = document.getElementById("deviceDetectPill");
+      if (devPill) {
+        devPill.innerHTML = isMobileDevice() ? "&#128241; Kifaa: Simu (SIM SMS OTP)" : "&#128187; Kifaa: PC (WhatsApp/SMS OTP)";
+      }
+
+      const itAnnouncement = (localStorage.getItem("sangabuyeItAnnouncement") || "").trim();
+      const noticeBox = document.getElementById("liveSchoolNotice");
+      if (noticeBox) {
+        if (itAnnouncement) {
+          noticeBox.style.display = "block";
+          noticeBox.innerHTML = `<strong>&#128226; TANGAZO LA SHULE / IT:</strong> ${itAnnouncement}`;
+        } else {
+          noticeBox.style.display = "none";
+        }
+      }
+
+      if (localStorage.getItem("sangabuyeMaintenanceMode") === "ON") {
+        const banner = document.createElement("div");
+        banner.style.cssText = "background:#ef4444; color:#fff; text-align:center; padding:10px; font-weight:700; font-size:0.88rem;";
+        banner.innerHTML = "&#128679; MFUMO UPO KWENYE MATENGENEZO YA KIUFUNDI (MAINTENANCE MODE) — Ni Mkuu wa Shule na IT pekee wanaweza kuingia.";
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
     });
 
     function switchAuthTab(panelId, btn) {
@@ -313,35 +343,46 @@
     }
 
     function openHelpModal() {
-      alert("MWONGOZO:\n1. Ingiza ID au Simu na Nenosiri lako tu; mfumo utatambua nafasi yako kiotomatiki.\n2. Ukijisajili mwenyewe, ombi lako linatumwa kwa IT (Memo) ili liidhinishwe.\n3. Ukisahau nenosiri, weka namba yako ya simu kupokea OTP, ingia nayo kisha weka nenosiri jipya.");
+      alert("MWONGOZO:\n1. Ingiza ID au Simu na Nenosiri lako tu; mfumo utatambua nafasi yako kiotomatiki.\n2. Ukijisajili mwenyewe, ombi lako linatumwa kwa IT (Memo) ili liidhinishwe.\n3. Ukisahau nenosiri, weka namba yako ya simu kupokea OTP (kwa SIM SMS kwenye simu au WhatsApp kwenye PC), ingia nayo kisha weka nenosiri jipya.");
     }
     let pendingOtpUserAccount = null;
 
     document.getElementById("loginForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const uid = document.getElementById("loginUserId").value.trim().toUpperCase();
+      const rawUid = document.getElementById("loginUserId").value.trim().toUpperCase();
+      const uid9 = getLast9Digits(rawUid);
       const pwd = document.getElementById("loginPassword").value.trim();
       const db = getSharedUsersDB();
 
-      // Tafuta mtumiaji katika makundi yote 3 bila kuhitaji achague nafasi
+      const matchUser = (u) => {
+        if (String(u.id).trim().toUpperCase() === rawUid) return true;
+        if (uid9.length === 9 && (getLast9Digits(u.phone) === uid9 || getLast9Digits(u.parentPhone) === uid9)) return true;
+        return false;
+      };
+
       let matchedUser = null;
       let detectedRole = null;
 
-      const staffMatch = db.staff.find(s => String(s.id).trim().toUpperCase() === uid || String(s.phone || "").trim() === uid);
+      const staffMatch = db.staff.find(matchUser);
       if (staffMatch) { matchedUser = staffMatch; detectedRole = staffMatch.role; }
 
       if (!matchedUser) {
-        const stuMatch = db.students.find(s => String(s.id).trim().toUpperCase() === uid || String(s.phone || "").trim() === uid);
+        const stuMatch = db.students.find(matchUser);
         if (stuMatch) { matchedUser = stuMatch; detectedRole = "Mwanafunzi"; }
       }
 
       if (!matchedUser) {
-        const parMatch = db.parents.find(p => String(p.phone || "").trim() === uid || String(p.id).trim().toUpperCase() === uid);
+        const parMatch = db.parents.find(matchUser);
         if (parMatch) { matchedUser = parMatch; detectedRole = "Mzazi"; }
       }
 
       if (!matchedUser) {
         alert("❌ Hatujatambua ID au Namba ya Simu hiyo kwenye mfumo!");
+        return;
+      }
+
+      if (localStorage.getItem("sangabuyeMaintenanceMode") === "ON" && detectedRole !== "Msimamizi wa IT" && detectedRole !== "Mkuu wa Shule") {
+        alert("🚧 Samahani, mfumo upo kwenye matengenezo ya kiufundi kwa sasa. Jaribu tena baadae.");
         return;
       }
 
@@ -355,7 +396,6 @@
         return;
       }
 
-      // 1. Kagua kama ameingia kwa kutumia SMS OTP
       if (matchedUser.tempOtp && matchedUser.tempOtp === pwd && Date.now() < (matchedUser.otpExpires || 0)) {
         pendingOtpUserAccount = { id: matchedUser.id, role: detectedRole, name: matchedUser.name };
         document.getElementById("forceChangePwdBox").style.display = "block";
@@ -363,17 +403,16 @@
         return;
       }
 
-      // 2. Kagua nenosiri lake la kawaida
       if (String(matchedUser.pwd || "123456").trim() !== pwd) {
         alert("❌ Nenosiri au Kodi ya OTP si sahihi!");
         return;
       }
 
       if (document.getElementById("rememberMe").checked) {
-        localStorage.setItem("rememberedUserId", uid);
+        localStorage.setItem("rememberedUserId", rawUid);
       }
 
-      localStorage.setItem("activeUserId", matchedUser.id || uid);
+      localStorage.setItem("activeUserId", matchedUser.id || rawUid);
       localStorage.setItem("activeUserName", matchedUser.name);
       localStorage.setItem("activeUserRole", detectedRole);
       localStorage.setItem("sangabuyeSessionToken", "AUTH-" + Date.now());
@@ -409,7 +448,6 @@
       updateRecord(db.parents);
       saveSharedUsersDB(db);
 
-      // Logout kamili ili aingie upya kwa nenosiri lake jipya
       localStorage.removeItem("sangabuyeSessionToken");
       localStorage.removeItem("activeUserId");
       pendingOtpUserAccount = null;
@@ -424,7 +462,9 @@
       const role = document.getElementById("regRole").value;
       const id = document.getElementById("regId").value.trim().toUpperCase();
       const name = document.getElementById("regName").value.trim().toUpperCase();
-      const phone = document.getElementById("regPhone").value.trim();
+      const last9 = getLast9Digits(document.getElementById("regPhone").value.trim());
+      if (last9.length < 9) return alert("⚠️ Tafadhali ingiza namba sahihi ya simu!");
+      const phone = "0" + last9;
       const extra = document.getElementById("regExtra").value.trim();
       const pwd = document.getElementById("regPwd").value.trim();
 
@@ -445,17 +485,11 @@
       }
       saveSharedUsersDB(db);
 
-      // Tuma Memo ya Ombi la Usajili moja kwa moja kwenda kwa Msimamizi wa IT (it.html)
       const itMemos = JSON.parse(localStorage.getItem("sangabuyeItApprovalMemos") || "[]");
       itMemos.unshift({
         memoId: "MEMO-" + Math.floor(1000 + Math.random() * 8999),
-        userId: id,
-        userName: name,
-        role: role,
-        phone: phone,
-        extra: extra,
-        date: new Date().toLocaleString("sw-TZ"),
-        status: "Inasubiri Idhini (Pending)"
+        userId: id, userName: name, role: role, phone: phone, extra: extra,
+        date: new Date().toLocaleString("sw-TZ"), status: "Pending"
       });
       localStorage.setItem("sangabuyeItApprovalMemos", JSON.stringify(itMemos));
 
@@ -465,16 +499,25 @@
     });
 
     function recognizePhoneAndSendOtp() {
-      const phone = document.getElementById("otpPhoneLookup").value.trim();
-      if (!phone) return alert("⚠️ Tafadhali ingiza namba yako ya simu iliyosajiliwa.");
+      const rawInput = document.getElementById("otpPhoneLookup").value.trim();
+      const target9 = getLast9Digits(rawInput);
+
+      if (target9.length < 9) {
+        return alert("⚠️ Tafadhali ingiza namba sahihi ya simu iliyosajiliwa (mfano: 0754123456).");
+      }
 
       const db = getSharedUsersDB();
-      let foundUser = db.staff.find(u => String(u.phone || "").trim() === phone)
-        || db.students.find(u => String(u.phone || "").trim() === phone || String(u.parentPhone || "").trim() === phone)
-        || db.parents.find(u => String(u.phone || "").trim() === phone);
+      const matchByPhone = (u) => {
+        return getLast9Digits(u.phone) === target9 ||
+               getLast9Digits(u.simu) === target9 ||
+               getLast9Digits(u.parentPhone) === target9 ||
+               getLast9Digits(u.id) === target9;
+      };
+
+      let foundUser = db.staff.find(matchByPhone) || db.students.find(matchByPhone) || db.parents.find(matchByPhone);
 
       if (!foundUser) {
-        alert("❌ Namba hii ya simu haijatambuliwa kwenye mfumo! Tafadhali wasiliana na Msimamizi wa IT.");
+        alert("❌ Namba ya simu (0" + target9 + ") haijatambuliwa kwenye mfumo! Hakikisha namba hiyo imesajiliwa na Msimamizi wa IT.");
         return;
       }
 
@@ -483,24 +526,48 @@
       foundUser.otpExpires = Date.now() + 10 * 60 * 1000;
       saveSharedUsersDB(db);
 
-      const otpLogs = JSON.parse(localStorage.getItem("sangabuyeOtpLogs") || "[]");
-      otpLogs.unshift({ time: new Date().toLocaleTimeString("sw-TZ"), userId: foundUser.id, name: foundUser.name, phone, code: otpCode });
-      localStorage.setItem("sangabuyeOtpLogs", JSON.stringify(otpLogs.slice(0, 30)));
+      const formattedPhone = "0" + target9;
+      const intlPhone = "255" + target9;
+      const smsText = `SANGABUYE SEC: Kodi yako ya siri (OTP) ya kuingia ni ${otpCode}. Usimpe mtu mwingine.`;
 
+      const otpLogs = JSON.parse(localStorage.getItem("sangabuyeOtpLogs") || "[]");
+      otpLogs.unshift({ time: new Date().toLocaleTimeString("sw-TZ"), userId: foundUser.id, name: foundUser.name, phone: formattedPhone, code: otpCode });
+      localStorage.setItem("sangabuyeOtpLogs", JSON.stringify(otpLogs.slice(0, 40)));
+
+      // 1. Kama SMS Gateway API imeunganishwa, tuma chinichini
       const smsGatewayUrl = localStorage.getItem("sangabuyeSmsGatewayUrl");
       if (smsGatewayUrl) {
         fetch(smsGatewayUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ to: phone, message: `SANGABUYE SEC: Kodi yako ya OTP ya kuingia ni ${otpCode}.` })
+          body: JSON.stringify({ to: formattedPhone, message: smsText })
         }).catch(() => {});
       }
 
+      // 2. Viungo vya SIM SMS (Simu) na WhatsApp (PC)
+      const smsUri = `sms:+${intlPhone}?body=${encodeURIComponent(smsText)}`;
+      const waUri = `https://wa.me{intlPhone}?text=${encodeURIComponent(smsText)}`;
+      const onMobile = isMobileDevice();
+
       const banner = document.getElementById("otpResultBanner");
       banner.style.display = "block";
-      banner.innerHTML = `&#9989; <strong>Namba Imetambuliwa (${foundUser.name} - ID: ${foundUser.id})!</strong><br>` +
-        `Tumetuma <strong>SMS OTP</strong> kwenda namba <strong>${phone}</strong>.<br>` +
-        `Rudi kwenye kichupo cha <strong>Ingia Mfumo</strong>, weka ID yako (<strong>${foundUser.id}</strong>) na uweke <strong>ile OTP kama nenosiri</strong>.`;
+      banner.innerHTML =
+        `&#9989; <strong>Namba Imetambuliwa: ${foundUser.name} (ID: ${foundUser.id})!</strong><br>` +
+        `Kifaa kilichogunduliwa: <strong>${onMobile ? "Simu (Inafungua Laini ya Simu SMS)" : "Kompyuta / PC (Inafungua WhatsApp)"}</strong>.<br>` +
+        `<div style="margin:9px 0; display:flex; gap:8px; flex-wrap:wrap;">` +
+        `<a href="${smsUri}" style="background:#1e3a8a; color:#fff; padding:7px 12px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.8rem;">&#128172; Tuma kwa Laini ya Simu (SMS)</a>` +
+        `<a href="${waUri}" target="_blank" style="background:#10b981; color:#fff; padding:7px 12px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.8rem;">&#128242; Tuma kwa WhatsApp (PC/Simu)</a>` +
+        `</div>` +
+        `<small>Baada ya kutuma/kupokea OTP, rudi kwenye <strong>Ingia Mfumo</strong>, weka ID yako (<strong>${foundUser.id}</strong>) na weka <strong>ile OTP kama nenosiri</strong>.</small>`;
+
+      // Fungua moja kwa moja kulingana na kifaa (Simu -> Laini ya Simu SMS | PC -> WhatsApp)
+      setTimeout(() => {
+        if (onMobile) {
+          window.location.href = smsUri;
+        } else {
+          window.open(waUri, "_blank");
+        }
+      }, 400);
     }
   </script>
   <script src="lang.js"></script>
