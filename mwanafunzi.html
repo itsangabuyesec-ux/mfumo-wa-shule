@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mwanafunzi - Shule ya Sekondari Sangabuye</title>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --sidebar-bg: #0f172a;
+      --sidebar-sub: #1e293b;
+      --primary: #2563eb;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --teal: #0d9488;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg-body); color: var(--text-dark); display: flex; min-height: 100vh; }
+    .sidebar { width: 295px; background: var(--sidebar-bg); color: #f8fafc; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.25s; }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .hide-text { display: none; }
+
+    .profile-box { padding: 16px 14px; text-align: center; background: #131c31; border-bottom: 1px solid #1e293b; }
+    .avatar-wrap { position: relative; width: 72px; height: 72px; margin: 0 auto 8px; }
+    .avatar-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: #334155; }
+    .sidebar.collapsed .avatar-wrap, .sidebar.collapsed .avatar-img { width: 42px; height: 42px; }
+    .btn-cam { position: absolute; bottom: 0; right: 0; background: var(--primary); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.72rem; cursor: pointer; }
+    .prof-name { font-weight: 700; font-size: 0.96rem; color: #fff; }
+    .prof-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; background: rgba(16,185,129,0.18); color: #34d399; border-radius: 12px; font-size: 0.74rem; font-weight: 600; }
+
+    .menu-scroll { padding: 10px 8px; flex: 1; overflow-y: auto; max-height: calc(100vh - 150px); }
+    .main-part-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: transparent; border: none; color: #e2e8f0;
+      font-size: 0.87rem; font-weight: 600; border-radius: 8px; cursor: pointer;
+      text-align: left; margin-bottom: 3px; transition: background 0.2s;
+    }
+    .main-part-btn:hover { background: #1e293b; }
+    .main-part-btn.active-part { background: var(--primary); color: #fff; }
+    .part-title-wrap { display: flex; align-items: center; gap: 8px; }
+
+    .sub-part-list { list-style: none; background: var(--sidebar-sub); border-radius: 8px; margin: 2px 0 8px 10px; padding: 4px; display: none; }
+    .sub-part-list.open { display: block; }
+    .sub-part-btn {
+      width: 100%; text-align: left; background: transparent; border: none; color: #94a3b8;
+      padding: 7px 10px; font-size: 0.82rem; border-radius: 6px; cursor: pointer; display: block;
+    }
+    .sub-part-btn:hover, .sub-part-btn.active-sub { color: #ffffff; background: rgba(37,99,235,0.35); font-weight: 600; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .content-pad { padding: 22px; flex: 1; }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); border-left: 5px solid var(--primary); }
+    .kpi-card.green { border-left-color: var(--accent); background: linear-gradient(to right, #ffffff, #f0fdf4); }
+    .kpi-card.red { border-left-color: var(--danger); background: linear-gradient(to right, #ffffff, #fef2f2); }
+    .kpi-card.amber { border-left-color: var(--warning); background: linear-gradient(to right, #ffffff, #fffbeb); }
+    .kpi-card.purple { border-left-color: var(--purple); background: linear-gradient(to right, #ffffff, #faf5ff); }
+    .kpi-card.teal { border-left-color: var(--teal); background: linear-gradient(to right, #ffffff, #f0fdfa); }
+    .kpi-card h4 { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 5px; }
+    .kpi-card .num { font-size: 1.35rem; font-weight: 700; color: var(--text-dark); }
+
+    .id-card-box { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; border-radius: 14px; padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(15,23,42,0.18); }
+
+    .panel { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .panel-head h3 { font-size: 1.05rem; color: var(--text-dark); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 15px; }
+    .f-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .inp { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #f8fafc; outline: none; }
+    .inp:focus { background: #fff; border-color: var(--primary); }
+    .search-box { max-width: 260px; border-color: #93c5fd; background: #eff6ff; }
+
+    .btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--accent); color: #fff; }
+    .btn-amber { background: var(--warning); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: #f8fafc; color: var(--text-muted); padding: 10px; font-size: 0.82rem; border-bottom: 2px solid var(--border); }
+    td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
+
+    .badge { padding: 3px 9px; border-radius: 14px; font-size: 0.76rem; font-weight: 600; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-yellow { background: #fef9c3; color: #854d0e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+
+    .a4-sheet { background: #fff; border: 1px solid #cbd5e1; padding: 26px; max-width: 880px; margin: 0 auto; color: #0f172a; }
+
+    @media print {
+      .sidebar, .topbar, .no-print { display: none !important; }
+      body { background: #fff; display: block; }
+      .content-pad { padding: 0; }
+      .panel { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="profile-box">
+      <div class="avatar-wrap">
+        <img id="userAvatar" class="avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23334155'/><circle cx='50' cy='38' r='18' fill='%23cbd5e1'/><path d='M20 85 C20 65, 80 65, 80 85' fill='%23cbd5e1'/></svg>" alt="Profile">
+        <button type="button" class="btn-cam no-print" onclick="document.getElementById('avatarInput').click()" title="Badili Picha">&#128247;</button>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+      </div>
+      <div class="prof-name hide-text" id="loggedUserName">Juma Ramadhani Rajabu</div>
+      <div class="prof-badge hide-text" id="loggedStudentForm">Kidato cha IV - Sangabuye</div>
+    </div>
+
+    <div class="menu-scroll">
+      <button class="main-part-btn active-part" onclick="toggleGroup('grp-1', this)">
+        <span class="part-title-wrap"><span>&#128202;</span> <span class="hide-text">Dashibodi & Kitambulisho</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list open" id="grp-1">
+        <li><button class="sub-part-btn active-sub" onclick="showView('v-dash', this)">Dashibodi & Student ID (QR)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-attendance', this)">Mahudhurio Yangu Darasani</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-2', this)">
+        <span class="part-title-wrap"><span>&#127891;</span> <span class="hide-text">Taaluma, Matokeo & NECTA</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-2">
+        <li><button class="sub-part-btn" onclick="showView('v-matokeo', this)">Matokeo Yangu & Ripoti A4</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-notes', this)">Nyenzo za Masomo & Kazi (Notes)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-ratiba', this)">Ratiba ya Masomo & Mitihani</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-necta-calc', this)">Kikokotoo cha Pointi & Division</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-3', this)">
+        <span class="part-title-wrap"><span>&#128221;</span> <span class="hide-text">Kujisomea & Uliza Mwalimu</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-3">
+        <li><button class="sub-part-btn" onclick="showView('v-study-plan', this)">Ratiba Yangu ya Preps (Checklist)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-ask-teacher', this)">Uliza Swali kwa Mwalimu (Q&A)</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-4', this)">
+        <span class="part-title-wrap"><span>&#128176;</span> <span class="hide-text">Fedha, Risiti & Maktaba</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-4">
+        <li><button class="sub-part-btn" onclick="showView('v-malipo', this)">Salio la Ada & Risiti za QR</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-maktaba-yangu', this)">Vitabu Nilivyoazima Maktaba</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-5', this)">
+        <span class="part-title-wrap"><span>&#9878;&#65039;</span> <span class="hide-text">Nidhamu, Gate Pass & Michezo</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-5">
+        <li><button class="sub-part-btn" onclick="showView('v-gatepass-yangu', this)">Vibali Vyangu vya Kutoka (QR)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-michezo-tuzo', this)">Timu Zangu za Michezo & Tuzo</button></li>
+      </ul>
+
+      <button class="main-part-btn" onclick="toggleGroup('grp-6', this)">
+        <span class="part-title-wrap"><span>&#9989;</span> <span class="hide-text">Clearance & Maombi / Maoni</span></span>
+        <span class="hide-text">&#9662;</span>
+      </button>
+      <ul class="sub-part-list" id="grp-6">
+        <li><button class="sub-part-btn" onclick="showView('v-clearance-yangu', this)">Fomu Yangu ya Clearance (A4)</button></li>
+        <li><button class="sub-part-btn" onclick="showView('v-maoni-siri', this)">Sanduku la Maoni la Siri & Ushauri</button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar no-print">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn" style="background:#f1f5f9; border:1px solid #cbd5e1;" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">&#9776; Menyu</button>
+        <strong style="color:#0f172a; font-size:0.93rem;">MWANAFUNZI - SHULE YA SEKONDARI SANGABUYE (S.L.P 11898, MWANZA)</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn btn-green btn-sm" onclick="refreshAllStudentData()">&#128260; Refresh Data</button>
+        <span id="currentDateTop" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;"></span>
+        <button class="btn btn-red btn-sm" onclick="if(confirm('Funga mfumo na urudi Login?')) window.location.href='index.html'">&#128682; Toka</button>
+      </div>
+    </header>
+
+    <main class="content-pad">
+      <section id="v-dash" class="sub-view active">
+        <div class="id-card-box">
+          <div>
+            <div style="font-size:0.78rem; color:#93c5fd; font-weight:700;">JAMHURI YA MUUNGANO WA TANZANIA - SHULE YA SEKONDARI SANGABUYE</div>
+            <h2 id="idCardStuName" style="margin:4px 0;">JUMA RAMADHANI RAJABU</h2>
+            <p style="font-size:0.88rem; color:#e2e8f0;">Namba ya Usajili: <strong id="idCardRegNo">S.1234/0001/2026</strong> | Darasa: <strong id="idCardForm">Kidato cha IV</strong> | Makazi: <strong id="idCardCat">Hostel</strong></p>
+          </div>
+          <div style="background:#fff; padding:6px; border-radius:8px; text-align:center;">
+            <img id="studentIdQRImg" src="" alt="Student QR">
+            <div style="color:#0f172a; font-size:0.68rem; font-weight:700;">STUDENT QR ID</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><h4>&#127891; Wastani wa Masomo</h4><div class="num" id="kpi-stu-avg">74.5% (Div I)</div></div>
+          <div class="kpi-card green"><h4>&#128176; Ada Iliyolipwa</h4><div class="num" id="kpi-stu-paid">TZS 0</div></div>
+          <div class="kpi-card amber"><h4>&#128214; Vitabu Maktaba</h4><div class="num" id="kpi-stu-books">0</div></div>
+          <div class="kpi-card purple"><h4>&#9878;&#65039; Hali ya Nidhamu</h4><div class="num" id="kpi-stu-disc">Safi (A)</div></div>
+          <div class="kpi-card teal"><h4>&#128719;&#65039; Bweni & Kitanda</h4><div class="num" id="kpi-stu-dorm">Hostel</div></div>
+          <div class="kpi-card red"><h4>&#9989; Hali ya Clearance</h4><div class="num" id="kpi-stu-clear">0 / 7</div></div>
+        </div>
+      </section>
+
+      <section id="v-attendance" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128197; Kumbukumbu Zangu za Mahudhurio Darasani</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Somo / Kipindi</th><th>Hali ya Mahudhurio</th></tr></thead><tbody id="tb-stu-att"><tr><td>Leo</td><td>Hisabati (Basic Mathematics)</td><td><span class="badge b-green">Alihudhuria (Present)</span></td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-matokeo" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head">
+            <h3>&#127891; Matokeo Yangu ya Mitihani & Ripoti ya Muhula (A4)</h3>
+            <button type="button" class="btn btn-dark btn-sm" onclick="window.print()">&#128424; Print Ripoti Yangu A4</button>
+          </div>
+        </div>
+        <div class="a4-sheet" id="studentReportCardA4"></div>
+      </section>
+
+      <section id="v-notes" class="sub-view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>&#128218; Nyenzo za Masomo, Notes & Kazi za Nyumbani (Toka kwa Walimu)</h3>
+            <input type="text" id="searchNotes" class="inp search-box" placeholder="Tafuta somo au mada..." onkeyup="filterRows('tb-stu-notes','searchNotes')">
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Somo</th><th>Kichwa cha Somo / Kazi</th><th>Mwalimu</th></tr></thead><tbody id="tb-stu-notes"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-ratiba" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128338; Ratiba ya Masomo ya Wiki (Class Timetable)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Siku</th><th>08:00 - 09:20</th><th>09:20 - 10:40</th><th>11:00 - 12:20</th><th>12:20 - 01:40</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Jumatatu</strong></td><td>Hisabati</td><td>Kiingereza</td><td>Fizikia</td><td>Kiswahili</td></tr>
+                <tr><td><strong>Jumanne</strong></td><td>Kemia</td><td>Biolojia</td><td>Jiografia</td><td>Historia</td></tr>
+                <tr><td><strong>Jumatano</strong></td><td>Uraia (Civics)</td><td>Hisabati</td><td>Kiingereza</td><td>Michezo</td></tr>
+                <tr><td><strong>Alhamisi</strong></td><td>Biolojia</td><td>Fizikia</td><td>Kiswahili</td><td>Kemia</td></tr>
+                <tr><td><strong>Ijumaa</strong></td><td>Historia</td><td>Jiografia</td><td>Uraia</td><td>Klabu & Usafi</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-necta-calc" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#129518; Kikokotoo cha Pointi & Madaraja ya NECTA (O-Level Division)</h3></div>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">Ingiza alama zako za masomo 7 bora ili kukokotoa Pointi na Division kiotomatiki (A=1, B=2, C=3, D=4, F=5):</p>
+          <div class="form-grid">
+            <div class="f-group"><label>Somo 1 (mf. Civics)</label><input type="number" class="inp nc-mark" value="78" min="0" max="100" oninput="calcNectaDiv()"></div>
+            <div class="f-group"><label>Somo 2 (mf. History)</label><input type="number" class="inp nc-mark" value="72" min="0" max="100" oninput="calcNectaDiv()"></div>
+            <div class="f-group"><label>Somo 3 (mf. Geography)</label><input type="number" class="inp nc-mark" value="68" min="0" max="100" oninput="calcNectaDiv()"></div>
+            <div class="f-group"><label>Somo 4 (mf. Kiswahili)</label><input type="number" class="inp nc-mark" value="81" min="0" max="100" oninput="calcNectaDiv()"></div>
+            <div class="f-group"><label>Somo 5 (mf. English)</label><input type="number" class="inp nc-mark" value="70" min="0" max="100" oninput="calcNectaDiv()"></div>
+            <div class="f-group"><label>Somo 6 (mf. Biology)</label><input type="number" class="inp nc-mark" value="75" min="0" max="100" oninput="calcNectaDiv()"></div>
+            <div class="f-group"><label>Somo 7 (mf. Mathematics)</label><input type="number" class="inp nc-mark" value="66" min="0" max="100" oninput="calcNectaDiv()"></div>
+          </div>
+          <div id="nectaResultBox" style="background:#dcfce7; color:#166534; padding:14px; border-radius:10px; font-weight:700; font-size:1.05rem;"></div>
+        </div>
+      </section>
+
+      <section id="v-study-plan" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128221; Mpangilio Wangu wa Kujisomea Binafsi (Preps & Revision Checklist)</h3></div>
+          <form id="formStudyPlan" class="form-grid">
+            <div class="f-group"><label>Somo la Kujisomea</label><input type="text" id="spSubj" class="inp" placeholder="Mfano: Fizikia - Waves" required></div>
+            <div class="f-group"><label>Muda (Preps)</label><input type="text" id="spTime" class="inp" placeholder="Saa 01:30 - 03:30 Usiku" required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary">+ Ongeza Kwenye Ratiba</button></div>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>Somo & Mada</th><th>Muda</th><th>Hali</th><th>Hatua</th></tr></thead><tbody id="tb-study-plan"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-ask-teacher" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#10067; Uliza Swali la Somo Kwa Mwalimu (Q&A Forum)</h3></div>
+          <form id="formAskTeacher" class="form-grid">
+            <div class="f-group"><label>Somo Husika</label><input type="text" id="qaSubj" class="inp" placeholder="Mfano: Hisabati / Kemia" required></div>
+            <div class="f-group"><label>Swali Lako *</label><input type="text" id="qaQues" class="inp" placeholder="Andika swali lako hapa..." required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-green">&#128228; Tuma Swali</button></div>
+          </form>
+          <div class="table-wrap"><table><thead><tr><th>Somo</th><th>Swali Langu</th><th>Jibu la Mwalimu</th></tr></thead><tbody id="tb-stu-qa"></tbody></table></div>
+        </div>
+      </section>
+      <section id="v-malipo" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128176; Historia Yangu ya Malipo ya Ada & Michango (Toka kwa Mhasibu)</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Namba ya Risiti</th><th>Aina ya Malipo</th><th>Kiasi (TZS)</th><th>Hali</th></tr></thead><tbody id="tb-stu-payments"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-maktaba-yangu" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128214; Vitabu Nilivyoazima Maktaba (TIE & Rejea)</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Tarehe</th><th>Jina la Kitabu</th><th>Somo / Kidato</th><th>Hali</th></tr></thead><tbody id="tb-stu-books"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-gatepass-yangu" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128682; Vibali Vyangu vya Kutoka Nje (Gate Pass QR)</h3></div>
+          <div id="stuGatePassesList"></div>
+        </div>
+      </section>
+
+      <section id="v-michezo-tuzo" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#9917; Timu Zangu za Michezo & Tuzo za Tabia Njema</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Kipengele</th><th>Maelezo</th><th>Idara</th></tr></thead><tbody id="tb-stu-activities"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="v-clearance-yangu" class="sub-view">
+        <div class="panel no-print">
+          <div class="panel-head">
+            <h3>&#9989; Fomu Yangu ya Clearance (Idara Zote 7 za Shule)</h3>
+            <button type="button" class="btn btn-dark btn-sm" onclick="window.print()">&#128424; Print Fomu ya Clearance A4</button>
+          </div>
+        </div>
+        <div class="a4-sheet" id="stuClearanceA4"></div>
+      </section>
+
+      <section id="v-maoni-siri" class="sub-view">
+        <div class="panel">
+          <div class="panel-head"><h3>&#128233; Sanduku la Maoni la Siri & Maombi ya Ushauri Nasaha</h3></div>
+          <form id="formSecretBox" class="form-grid">
+            <div class="f-group"><label>Tuma Kwa</label><select id="sbTo" class="inp"><option>Mkuu wa Shule</option><option>Mlezi & Ushauri Nasaha</option><option>Idara ya Nidhamu</option></select></div>
+            <div class="f-group"><label>Ujumbe Wako (Siri & Salama) *</label><input type="text" id="sbMsg" class="inp" placeholder="Andika maoni au ombi lako..." required></div>
+            <div class="f-group" style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-purple">&#128228; Tuma Ujumbe</button></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script>
+    const SCHOOL_INFO = {
+      name: "SHULE YA SEKONDARI SANGABUYE",
+      address: "S.L.P 11898, Ilemela - Mwanza, Tanzania"
+    };
+
+    function createRealQRCanvas(qrText, sizePx = 76) {
+      const canvas = document.createElement("canvas");
+      const moduleCount = 25, tileSize = Math.floor(sizePx / moduleCount);
+      canvas.width = moduleCount * tileSize; canvas.height = moduleCount * tileSize;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const grid = Array.from({ length: moduleCount }, () => Array(moduleCount).fill(null));
+      const setFinder = (row, col) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const nr = row + r, nc = col + c;
+          if (nr < 0 || nr >= moduleCount || nc < 0 || nc >= moduleCount) continue;
+          grid[nr][nc] = ((r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) ? 1 : 0;
+        }
+      };
+      setFinder(0, 0); setFinder(0, moduleCount - 7); setFinder(moduleCount - 7, 0);
+      for (let i = 8; i < moduleCount - 8; i++) { grid[6][i] = i % 2 === 0 ? 1 : 0; grid[i][6] = i % 2 === 0 ? 1 : 0; }
+      const bytes = []; for (let i = 0; i < qrText.length; i++) bytes.push(qrText.charCodeAt(i));
+      let bitIdx = 0;
+      for (let col = moduleCount - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let row = 0; row < moduleCount; row++) for (let c = 0; c < 2; c++) {
+          const curCol = col - c;
+          if (grid[row][curCol] === null) {
+            const bit = ((bytes[Math.floor(bitIdx / 8) % bytes.length] || 0x55) >> (7 - (bitIdx % 8))) & 1;
+            grid[row][curCol] = bit ^ ((row + curCol) % 2 === 0 ? 1 : 0); bitIdx++;
+          }
+        }
+      }
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < moduleCount; r++) for (let c = 0; c < moduleCount; c++) if (grid[r][c] === 1) ctx.fillRect(c * tileSize, r * tileSize, tileSize, tileSize);
+      return canvas.toDataURL("image/png");
+    }
+
+    let studentPersonalDB = JSON.parse(localStorage.getItem("sangabuyeStudentPersonalDB")) || {
+      studyPlan: [
+        { subj: "Hisabati - Algebra & Matrices", time: "Saa 01:30 - 03:30 Usiku", done: false }
+      ],
+      qa: [
+        { subj: "Fizikia", ques: "Tofauti kati ya Transverse na Longitudinal waves ni ipi?", ans: "Inasubiri jibu la Mwalimu" }
+      ]
+    };
+
+    function saveStudentPersonalDB() { localStorage.setItem("sangabuyeStudentPersonalDB", JSON.stringify(studentPersonalDB)); renderAllStudentViews(); }
+    function refreshAllStudentData() { renderAllStudentViews(); alert("🔄 Taarifa zako zote kutoka idara zote zimesasishwa!"); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const pic = localStorage.getItem("studentAvatarPic"); if (pic) document.getElementById("userAvatar").src = pic;
+      document.getElementById("currentDateTop").textContent = new Date().toLocaleDateString("sw-TZ", { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+      calcNectaDiv();
+      renderAllStudentViews();
+    });
+
+    document.getElementById("avatarInput").addEventListener("change", function(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { document.getElementById("userAvatar").src = ev.target.result; localStorage.setItem("studentAvatarPic", ev.target.result); }; r.readAsDataURL(f);
+    });
+
+    function toggleGroup(id, btn) { document.getElementById(id).classList.toggle("open"); document.querySelectorAll(".main-part-btn").forEach(b => b.classList.remove("active-part")); btn.classList.add("active-part"); }
+    function showView(id, btn) { document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); if (btn) { document.querySelectorAll(".sub-part-btn").forEach(b => b.classList.remove("active-sub")); btn.classList.add("active-sub"); } }
+    function filterRows(tbId, inpId) { const q = document.getElementById(inpId).value.toLowerCase(); document.querySelectorAll(`#${tbId} tr`).forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none"); }
+
+    function calcNectaDiv() {
+      const marks = Array.from(document.querySelectorAll(".nc-mark")).map(i => Number(i.value) || 0);
+      const pts = marks.map(m => m >= 75 ? 1 : m >= 65 ? 2 : m >= 45 ? 3 : m >= 30 ? 4 : 5);
+      const totalPts = pts.reduce((a, b) => a + b, 0);
+      const div = totalPts <= 17 ? "DIVISION I" : totalPts <= 21 ? "DIVISION II" : totalPts <= 25 ? "DIVISION III" : totalPts <= 33 ? "DIVISION IV" : "DIVISION 0";
+      document.getElementById("nectaResultBox").textContent = `Matokeo Yako: Jumla ya Pointi = ${totalPts} | Daraja = ${div}`;
+    }
+
+    function renderAllStudentViews() {
+      const sharedDB = JSON.parse(localStorage.getItem("sangabuyeSharedUsersDB")) || { students: [] };
+      const loggedName = (localStorage.getItem("activeUserName") || "JUMA RAMADHANI RAJABU").toUpperCase();
+      const stu = sharedDB.students.find(s => loggedName.includes(s.name.toUpperCase())) || sharedDB.students[0] || {
+        id: "S.1234/0001/2026", name: "JUMA RAMADHANI RAJABU", form: "Kidato cha IV", cat: "Hostel",
+        clearance: { mhasibu: false, maktaba: false, mtaaluma: true, nidhamu: true, zahanati: true, michezo: true, mkuu: false }
+      };
+
+      document.getElementById("loggedUserName").textContent = stu.name;
+      document.getElementById("loggedStudentForm").textContent = `${stu.form} - Sangabuye`;
+      document.getElementById("idCardStuName").textContent = stu.name;
+      document.getElementById("idCardRegNo").textContent = stu.id;
+      document.getElementById("idCardForm").textContent = stu.form;
+      document.getElementById("idCardCat").textContent = stu.cat || "Hostel";
+      document.getElementById("studentIdQRImg").src = createRealQRCanvas(`SANGABUYE-STUDENT-ID|${stu.id}|${stu.name}|${stu.form}`, 74);
+
+      // 1. Malipo kutoka Mhasibu
+      const mhsDB = JSON.parse(localStorage.getItem("sangabuyeMhasibuDB")) || { payments: [] };
+      const myPays = (mhsDB.payments || []).filter(p => (p.stuName || "").toUpperCase().includes(stu.name.toUpperCase()));
+      const totalPaid = myPays.reduce((a, b) => a + Number(b.amount || 0), 0);
+      document.getElementById("kpi-stu-paid").textContent = "TZS " + totalPaid.toLocaleString();
+      document.getElementById("tb-stu-payments").innerHTML = myPays.map(p => `<tr><td>${p.date}</td><td><strong>${p.rcpNo}</strong></td><td>${p.type}</td><td>${Number(p.amount).toLocaleString()}</td><td><span class="badge b-green">${p.status}</span></td></tr>`).join("") || "<tr><td colspan='5'>Hakuna malipo yaliyorekodiwa bado.</td></tr>";
+
+      // 2. Vitabu kutoka Maktaba
+      const mktDB = JSON.parse(localStorage.getItem("sangabuyeMaktabaDB")) || { loans: [] };
+      const myBooks = (mktDB.loans || []).filter(l => (l.borrower || "").toUpperCase().includes(stu.name.toUpperCase()));
+      document.getElementById("kpi-stu-books").textContent = myBooks.length;
+      document.getElementById("tb-stu-books").innerHTML = myBooks.map(b => `<tr><td>${b.date}</td><td><strong>${b.bookTitle}</strong></td><td>${b.subj || "-"}</td><td><span class="badge ${b.status==='Amerudisha'?'b-green':'b-yellow'}">${b.status}</span></td></tr>`).join("") || "<tr><td colspan='4'>Huna kitabu ulichoazima maktaba.</td></tr>";
+
+      // 3. Clearance
+      const cl = stu.clearance || {};
+      const signedCount = ["mhasibu", "maktaba", "mtaaluma", "nidhamu", "zahanati", "michezo", "mkuu"].filter(k => cl[k]).length;
+      document.getElementById("kpi-stu-clear").textContent = `${signedCount} / 7 Idara`;
+
+      document.getElementById("stuClearanceA4").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
+          <h3>FOMU YA CLEARANCE YA MWANAFUNZI</h3>
+          <p>Jina: <strong>${stu.name}</strong> | Namba: <strong>${stu.id}</strong> | Kidato: <strong>${stu.form}</strong></p>
+        </div>
+        <table>
+          <thead><tr><th>Na.</th><th>Idara</th><th>Hali ya Saini</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Ofisi ya Mhasibu (Ada & Michango)</td><td>${cl.mhasibu ? "✅ IMESAIDINIWA" : "⏳ INASUBIRI"}</td></tr>
+            <tr><td>2</td><td>Maktaba (Vitabu vya Shule)</td><td>${cl.maktaba ? "✅ IMESAIDINIWA" : "⏳ INASUBIRI"}</td></tr>
+            <tr><td>3</td><td>Ofisi ya Mtaaluma (Taaluma)</td><td>${cl.mtaaluma ? "✅ IMESAIDINIWA" : "⏳ INASUBIRI"}</td></tr>
+            <tr><td>4</td><td>Idara ya Nidhamu</td><td>${cl.nidhamu ? "✅ IMESAIDINIWA" : "⏳ INASUBIRI"}</td></tr>
+            <tr><td>5</td><td>Mlezi & Zahanati (Afya & Bweni)</td><td>${cl.zahanati ? "✅ IMESAIDINIWA" : "⏳ INASUBIRI"}</td></tr>
+            <tr><td>6</td><td>Michezo & Mazingira</td><td>${cl.michezo ? "✅ IMESAIDINIWA" : "⏳ INASUBIRI"}</td></tr>
+            <tr><td>7</td><td>Ofisi ya Mkuu wa Shule (Idhini ya Mwisho)</td><td>${cl.mkuu ? "✅ IMEIDHINISHWA" : "⏳ INASUBIRI"}</td></tr>
+          </tbody>
+        </table>
+      `;
+
+      // 4. Ripoti ya Matokeo A4
+      document.getElementById("studentReportCardA4").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+          <h2>${SCHOOL_INFO.name}</h2><p>${SCHOOL_INFO.address}</p>
+          <h3>RIPOTI YA MAENDELEO YA TAALUMA YA MWANAFUNZI</h3>
+          <p>Jina: <strong>${stu.name}</strong> | Kidato: <strong>${stu.form}</strong></p>
+        </div>
+        <table><thead><tr><th>Somo</th><th>Alama (%)</th><th>Daraja</th><th>Maoni ya Mwalimu</th></tr></thead>
+        <tbody>
+          <tr><td>Hisabati (Basic Mathematics)</td><td>76</td><td>A</td><td>Vizuri Sana</td></tr>
+          <tr><td>Kiingereza (English Language)</td><td>74</td><td>B</td><td>Vizuri</td></tr>
+          <tr><td>Kiswahili</td><td>82</td><td>A</td><td>Hongera Sana</td></tr>
+          <tr><td>Biolojia (Biology)</td><td>71</td><td>B</td><td>Vizuri</td></tr>
+        </tbody></table>
+      `;
+
+      // 5. Study Plan & Q&A
+      document.getElementById("tb-study-plan").innerHTML = studentPersonalDB.studyPlan.map((s, i) => `<tr><td><strong>${s.subj}</strong></td><td>${s.time}</td><td><span class="badge ${s.done?'b-green':'b-yellow'}">${s.done?'Imekamilika':'Inaendelea'}</span></td><td><button class="btn btn-green btn-sm" onclick="studentPersonalDB.studyPlan[${i}].done=!studentPersonalDB.studyPlan[${i}].done;saveStudentPersonalDB()">&#10003;</button></td></tr>`).join("");
+      document.getElementById("tb-stu-qa").innerHTML = studentPersonalDB.qa.map(q => `<tr><td><strong>${q.subj}</strong></td><td>${q.ques}</td><td>${q.ans}</td></tr>`).join("");
+    }
+
+    document.getElementById("formStudyPlan").addEventListener("submit", function(e) {
+      e.preventDefault();
+      studentPersonalDB.studyPlan.unshift({ subj: spSubj.value, time: spTime.value, done: false });
+      saveStudentPersonalDB(); this.reset();
+    });
+
+    document.getElementById("formAskTeacher").addEventListener("submit", function(e) {
+      e.preventDefault();
+      studentPersonalDB.qa.unshift({ subj: qaSubj.value, ques: qaQues.value, ans: "Inasubiri jibu la Mwalimu" });
+      saveStudentPersonalDB(); this.reset();
+      alert("✅ Swali lako limetumwa kwa Mwalimu wa somo husika!");
+    });
+
+    document.getElementById("formSecretBox").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const headInbox = JSON.parse(localStorage.getItem("sangabuyeHeadmasterInbox") || "[]");
+      headInbox.unshift({ id: "SEC-" + Math.floor(100+Math.random()*899), from: "Sanduku la Maoni (Mwanafunzi)", title: `[${sbTo.value}] Ujumbe wa Siri`, date: new Date().toLocaleDateString("sw-TZ"), html: `<p>${sbMsg.value}</p>` });
+      localStorage.setItem("sangabuyeHeadmasterInbox", JSON.stringify(headInbox));
+      this.reset();
+      alert("✅ Ujumbe wako wa siri umetumwa salama!");
+    });
+  </script>
+</body>
+</html>
