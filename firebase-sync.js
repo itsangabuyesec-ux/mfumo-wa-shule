@@ -1,6 +1,6 @@
 // DARAJA LA REAL-TIME CLOUD SYNC - SHULE YA SEKONDARI SANGABUYE
 (function () {
-  const FIREBASE_DB_URL = "https://mfumo-wa-shule-80e15-default-rtdb.firebaseio.com/";
+  const FIREBASE_DB_URL = "https://mfumo-wa-shule-80e15-default-rtdb.firebaseio.com";
 
   // Orodha ya hifadhi zote za idara 12 za mfumo wa shule
   const SYNC_KEYS = [
