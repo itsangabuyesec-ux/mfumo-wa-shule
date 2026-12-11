@@ -1,6 +1,7 @@
 // DARAJA LA REAL-TIME CLOUD SYNC - SHULE YA SEKONDARI SANGABUYE
 (function () {
-  const FIREBASE_DB_URL = "https://mfumo-wa-shule-80e15-default-rtdb.firebaseio.com";
+  const DB_SUBDOMAIN = "mfumo-wa-shule-80e15-default-rtdb";
+  const FIREBASE_DB_URL = "https://" + DB_SUBDOMAIN + ".firebaseio.com";
 
   // Orodha ya hifadhi zote za idara 12 za mfumo wa shule
   const SYNC_KEYS = [
@@ -35,12 +36,12 @@
         body: JSON.stringify(value)
       });
       if (!res.ok) {
-        updateCloudBadge(false, `Kosa la Firebase (${res.status}): Angalia Rules ziwe true`);
+        updateCloudBadge(false, `Kosa (${res.status})`);
         return;
       }
       updateCloudBadge(true, "Imeunganishwa na Firebase Cloud");
     } catch (err) {
-      updateCloudBadge(false, "Hakuna Intaneti au Kivinjari Kimezuia");
+      updateCloudBadge(false, "Hakuna Intaneti");
     }
   }
 
@@ -49,7 +50,7 @@
     try {
       const response = await fetch(`${FIREBASE_DB_URL}/.json?t=${Date.now()}`);
       if (!response.ok) {
-        updateCloudBadge(false, `Kosa la Firebase (${response.status}): Angalia Rules ziwe true`);
+        updateCloudBadge(false, `Kosa (${response.status})`);
         return;
       }
 
@@ -99,7 +100,7 @@
         });
       }
     } catch (error) {
-      updateCloudBadge(false, "Hakuna Intaneti au Kivinjari Kimezuia");
+      updateCloudBadge(false, "Hakuna Intaneti");
     }
   }
 
